@@ -6,6 +6,14 @@
     "configurations": [
         {
             "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "App",
+            "projectName": "snake_35735e9c",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
             "name": "Current File",
             "request": "launch",
             "mainClass": "${file}"
@@ -16,7 +24,7 @@
             "request": "launch",
             "mainClass": "App",
             "projectName": "Snake_5139cac1",
-            "vmArgs": "--module-path \"openjfx-21.0.1_windows-x64_bin-sdk/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
         }
     ]
 }
