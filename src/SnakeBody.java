@@ -6,7 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 
 
-public class App extends Application {
+public class SnakeBody extends Application {
 
    
     @Override
