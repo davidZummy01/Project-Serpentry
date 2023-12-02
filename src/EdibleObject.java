@@ -24,13 +24,16 @@ public class EdibleObject {
         Boolean circleFound = false;
         for (Node node : gridPane.getChildren()){
             if (node instanceof Circle){
-                circleFound = true;
-                break;
+               circleFound = true;
+               break;
             }    
         }
         
         if(!circleFound){
-            gridPane.add(fruit, randomColumn, randomRow);   
+          GridPane.setColumnIndex(fruit, randomColumn);
+          GridPane.setRowIndex(fruit, randomRow);
+          gridPane.add(fruit, randomColumn, randomRow); 
+          System.out.println("Circle added to row " + randomRow + "and Column " + randomColumn);
         }
     }
 
@@ -40,16 +43,46 @@ public class EdibleObject {
           return circle;
      }
 
+     public static void deSpawnObject(GridPane gridPane){
+          int[] coordsObject = getObjectCoordinates(gridPane);          
+          if (coordsObject != null){
+               Node node = getChild(gridPane, coordsObject[0], coordsObject[1]);
+               if (node instanceof Circle){
+                    gridPane.getChildren().remove(node);
+               }
+          }
+     }
+
+     public static Node getChild(GridPane gridPane,int row, int column){
+          for (Node node : gridPane.getChildren()){
+               if (node instanceof Circle){
+                    int rowIndex = GridPane.getRowIndex(node);
+                    System.out.println("this is the rowIndex: " + rowIndex);
+                    int columnIndex = GridPane.getColumnIndex(node);
+                    System.out.println("this is the columnIndex: " + rowIndex);
+                    if (rowIndex == row && columnIndex == column){
+                         return node;
+                    }
+
+               }
+
+          }
+          System.out.print("No node found");
+          return null;
+     }
+
         
-     public int[] getObjectCoordinates(GridPane gridPane){
+     public static int[] getObjectCoordinates(GridPane gridPane){
         for(Node node : gridPane.getChildren()){
              if (node instanceof Circle){
-                int row = GridPane.getRowIndex(node);
-                int column = GridPane.getColumnIndex(node);
-                return new int[]{row, column};
-            }
+               int row = GridPane.getRowIndex(node);
+               int column = GridPane.getColumnIndex(node);
+               System.out.println("Circle found at row " + row + "column " + column);
+               return new int[]{row, column};
+          }
 
         }
+        System.out.println("No objectCoords found");
         return null;
    }
 }

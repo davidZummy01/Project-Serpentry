@@ -3,9 +3,7 @@
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.layout.GridPane;
-import javafx.scene.shape.Circle;
 
 public class EdibleObjectController {
 
@@ -18,6 +16,12 @@ public class EdibleObjectController {
      public void spawnObject(ActionEvent event) {
           EdibleObject.spawnFruit(gridPane);
           
+     }
+     
+     @FXML
+     public void deSpawnObject(ActionEvent event) {
+          System.out.println("Attempting to despawn object");
+          EdibleObject.deSpawnObject(gridPane);
      }
 
 

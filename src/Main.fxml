@@ -45,6 +45,7 @@
         </rowConstraints>
          <children>
             <Button fx:id="spawnButton" mnemonicParsing="false" onAction="#spawnObject" text="Spawn Fruit" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+            <Button fx:id="deSpawnObject" mnemonicParsing="false" onAction="#deSpawnObject" text="deSpawn" GridPane.columnIndex="5" GridPane.rowIndex="2" />
          </children>
       </GridPane>
    </children>
