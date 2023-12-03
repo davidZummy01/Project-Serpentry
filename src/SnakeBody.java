@@ -10,8 +10,11 @@ import java.util.LinkedList;
 
 public class SnakeBody {
 
-        private LinkedList<SnakePosition> snakeBody = new LinkedList<SnakePosition>();
+        private LinkedList<SnakePosition> snakeBody;
 
-
+        public SnakeBody (){
+            snakeBody = new LinkedList<>();
+            snakeBody.add(new SnakePosition(0,0));
+        }
     }
 
