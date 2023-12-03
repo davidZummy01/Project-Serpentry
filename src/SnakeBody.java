@@ -1,11 +1,11 @@
 
-import javafx.application.Application;
-import javafx.stage.Stage;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
+import java.util.LinkedList;
 
 
 public class SnakeBody {
 
-}
+        private LinkedList<SnakePosition> snakeBody = new LinkedList<SnakePosition>();
+
+
+    }
+
