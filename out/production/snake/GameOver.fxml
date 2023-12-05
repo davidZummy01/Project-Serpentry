@@ -24,7 +24,7 @@
             </TextFlow>
          </children>
       </FlowPane>
-      <Button id="#playBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="214.0" layoutY="506.0" mnemonicParsing="false" onAction="#switchToGameScene" prefHeight="54.0" prefWidth="240.0" style="-fx-background-color: #b00c00; -fx-border-radius: 150;" text="PLAY AGAIN" textAlignment="CENTER" wrapText="true">
+      <Button id="#playBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="214.0" layoutY="506.0" mnemonicParsing="false" onAction="#switchToGameplayScene" prefHeight="54.0" prefWidth="240.0" style="-fx-background-color: #b00c00; -fx-border-radius: 150;" text="PLAY AGAIN" textAlignment="CENTER" wrapText="true">
          <font>
             <Font name="Algerian" size="29.0" />
          </font>

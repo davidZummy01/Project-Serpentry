@@ -30,27 +30,27 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <ImageView fitHeight="590.0" fitWidth="987.0" pickOnBounds="true" GridPane.rowIndex="2">
+            <ImageView fitHeight="587.0" fitWidth="988.0" pickOnBounds="true" GridPane.rowIndex="2">
                <image>
-                  <Image url="@../../../images/gradient-ellipse.png" />
+                  <Image url="@images/gradient-ellipse.png" />
                </image>
             </ImageView>
-            <Label alignment="CENTER" prefHeight="36.0" prefWidth="263.0" text="Highscores" GridPane.columnIndex="2">
+            <Label alignment="CENTER" prefHeight="36.0" prefWidth="263.0" text="Highscores" textFill="WHITE" GridPane.columnIndex="2">
                <font>
-                  <Font name="Algerian" size="32.0" />
+                  <Font name="Algerian" size="42.0" />
                </font>
             </Label>
-            <Label prefHeight="31.0" prefWidth="194.0" text="Ibrahim             45" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="1">
-               <font>
-                  <Font size="21.0" />
-               </font>
-            </Label>
-            <Label layoutX="212.0" layoutY="115.0" prefHeight="31.0" prefWidth="194.0" text="David                41" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="2">
+            <Label fx:id="firstRankLabel" prefHeight="31.0" prefWidth="194.0" text="Ibrahim             45" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="1">
                <font>
                   <Font size="21.0" />
                </font>
             </Label>
-            <Label layoutX="212.0" layoutY="196.0" prefHeight="31.0" prefWidth="194.0" text="Danis                34" textFill="#fff7f7" GridPane.columnIndex="2" GridPane.rowIndex="3">
+            <Label fx:id="secondRankLabel" layoutX="212.0" layoutY="115.0" prefHeight="31.0" prefWidth="194.0" text="David                41" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="2">
+               <font>
+                  <Font size="21.0" />
+               </font>
+            </Label>
+            <Label fx:id="thirdRankLabel" layoutX="212.0" layoutY="196.0" prefHeight="31.0" prefWidth="194.0" text="Danis                34" textFill="#fff7f7" GridPane.columnIndex="2" GridPane.rowIndex="3">
                <font>
                   <Font size="21.0" />
                </font>
