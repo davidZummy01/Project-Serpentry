@@ -72,22 +72,17 @@ public class SnakeBody {
 
 
 
-        public boolean growSnake(boolean foodCollision) {
+        public void growSnake(boolean foodCollision, SnakePosition foodPosition) {
             
             boolean snakeEat = false;
-            SnakePosition currentLength = snakeBody.get();
-
-            while() {
-
-            }
-
+            int dex1 = 0;
+            SnakePosition currentLength = snakeBody.add(dex1, 1);
 
             if( == ) {
                 snakeEat = true;
-                currentLength = snakeBody.add()
+                currentLength = snakeBody.add();
             }
 
-            return snakeEat;
         }
     }
 
