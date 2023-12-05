@@ -9,8 +9,8 @@ public class EdibleObject {
     
     private int[] coordinates;
 
-    public EdibleObject(int[] coordinates) {
-        this.coordinates = coordinates;
+    public EdibleObject(GridPane gridPane) {
+        this.coordinates = getObjectCoordinates(gridPane);
     }
 
     public static void spawnFruit(GridPane gridPane){
@@ -85,4 +85,9 @@ public class EdibleObject {
         System.out.println("No objectCoords found");
         return null;
    }
+
+   public String toString(){
+     return String.format("Row: %d Column: %d", this.coordinates[0], this.coordinates[1]);
+   }
+
 }

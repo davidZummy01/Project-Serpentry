@@ -1,6 +1,4 @@
 
-
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.layout.GridPane;
@@ -15,6 +13,8 @@ public class EdibleObjectController {
      @FXML
      public void spawnObject(ActionEvent event) {
           EdibleObject.spawnFruit(gridPane);
+          EdibleObject fruit = new EdibleObject(gridPane);
+          System.out.print(fruit.toString());
           
      }
      
