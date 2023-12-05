@@ -1,8 +1,8 @@
-public class SnakePosition {
+public class BodyPartsPosition {
     private int x;
     private int y;
 
-    public SnakePosition (int x, int y){
+    public BodyPartsPosition (int x, int y){
         this.x = x;
         this.y = y;
     }

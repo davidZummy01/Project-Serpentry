@@ -10,36 +10,50 @@ import java.util.LinkedList;
 
 
 public class SnakeBody {
-    private LinkedList<SnakePosition> snakeBody;
+    public GridPane gridPane;
+    private LinkedList<BodyPartsPosition> snakeBody;
 
     boolean left = false;
     boolean right = false;
     boolean up = false;
     boolean down = false;
+    boolean snakeCollided = false;
+    boolean snakeEats = false;
 
-        public SnakeBody (){
-            snakeBody = new LinkedList<>();
-            snakeBody.add(new SnakePosition(0,0));
-        }
+    public SnakeBody() {
+        snakeBody = new LinkedList<>();
+        snakeBody.add(new BodyPartsPosition(0, 0));
+    }
 
-        public void moveSnake(KeyEvent A){
-            if(up = false){
-                if(A.getKeyCode() == KeyEvent.VK_LEFT){
 
-                    left = true;
+    public void moveSnake(KeyEvent A) {
+        if (up = false) {
+            if (A.getKeyCode() == KeyEvent.VK_LEFT) {
 
-                } else if(A.getKeyCode() == KeyEvent.VK_A){
+                left = true;
 
-                    left = true;
+            } else if (A.getKeyCode() == KeyEvent.VK_A) {
 
-                } else{
-                    left = false;
-                }
+                left = true;
+
+            } else {
+                left = false;
             }
-
-
-
         }
 
     }
+
+    public boolean checkCollision() {
+        BodyPartsPosition head = snakeBody.getFirst();
+        for (int i = 1; i < snakeBody.size(); i++) {
+            if (head.equals(snakeBody.get(i))) {
+                snakeCollided = true;
+            } else {
+                snakeCollided = false;
+            }
+
+        }
+                return snakeCollided;
+    }
+}
 
