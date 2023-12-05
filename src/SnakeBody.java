@@ -38,8 +38,56 @@ public class SnakeBody {
             }
 
 
-
         }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        public boolean growSnake(boolean foodCollision) {
+            
+            boolean snakeEat = false;
+            SnakePosition currentLength = snakeBody.get();
+
+            while() {
+
+            }
+
+
+            if( == ) {
+                snakeEat = true;
+                currentLength = snakeBody.add()
+            }
+
+            return snakeEat;
+        }
     }
 
