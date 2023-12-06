@@ -84,12 +84,17 @@ public class SnakeBody {
         BodyPartsPosition newHead = new BodyPartsPosition(headX, headY);
         snakeBody.addFirst(newHead);
         
-        if(checkFoodCollision() == false) {
+        if(checkEdibleObjectCollision() == false) {
             snakeBody.removeLast(); //if snake does not grow continue removing last to ensure snake movement cycle continues
         }
     }
 
+    public boolean checkEdibleObjectCollision() {
 
+        //add edible object collision logic
+
+        return false;
+    }
 
     public boolean checkCollision() {
         BodyPartsPosition head = snakeBody.getFirst();
