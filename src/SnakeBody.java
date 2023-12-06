@@ -96,6 +96,8 @@ public class SnakeBody {
         return false;
     }
 
+    
+
     public boolean checkCollision() {
         BodyPartsPosition head = snakeBody.getFirst();
         for (int i = 1; i < snakeBody.size(); i++) {
