@@ -73,18 +73,23 @@ public class SnakeBody {
 
 
 
-    public void growSnake(boolean foodCollision, SnakePosition foodPosition) {
-            
-            boolean snakeEat = false;
-            int dex1 = 0;
-            SnakePosition currentLength = snakeBody.add(dex1, 1);
+    public void growSnake(boolean foodCollision) {
 
-            if( == ) {
-                snakeEat = true;
-                currentLength = snakeBody.add();
-            }
+        int headX = snakeBody.getFirst().getXcoordinate(); //snake head's coordinates x and y before the movement
+        int headY = snakeBody.getFirst().getYcoordinate();
 
+        headX = headX + 1; //here is where the movement logic needs to be for all possible directional cases
+        headY = headY + 1; //automation, collision, and growth scenarios
+
+        BodyPartsPosition newHead = new BodyPartsPosition(headX, headY);
+        snakeBody.addFirst(newHead);
+        
+        if(checkFoodCollision() == false) {
+            snakeBody.removeLast(); //if snake does not grow continue removing last to ensure snake movement cycle continues
+        }
     }
+
+
 
     public boolean checkCollision() {
         BodyPartsPosition head = snakeBody.getFirst();
