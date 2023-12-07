@@ -13,7 +13,7 @@ public class GridController{
     private Scene scene;
     private Parent root;
 
-    public void switchToGame(ActionEvent event) throws IOException{
+    public void generateGrid(ActionEvent event) throws IOException{
         root = FXMLLoader.load(getClass().getResource("resources/gameView.fxml"));
         stage = (Stage)((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
