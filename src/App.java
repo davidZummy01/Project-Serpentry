@@ -1,33 +1,34 @@
 
+import javax.swing.Action;
+
 import javafx.application.Application;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.stage.Stage;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 
 
-public class App extends Application {
+public class App extends Application{
 
-   
     @Override
-    public void start(Stage primaryStage) throws Exception {
-        // Create a label with some text
-        Label label = new Label("Hello, World!");
+    public void start(Stage stage) throws Exception {
+        Parent root = FXMLLoader.load(getClass().getResource("resources/start.fxml"));
+        Scene scene = new Scene(root);
+        stage.setScene(scene);
 
-        // Create a layout and add the label to it
-        StackPane layout = new StackPane();
-        layout.getChildren().add(label);
-
-        // Create a scene with the layout and set it on the stage
-        Scene scene = new Scene(layout, 400, 300);
-        primaryStage.setScene(scene);
-
-        // Show the stage
-        primaryStage.show();
+        stage.show();
     }
 
     public static void main(String[] args) {
         launch(args);
     }
+
+    
 }
 
