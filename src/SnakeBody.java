@@ -90,24 +90,22 @@ public class SnakeBody {
         return false;
     }
 
-    
-
-   /* public boolean checkCollision() {
-        BodyPartsPosition head = snakeBody.getFirst();
-        for (int i = 1; i < snakeBody.size(); i++) {
-            if (head.equals(snakeBody.get(i))) {
-                snakeCollided = true;
-            } else {
-                snakeCollided = false; */
-
 
                 public Rectangle drawBodyPartNode () {
                     Rectangle snakeRectangle = new Rectangle(37, 27);
-                    snakeRectangle.setFill(Color.BLUE);
+                    Color randomBodyColor = getRandomColors();
+                    snakeRectangle.setFill(randomBodyColor);
                     return snakeRectangle;
                 }
 
-                public void spawnSnakeBody ( int snakeLength, GridPane gridPane){
+                public Color getRandomColors (){ //This is to make the snakeBody rainbow
+                    double green = Math.random();
+                    double red = Math.random();
+                    double blue = Math.random();
+                    return new Color(red, green, blue, 1.0);
+                }
+
+                public void spawnSnakeBody (int snakeLength, GridPane gridPane){
 
                     for (int i = 0; i <= snakeLength; i++) {
                         Rectangle snakeRectangle = drawBodyPartNode(); //CREATE the rectangle (3 times)
@@ -168,9 +166,9 @@ public class SnakeBody {
                         //     BodyPartsPosition head = snakeBody.getFirst();
                         //     if(head.equals(getHeadCoordinates())){
                         //         didSnakeEat= true;
-                        //
+//
                         //     }
-                        //
+//
                         // }
                 }
      }
