@@ -92,7 +92,7 @@ public class SnakeBody {
 
 
                 public Rectangle drawBodyPartNode () {
-                    Rectangle snakeRectangle = new Rectangle(37, 27);
+                    Rectangle snakeRectangle = new Rectangle(37, 22);
                     Color randomBodyColor = getRandomColors();
                     snakeRectangle.setFill(randomBodyColor);
                     return snakeRectangle;
