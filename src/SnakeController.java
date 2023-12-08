@@ -1,4 +1,8 @@
+
 import javafx.fxml.FXML;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
 
 public class SnakeController {
@@ -15,6 +19,13 @@ public class SnakeController {
 
     }
 
+    @FXML
+    private Button spawnSnake;
+
+    @FXML
+    public void spawnSnake(ActionEvent event){
+        snakeBody = new SnakeBody(gridPane);
+        snakeBody.spawnSnakeBody(3, gridPane);
+    }
+
 }
-
-

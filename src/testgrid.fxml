@@ -26,6 +26,7 @@
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
         </columnConstraints>
         <rowConstraints>
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -46,9 +47,9 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button mnemonicParsing="false" text="Start" GridPane.columnIndex="8" GridPane.rowIndex="8">
+            <Button fx:id="spawnSnake" mnemonicParsing="false" onAction="#spawnSnake" prefHeight="26.0" prefWidth="112.0" text="spawnSnake" GridPane.columnIndex="4" GridPane.rowIndex="10">
                <font>
-                  <Font size="10.0" />
+                  <Font size="5.0" />
                </font>
             </Button>
          </children>
