@@ -37,7 +37,7 @@ public class SnakeBody {
         return snakeBodyPart2;
     }
 
-    public void moveSnake(KeyEvent anyKey) {
+    public void moveSnake() {
         int xcord = 6;
         int ycord = 7;
         BodyPartsPosition anotherBodyPart = new BodyPartsPosition(xcord,ycord);;
