@@ -6,7 +6,11 @@ import javafx.scene.Node;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.util.Duration;
+
 import java.util.LinkedList;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
 
 public class SnakeBody {
@@ -20,26 +24,39 @@ public class SnakeBody {
     boolean snakeCollided = false;
     boolean snakeEats = false;
 
-    public SnakeBody() {
+    public SnakeBody(GridPane gridPane) {
         snakeBody = new LinkedList<>();
         snakeBody.add(new BodyPartsPosition(0, 0));
+        this.gridPane = gridPane;
     }
 
+    public BodyPartsPosition createSnakeBodyPart(){
+        int xcord = 6;
+        int ycord = 7;
+        BodyPartsPosition snakeBodyPart2 = new BodyPartsPosition(xcord-1,ycord);
+        return snakeBodyPart2;
+    }
 
-    public void moveSnake(KeyEvent A) {
-        if (up = false) {
-            if (A.getKeyCode() == KeyEvent.VK_LEFT) {
+    public void moveSnake(KeyEvent anyKey) {
+        int xcord = 6;
+        int ycord = 7;
+        BodyPartsPosition anotherBodyPart = new BodyPartsPosition(xcord,ycord);;
+        BodyPartsPosition snakeBodyPart = new BodyPartsPosition(xcord,ycord);
+        BodyPartsPosition movingThingy = createSnakeBodyPart();
+        snakeBody.add(anotherBodyPart);
+        snakeBody.add(snakeBodyPart);
+        snakeBody.add(movingThingy);
 
-                left = true;
-
-            } else if (A.getKeyCode() == KeyEvent.VK_A) {
-
-                left = true;
-
-            } else {
-                left = false;
-            }
+        for(int i = 0; i < 10; i++){
+            BodyPartsPosition lastBodyPart = snakeBody.getLast();
+            snakeBody.removeLast();
+            snakeBody.addFirst(lastBodyPart);
         }
+
+
+
+
+
     }
 
 
