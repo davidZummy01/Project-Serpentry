@@ -1,9 +1,11 @@
 import java.io.IOException;
 
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import javafx.scene.Node;
 
@@ -13,6 +15,10 @@ public class GridController{
     private Scene scene;
     private Parent root;
 
+    @FXML
+    private GridPane gridPane;
+
+    @FXML
     public void generateGrid(ActionEvent event) throws IOException{
         root = FXMLLoader.load(getClass().getResource("resources/gameView.fxml"));
         stage = (Stage)((Node)event.getSource()).getScene().getWindow();
@@ -20,6 +26,7 @@ public class GridController{
         stage.setScene(scene);
     }
 
+    @FXML
     public void switchToMenu(ActionEvent event){
         
     }
