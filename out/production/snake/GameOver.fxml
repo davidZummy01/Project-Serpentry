@@ -8,8 +8,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-
-<AnchorPane prefHeight="600.0" prefWidth="1000.0" style="-fx-background-color: #000000; -fx-border-color: #b00c00; -fx-border-width: 6;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.java.com.example.snake.HelloController">
+<AnchorPane prefHeight="600.0" prefWidth="1000.0" style="-fx-background-color: #000000; -fx-border-color: #b00c00; -fx-border-width: 6;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.java.com.example.snake.Controller">
    <children>
       <FlowPane alignment="CENTER" layoutX="214.0" layoutY="127.0" prefHeight="346.0" prefWidth="572.0" style="-fx-background-color: #b00c00;">
          <children>

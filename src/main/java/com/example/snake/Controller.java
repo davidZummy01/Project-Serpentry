@@ -1,13 +1,13 @@
 package main.java.com.example.snake;
 
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.media.MediaPlayer;
@@ -15,21 +15,33 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.MalformedURLException;
+import java.nio.file.attribute.AttributeView;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 import javax.sound.sampled.*;
 
-public class HelloController{
+public class Controller{
+
     @FXML
-    public CheckBox muteCheck;
-    private MediaPlayer mediaPlayer;
+    private RadioButton radioButton;
     @FXML
-    private Label welcomeText;
+    private ToggleGroup speed;
     @FXML
-    private ImageView logo;
+    private ToggleGroup size;
+    @FXML
+    private  Label first;
+    @FXML
+    private  Label second;
+    @FXML
+    private  Label third;
     @FXML
     private Stage stage;
     @FXML
     private Scene scene;
+
+    private AudioEffect audioEffect;
 
     /*Should implement methods for the different labels in order to update their values later
     * See if you can break each of the switch methods into a common method that can be used in all of them*/
@@ -54,59 +66,96 @@ public class HelloController{
     /*---------------------------------------------------------------------------------------------------*/
 
     /*-----------------------------------------SWITCH SCENES METHODS-------------------------------------*/
-@FXML
     public void switchToStartSceneMouse(MouseEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
-        fetchStage(new File("GameStart.fxml"), event);
-        AudioEffects.playEffect("too-crazy.wav");
-}
-    @FXML
-    public void switchToStartSceneBtn(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
-        fetchStage(new File("GameStart.fxml"), event);
+        fetchStage(new File("StartMenu.fxml"), event);
+        //AudioEffects.playEffect("tooCrazy.wav");
+        audioEffect = new AudioEffect(new File("tooCrazy.wav"));
+        audioEffect.playEffect();
 
-        AudioEffects.stopMusic();
-        AudioEffects.playEffect("too-crazy.wav");
-        AudioEffects.playButtonClick();
+}
+    public void switchToStartSceneBtn(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
+        fetchStage(new File("StartMenu.fxml"), event);
+
+        if (audioEffect ==  null){
+            audioEffect = new AudioEffect(new File("tooCrazy.wav"));
+            audioEffect.playEffect();
+        }
+        audioEffect = new AudioEffect(new File("buttonClick.wav"));
+        audioEffect.playEffect();
+
     }
 
-@FXML
+    public void switchToDifficultySettings(ActionEvent event) throws IOException {
+        fetchStage(new File("difficultySettings.fxml"), event);
+        audioEffect = new AudioEffect(new File("buttonClick.wav"));
+        audioEffect.playEffect();
+    }
+
     public void switchToLeaderboardScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         fetchStage(new File("Leaderboard.fxml"), event);
 
-        AudioEffects.stopMusic();
-        AudioEffects.playButtonClick();
+        audioEffect = new AudioEffect(new File("buttonClick.wav"));
+        audioEffect.playEffect();
     }
 
-    @FXML
     public void switchToGameOverScene(MouseEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         fetchStage(new File("GameOver.fxml"), event);
-
-        AudioEffects.stopMusic();
-        AudioEffects.playEffect("no luck.wav");
+        audioEffect = new AudioEffect(new File("noLuck.wav"));
+        audioEffect.playEffect();
     }
-    @FXML
     public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
-
         fetchStage(new File("GameScene.fxml"), event);
 
-        //stop any previous sound tracks and play the new one
-        AudioEffects.stopMusic();
-        AudioEffects.playButtonClick();
-        AudioEffects.playHissingSound();//just experimenting with this track. It should be connected to the EdibleObjects later
+        audioEffect = new AudioEffect(new File("buttonClick.wav"));
+        audioEffect.playEffect();
     }
     /*----------------------------------------------------------------------------------------------------*/
-    /*-----------------------------------Audio Methods----------------------------------------------------*/
-    @FXML
-    public void setMute(){
-        if (muteCheck.isSelected()){
-            AudioEffects.stopMusic();
-        }else{
-            AudioEffects.playMusic();
+
+    public void resetChoices() throws MalformedURLException {
+        audioEffect = new AudioEffect(new File("buttonClick.wav"));
+        audioEffect.playEffect();
+
+        for (Toggle toggle : speed.getToggles()){
+            RadioButton radioButton = (RadioButton) toggle;
+            radioButton.setSelected(false);
+        }
+        for (Toggle toggle : size.getToggles()){
+            RadioButton radioButton = (RadioButton) toggle;
+            radioButton.setSelected(false);
         }
     }
     /*---------------------------------Exit Stage Controller Methods --------------------------------------*/
-    @FXML
-    public void exitButton(ActionEvent event){
+    public void exitButton(ActionEvent event) throws MalformedURLException {
+        audioEffect = new AudioEffect(new File("buttonClick.wav"));
+        audioEffect.playEffect();
         App.close();
     }
     /*---------------------------------------------------------------------------------------------------*/
+
+    /*-----------------------------------Update Labels Method---------------------------------------------------*/
+
+    public void updateLabel(String playerName, LinkedHashMap<String, Integer> player, Label playerLabel){//should update labels in the Leaderboard
+        String playerScore = String.valueOf(player.get(playerName));
+        playerLabel.setText(playerScore);
+        //playerLabel = new Label(String.valueOf(player.get(playerName)));
+    }
+
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
