@@ -54,10 +54,10 @@ public class SnakeBody {
         snakeBody.add(snakeBodyPart);
         snakeBody.add(movingThingy);
 
-        for(int i = 0; i < 10; i++){
+        for(int i = 0; i < 3; i++){
             BodyPartsPosition lastBodyPart = snakeBody.getLast();
-            snakeBody.removeLast();
-            snakeBody.addFirst(lastBodyPart);
+            lastBodyPart = new BodyPartsPosition(xcord++,ycord);
+
         }
 
 
