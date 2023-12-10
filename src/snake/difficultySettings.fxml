@@ -14,7 +14,6 @@
 <?import javafx.scene.paint.Stop?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="snake.Controller">
    <children>
       <ImageView fitHeight="600.0" fitWidth="1000.0" pickOnBounds="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
@@ -154,7 +153,7 @@
             </RadioButton>
          </children>
       </VBox>
-      <Button id="#playBtn" fx:id="playBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="325.0" layoutY="388.0" mnemonicParsing="false" onAction="#switchToGameplayScene" prefHeight="54.0" prefWidth="350.0" style="-fx-background-color: #000000; -fx-font: #ffffff; -fx-border-radius: 50;" text="Play" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+      <Button id="#playBtn" fx:id="playBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="325.0" layoutY="388.0" mnemonicParsing="false" onAction="#switchToNameScene" prefHeight="54.0" prefWidth="350.0" style="-fx-background-color: #000000; -fx-font: #ffffff; -fx-border-radius: 50;" text="Play" textAlignment="CENTER" textFill="WHITE" wrapText="true">
          <font>
             <Font name="Algerian" size="29.0" />
          </font>

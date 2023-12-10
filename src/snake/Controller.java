@@ -25,6 +25,8 @@ import javax.sound.sampled.*;
 public class Controller{
 
     @FXML
+    private TextField playerNameField;
+    @FXML
     private RadioButton radioButton;
     @FXML
     private ToggleGroup speed;
@@ -91,6 +93,12 @@ public class Controller{
         audioEffect.playEffect();
     }
 
+    public void switchToNameScene(ActionEvent event) throws IOException {
+        fetchStage(new File("playerName.fxml"), event);
+        audioEffect = new AudioEffect(new File("buttonClick.wav"));
+        audioEffect.playEffect();
+    }
+
     public void switchToLeaderboardScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         fetchStage(new File("Leaderboard.fxml"), event);
 
@@ -135,9 +143,16 @@ public class Controller{
     /*-----------------------------------Update Labels Method---------------------------------------------------*/
 
     public void updateLabel(String playerName, LinkedHashMap<String, Integer> player, Label playerLabel){//should update labels in the Leaderboard
+
         String playerScore = String.valueOf(player.get(playerName));
         playerLabel.setText(playerScore);
         //playerLabel = new Label(String.valueOf(player.get(playerName)));
+    }
+
+    public void readPlayerName(TextField playerNameField){
+        Player player = new Player();
+        player.createPlayer(String.valueOf(playerNameField));
+
     }
 
 
