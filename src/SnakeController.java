@@ -10,22 +10,29 @@ public class SnakeController {
     @FXML
     private GridPane gridPane;
 
-    private SnakeBody snakeBody;
-    public void moveSnake(){
+    @FXML
+    private Button moveSnake;
 
-        snakeBody = new SnakeBody(gridPane);
-
-        snakeBody.moveSnake();
-
-    }
+    @FXML
+    private Button spawnFruit;
 
     @FXML
     private Button spawnSnake;
+
+    private SnakeBody snakeBody;
+
+
 
     @FXML
     public void spawnSnake(ActionEvent event){
         snakeBody = new SnakeBody(gridPane);
         snakeBody.spawnSnakeBody(3, gridPane);
+    }
+
+    @FXML
+    public void spawnFruit(ActionEvent event){
+        snakeBody.spawnFruit(gridPane);
+        snakeBody.checkEatenFruit();
     }
 
 }
