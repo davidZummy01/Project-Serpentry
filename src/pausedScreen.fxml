@@ -8,19 +8,19 @@
 <?import javafx.scene.text.Text?>
 
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GridController">
    <children>
       <ImageView fx:id="pauseScreenBackground" fitHeight="400.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@pauseScreen.png" />
          </image>
       </ImageView>
-      <Button fx:id="resumeButton" layoutX="89.0" layoutY="220.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="223.0" text="Resume Game" textAlignment="CENTER">
+      <Button fx:id="resumeButton" layoutX="89.0" layoutY="220.0" mnemonicParsing="false" onAction="#resumeClicked" prefHeight="33.0" prefWidth="223.0" text="Resume Game" textAlignment="CENTER">
          <font>
             <Font size="26.0" />
          </font>
       </Button>
-      <Button fx:id="menuButton" layoutX="89.0" layoutY="291.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="223.0" text="Menu" textAlignment="CENTER">
+      <Button fx:id="menuButton" layoutX="89.0" layoutY="291.0" mnemonicParsing="false" onAction="#menuClicked" prefHeight="33.0" prefWidth="223.0" text="Menu" textAlignment="CENTER">
          <font>
             <Font size="26.0" />
          </font>
