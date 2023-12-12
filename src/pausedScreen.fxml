@@ -15,19 +15,19 @@
             <Image url="@pauseScreen.png" />
          </image>
       </ImageView>
-      <Button fx:id="resumeButton" layoutX="89.0" layoutY="220.0" mnemonicParsing="false" onAction="#resumeClicked" prefHeight="33.0" prefWidth="223.0" text="Resume Game" textAlignment="CENTER">
+      <Button fx:id="resumeButton" layoutX="89.0" layoutY="220.0" mnemonicParsing="false" onAction="#resumeGame" prefHeight="33.0" prefWidth="223.0" style="-fx-background-color: #000000;" text="Resume Game" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font size="26.0" />
          </font>
       </Button>
-      <Button fx:id="menuButton" layoutX="89.0" layoutY="291.0" mnemonicParsing="false" onAction="#menuClicked" prefHeight="33.0" prefWidth="223.0" text="Menu" textAlignment="CENTER">
+      <Button fx:id="menuButton" layoutX="89.0" layoutY="291.0" mnemonicParsing="false" onAction="#goToMenu" prefHeight="33.0" prefWidth="223.0" style="-fx-background-color: #000000;" text="Menu" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font size="26.0" />
          </font>
       </Button>
       <Text fill="WHITE" layoutX="118.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="PAUSED">
          <font>
-            <Font size="44.0" />
+            <Font name="Sinhala MN" size="44.0" />
          </font>
       </Text>
    </children>

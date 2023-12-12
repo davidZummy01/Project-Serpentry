@@ -3,7 +3,6 @@ public class Grid {/*
     static int currentScore = 0;
     static int highScore = 0;
 
-    private ArrayList <Integer> Scores;
     public static void getScore (){  //has to run every period or tick
       if (checkEatenFruit == true){
           currentScore++;
