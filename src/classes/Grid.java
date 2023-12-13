@@ -1,3 +1,4 @@
+package classes;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -10,7 +11,7 @@ public class Grid{
     private final int TILE_SIZE;
     private final int GRID_SIZE;
 
-    public Grid (){
+    public Grid(){
         this.GRID_SIZE = 900;
         this.TILE_SIZE = 60;
     }

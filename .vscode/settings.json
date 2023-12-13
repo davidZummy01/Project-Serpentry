@@ -19,5 +19,6 @@
         "javafx/javafx-sdk-21.0.1/lib/javafx.swing.jar",
         "javafx/javafx-sdk-21.0.1/lib/javafx.web.jar",
         "javafx/javafx-sdk-21.0.1/lib/javafx-swt.jar"
-    ]
+    ],
+    "java.debug.settings.onBuildFailureProceed": true
 }
