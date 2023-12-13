@@ -24,9 +24,10 @@ public class AudioEffect {
 
     /*----------------------CONSTRUCTOR---------------------------*/
     public AudioEffect(File audioFile) throws MalformedURLException { //Consider refactoring. Make audioEffect into an object and use it in the Controller class.
-            File file = new File("/resources/audioEffects/" + audioFile);
-            String path = file.toURI().toURL().toString();
-            audioClip = new AudioClip(path);
+        this.audioFile = audioFile;
+        File file = new File("src" + File.separator + "resources" + File.separator + "audioEffects" + File.separator + audioFile);
+        String path = file.toURI().toURL().toString();
+        audioClip = new AudioClip(path);
 
     }
 

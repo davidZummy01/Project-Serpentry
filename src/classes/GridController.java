@@ -25,7 +25,7 @@ public class GridController{
 
     @FXML
     public void generateGrid(ActionEvent event) throws IOException{
-        root = FXMLLoader.load(getClass().getResource("resources/gameView.fxml"));
+        root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml"));
         stage = (Stage)((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setScene(scene);

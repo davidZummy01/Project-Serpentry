@@ -40,17 +40,17 @@
                   <Font name="Algerian" size="42.0" />
                </font>
             </Label>
-            <Label fx:id="first" onInputMethodTextChanged="#updateLabel" prefHeight="31.0" prefWidth="194.0" text="Ibrahim             45" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="1">
+            <Label fx:id="first" prefHeight="31.0" prefWidth="194.0" text="Ibrahim             45" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="1">
                <font>
                   <Font size="21.0" />
                </font>
             </Label>
-            <Label fx:id="second" layoutX="212.0" layoutY="115.0" onInputMethodTextChanged="#updateLabel" prefHeight="31.0" prefWidth="194.0" text="David                41" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="2">
+            <Label fx:id="second" layoutX="212.0" layoutY="115.0" prefHeight="31.0" prefWidth="194.0" text="David                41" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="2">
                <font>
                   <Font size="21.0" />
                </font>
             </Label>
-            <Label fx:id="third" layoutX="212.0" layoutY="196.0" onInputMethodTextChanged="#updateLabel" prefHeight="31.0" prefWidth="194.0" text="Danis                34" textFill="#fff7f7" GridPane.columnIndex="2" GridPane.rowIndex="3">
+            <Label fx:id="third" layoutX="212.0" layoutY="196.0" prefHeight="31.0" prefWidth="194.0" text="Danis                34" textFill="#fff7f7" GridPane.columnIndex="2" GridPane.rowIndex="3">
                <font>
                   <Font size="21.0" />
                </font>

@@ -62,6 +62,6 @@
             <DropShadow />
          </effect>
       </Button>
-      <TextField fx:id="playerNameField" layoutX="412.0" layoutY="259.0" onAction="#readPlayerName" prefHeight="26.0" prefWidth="195.0" />
+      <TextField fx:id="playerNameField" layoutX="412.0" layoutY="259.0" prefHeight="26.0" prefWidth="195.0" />
    </children>
 </AnchorPane>

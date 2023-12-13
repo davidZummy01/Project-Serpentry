@@ -1,6 +1,7 @@
 package classes;
 
 import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -9,7 +10,10 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.GridPane;
 import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 
@@ -42,6 +46,10 @@ public class Controller{
     private Stage stage;
     @FXML
     private Scene scene;
+    @FXML
+    private Parent root;
+    @FXML
+    private GridPane gridPane;
 
     private AudioEffect audioEffect;
 
@@ -70,9 +78,8 @@ public class Controller{
     /*-----------------------------------------SWITCH SCENES METHODS-------------------------------------*/
     public void switchToStartSceneMouse(MouseEvent event) throws IOException {
         fetchStage(new File("StartMenu.fxml"), event);
-        //AudioEffects.playEffect("tooCrazy.wav");
-        //audioEffect = new AudioEffect(new File("tooCrazy.wav"));
-        //audioEffect.playEffect();
+        audioEffect = new AudioEffect(new File("tooCrazy.wav"));
+        audioEffect.playEffect();
 
 }
     public void switchToStartSceneBtn(ActionEvent event) throws IOException {
@@ -86,6 +93,27 @@ public class Controller{
         audioEffect.playEffect();
 
     }
+
+       
+    public void generateGrid(ActionEvent event) throws IOException{
+        root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml"));
+        stage = (Stage)((Node)event.getSource()).getScene().getWindow();
+        scene = new Scene(root);
+        stage.setScene(scene);
+    }
+
+    public void endGame(KeyEvent e){
+        if(e.getCode().equals(KeyCode.SPACE)){
+            System.out.println("Yupp");
+         Platform.exit();
+        }
+    }
+
+    @FXML
+    public void switchToMenu(ActionEvent event){
+        
+    }
+
 
     public void switchToDifficultySettings(ActionEvent event) throws IOException {
         fetchStage(new File("difficultySettings.fxml"), event);
@@ -102,8 +130,8 @@ public class Controller{
     public void switchToLeaderboardScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         fetchStage(new File("Leaderboard.fxml"), event);
 
-        audioEffect = new AudioEffect(new File("buttonClick.wav"));
-        audioEffect.playEffect();
+        //audioEffect = new AudioEffect(new File("buttonClick.wav"));
+        //audioEffect.playEffect();
     }
 
     public void switchToGameOverScene(MouseEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
@@ -112,7 +140,7 @@ public class Controller{
         audioEffect.playEffect();
     }
     public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
-        fetchStage(new File("GameScene.fxml"), event);
+        fetchStage(new File("gameView.fxml"), event);
 
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
@@ -120,8 +148,8 @@ public class Controller{
     /*----------------------------------------------------------------------------------------------------*/
 
     public void resetChoices() throws MalformedURLException {
-        audioEffect = new AudioEffect(new File("buttonClick.wav"));
-        audioEffect.playEffect();
+        //audioEffect = new AudioEffect(new File("buttonClick.wav"));
+        //audioEffect.playEffect();
 
         for (Toggle toggle : speed.getToggles()){
             RadioButton radioButton = (RadioButton) toggle;
@@ -131,11 +159,12 @@ public class Controller{
             RadioButton radioButton = (RadioButton) toggle;
             radioButton.setSelected(false);
         }
+        
     }
     /*---------------------------------Exit Stage Controller Methods --------------------------------------*/
     public void exitButton(ActionEvent event) throws MalformedURLException {
-        audioEffect = new AudioEffect(new File("buttonClick.wav"));
-        audioEffect.playEffect();
+        //audioEffect = new AudioEffect(new File("buttonClick.wav"));
+        //audioEffect.playEffect();
         App.close();
     }
     /*---------------------------------------------------------------------------------------------------*/
@@ -144,8 +173,8 @@ public class Controller{
 
     public void updateLabel(String playerName, LinkedHashMap<String, Integer> player, Label playerLabel){//should update labels in the Leaderboard
 
-        String playerScore = String.valueOf(player.get(playerName));
-        playerLabel.setText(playerScore);
+        //String playerScore = String.valueOf(player.get(playerName));
+        //playerLabel.setText(playerScore);
         //playerLabel = new Label(String.valueOf(player.get(playerName)));
     }
 
