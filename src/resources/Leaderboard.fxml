@@ -32,7 +32,7 @@
          <children>
             <ImageView fitHeight="587.0" fitWidth="988.0" pickOnBounds="true" GridPane.rowIndex="2">
                <image>
-                  <Image url="@resources/images/gradient-ellipse.png" />
+                  <Image url="@images/gradient-ellipse.png" />
                </image>
             </ImageView>
             <Label alignment="CENTER" prefHeight="36.0" prefWidth="263.0" text="Highscores" textFill="WHITE" GridPane.columnIndex="2">

@@ -52,14 +52,14 @@ public class Controller{
 
     /*---------------------------------------Overloaded methods to get the appropriate stage---------------------------*/
     public void fetchStage(File fileName, ActionEvent event) throws IOException {//ActionEvent
-        Parent root = FXMLLoader.load(getClass().getResource(String.valueOf(fileName)));
+        Parent root = FXMLLoader.load(getClass().getResource("/resources/" + String.valueOf(fileName)));
         stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setScene(scene);
         stage.show();
     }
     public void fetchStage(File fileName, MouseEvent event) throws IOException {//MouseEvent
-        Parent root = FXMLLoader.load(getClass().getResource(String.valueOf(fileName)));
+        Parent root = FXMLLoader.load(getClass().getResource("/resources/" + String.valueOf(fileName)));
         stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setScene(scene);
@@ -71,8 +71,8 @@ public class Controller{
     public void switchToStartSceneMouse(MouseEvent event) throws IOException {
         fetchStage(new File("StartMenu.fxml"), event);
         //AudioEffects.playEffect("tooCrazy.wav");
-        audioEffect = new AudioEffect(new File("tooCrazy.wav"));
-        audioEffect.playEffect();
+        //audioEffect = new AudioEffect(new File("tooCrazy.wav"));
+        //audioEffect.playEffect();
 
 }
     public void switchToStartSceneBtn(ActionEvent event) throws IOException {

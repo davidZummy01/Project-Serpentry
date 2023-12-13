@@ -17,7 +17,7 @@
    <children>
       <ImageView fitHeight="600.0" fitWidth="1000.0" pickOnBounds="true">
          <image>
-            <Image url="@resources/images/gradient-ellipse.png" />
+            <Image url="@images/gradient-ellipse.png" />
          </image>
       </ImageView>
       <Label alignment="CENTER" layoutX="246.0" layoutY="38.0" prefHeight="63.0" prefWidth="507.0" text="Enter your name" wrapText="true">

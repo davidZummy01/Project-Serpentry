@@ -18,7 +18,7 @@
    <children>
       <ImageView fitHeight="600.0" fitWidth="1000.0" pickOnBounds="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <image>
-            <Image url="@resources/images/gradient-ellipse.png" />
+            <Image url="@images/gradient-ellipse.png" />
          </image>
       </ImageView>
       <Label alignment="CENTER" layoutX="245.0" layoutY="27.0" prefHeight="63.0" prefWidth="507.0" text="Choose Difficulty" wrapText="true">

@@ -37,7 +37,7 @@
          <children>
             <ImageView fitHeight="585.0" fitWidth="988.0" pickOnBounds="true" smooth="false" GridPane.rowIndex="2">
                <image>
-                  <Image url="@resources/images/gradient-ellipse.png" />
+                  <Image url="@images/gradient-ellipse.png" />
                </image>
             </ImageView>
             <Button id="#playBtn" fx:id="playBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="216.0" layoutY="347.0" mnemonicParsing="false" onAction="#switchToDifficultySettings" prefHeight="54.0" prefWidth="350.0" style="-fx-background-color: #000000; -fx-font: #ffffff; -fx-border-radius: 50;" text="Play" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.columnIndex="3" GridPane.rowIndex="2">
