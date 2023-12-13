@@ -1,1 +1,5 @@
-.vscode/
+*.vscode/
+bin/
+*.class/
+/launch.json/
+/settings.json/

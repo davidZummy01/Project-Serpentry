@@ -1,4 +1,6 @@
-package snake;
+package classes;
+
+
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -16,7 +18,7 @@ public class App extends Application {
    //  Video by https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=22126
     @Override
     public void start(Stage primaryStage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("startImage.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("/resources/startImage.fxml"));
 
         // Create a scene with the layout and set it on the stage
         Scene scene = new Scene(root);
@@ -37,7 +39,7 @@ public class App extends Application {
 
     public void exitConfirmation(Stage primaryStage) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         //Set-up the second stage/window where the exit confirmation happens
-        Parent secondaryRoot = FXMLLoader.load(getClass().getResource("exitConfirmationScene.fxml"));
+        Parent secondaryRoot = FXMLLoader.load(getClass().getResource("/resources/exitConfirmationScene.fxml"));
         Stage secondaryStage = new Stage();
         Scene secondaryScene = new Scene(secondaryRoot);
         secondaryStage.setScene(secondaryScene);

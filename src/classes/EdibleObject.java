@@ -1,5 +1,4 @@
-package snake;
-
+package classes;
 public class EdibleObject {
     
 }

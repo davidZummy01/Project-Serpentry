@@ -1,4 +1,4 @@
-package snake;
+package classes;
 
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
