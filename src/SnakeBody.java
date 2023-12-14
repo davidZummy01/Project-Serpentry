@@ -80,6 +80,10 @@ public class SnakeBody {
         StackPane newSnakeTailPane = new StackPane();
         newSnakeTailPane.getChildren().addAll(newSnakeTailElement);
         newSnakeTailPane.setRotate(oldSnakeTailPane.getRotate()); //this re-orientates the added snake bodypart to the rest of the snake body
+
+        gridPane.add(newSnakeTailPane, oldTailColumnIndex, oldTailRowIndex); //add these new aspects to the gridpane
+
+        snakeBody.add(newSnakeTailPane); //adding the new element to the snakeBody LinkedList
     }
 
     
