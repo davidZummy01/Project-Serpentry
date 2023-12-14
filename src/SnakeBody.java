@@ -69,13 +69,13 @@ public class SnakeBody {
 
     public void growSnake() {
 
-    }
+        StackPane oldSnakeTailPane = snakeBody.getLast();
 
-    public boolean checkEdibleObjectCollision() {
+        int oldTailRowIndex = GridPane.getRowIndex(oldSnakeTailPane); //find and assign old tail coordinates
+        int oldTailColumnIndex = GridPane.getColumnIndex(oldSnakeTailPane);
+        
+        
 
-        //add edible object collision logic
-
-        return false;
     }
 
     
