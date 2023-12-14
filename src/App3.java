@@ -6,11 +6,14 @@ import javafx.scene.Scene;
 
 public class App3 extends Application {
 
+    private SnakeBody snakeBody;
+
 
     public void start(Stage stage){
         try {
             Parent root = FXMLLoader.load(getClass().getResource("testgrid.fxml"));
             Scene scene = new Scene(root);
+
             stage.setScene(scene);
             stage.show();
         } catch(Exception e){
