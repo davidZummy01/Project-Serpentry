@@ -74,8 +74,10 @@ public class SnakeBody {
         int oldTailRowIndex = GridPane.getRowIndex(oldSnakeTailPane); //find and assign old tail coordinates
         int oldTailColumnIndex = GridPane.getColumnIndex(oldSnakeTailPane);
         
-        
+        Rectangle newSnakeTailElement = new Rectangle();
+        newSnakeTailElement = drawBodyPartNode(); //create and assign dimensions and color to new snake rectanlge bodypart
 
+        
     }
 
     
