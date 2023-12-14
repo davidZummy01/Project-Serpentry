@@ -77,7 +77,9 @@ public class SnakeBody {
         Rectangle newSnakeTailElement = new Rectangle();
         newSnakeTailElement = drawBodyPartNode(); //create and assign dimensions and color to new snake rectanlge bodypart
 
-        
+        StackPane newSnakeTailPane = new StackPane();
+        newSnakeTailPane.getChildren().addAll(newSnakeTailElement);
+        newSnakeTailPane.setRotate(oldSnakeTailPane.getRotate()); //this re-orientates the added snake bodypart to the rest of the snake body
     }
 
     
