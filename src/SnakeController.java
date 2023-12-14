@@ -28,7 +28,7 @@ public class SnakeController {
         gridPane.setOnKeyPressed(event -> moveSnakeWhenKeyPressed(event.getCode()));
         gridPane.requestFocus();
 
-        Timeline timeline = new Timeline(new KeyFrame(Duration.millis(200), event -> snakeBody.moveSnake()));
+        Timeline timeline = new Timeline(new KeyFrame(snakeBody.setMovementSpeed("fast"), event -> snakeBody.moveSnake()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }

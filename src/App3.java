@@ -18,7 +18,7 @@ public class App3 extends Application {
         } catch(Exception e){
             e.printStackTrace();
         }
-    }w
+    }
 
     public static void main(String[] args){
         launch(args);
