@@ -6,7 +6,7 @@
     "configurations": [
         {
             "type": "java",
-            "name": "App",
+            "name": "Main",
             "request": "launch",
             "mainClass": "classes.App",
             "projectName": "snake_c3e9ce4f",
@@ -47,10 +47,35 @@
         },
         {
             "type": "java",
-            "name": "App",
+            "name": "Main",
             "request": "launch",
-            "mainClass": "App",
+            "mainClass": "Main",
+            "projectName": "snake_966489be",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
+
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "Main",
             "projectName": "snake_35735e9c",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "Main",
+            "projectName": "snake_52fcbae1",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
+            "name": "EdibleObject",
+            "request": "launch",
+            "mainClass": "EdibleObject",
+            "projectName": "snake_52fcbae1",
             "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
         },
         {
@@ -58,14 +83,6 @@
             "name": "Current File",
             "request": "launch",
             "mainClass": "${file}"
-        },
-        {
-            "type": "java",
-            "name": "App",
-            "request": "launch",
-            "mainClass": "App",
-            "projectName": "Snake_5139cac1",
-            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
         }
     ]
 }
