@@ -52,18 +52,6 @@ public class SnakeBody {
         this.currentDirection = direction;
     }
 
-    public Duration setMovementSpeed(String speedType){
-        Duration speed = Duration.millis(150);;
-       if(speedType.equalsIgnoreCase("Fast")){
-           speed = Duration.millis(100);
-       }else if (speedType.equalsIgnoreCase("Normal")){
-           speed = Duration.millis(150);
-       }else if(speedType.equalsIgnoreCase("Slow")){
-           speed = Duration.millis(300);
-       }
-       return speed;
-    }
-
 
     public void moveSnake() {
         // we already know that 3 body parts exists, head is the first and so on ....
