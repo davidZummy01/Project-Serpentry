@@ -8,10 +8,26 @@
             "type": "java",
             "name": "App",
             "request": "launch",
+            "mainClass": "classes.App",
+            "projectName": "snake_c3e9ce4f",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml,javafx.media"
+
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "classes/classes.App",
+            "projectName": "snake_c3e9ce4f",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml,javafx.media"
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
             "mainClass": "snakeModule/classes.App",
             "projectName": "snake_52fcbae1",
             "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml,javafx.media"
-
         },
         {
             "type": "java",
