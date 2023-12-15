@@ -1,8 +1,10 @@
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -13,6 +15,9 @@ public class GridController {
     private Scene scene;
 
     private Parent root;
+
+    @FXML
+    private Label currentScorenumber;
 
     public void resumeGame (ActionEvent event) throws IOException {
         System.out.println("resumed");
@@ -52,4 +57,13 @@ public class GridController {
          */
         return true;
     }
+
+    /* in progress, does not work as intended right now
+    public void updateScore (){
+        int currentScore = 7;
+        currentScorenumber.setText(String.valueOf(currentScore));
+    }
+
+     */
+
 }
