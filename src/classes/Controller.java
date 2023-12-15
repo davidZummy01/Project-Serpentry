@@ -52,6 +52,7 @@ public class Controller{
     private GridPane gridPane;
 
     private AudioEffect audioEffect;
+    private EdibleObject edibleObject;
 
     /*Should implement methods for the different labels in order to update their values later
     * See if you can break each of the switch methods into a common method that can be used in all of them*/
@@ -100,6 +101,10 @@ public class Controller{
         stage = (Stage)((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setScene(scene);
+        gridPane = new GridPane();
+        EdibleObject.spawnFruit(gridPane);
+        
+    
     }
 
     public void endGame(KeyEvent e){
@@ -140,14 +145,16 @@ public class Controller{
         audioEffect.playEffect();
     }
     public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
-        fetchStage(new File("gameView.fxml"), event);
+        //fetchStage(new File("gameView.fxml"), event);
 
+        generateGrid(event);
+        spawnObject(event);
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
     }
     /*----------------------------------------------------------------------------------------------------*/
 
-    public void resetChoices() throws MalformedURLException {
+    public void resetChoices() throws MalformedURLException {// cancel button in the difficulty settings scene
         //audioEffect = new AudioEffect(new File("buttonClick.wav"));
         //audioEffect.playEffect();
 

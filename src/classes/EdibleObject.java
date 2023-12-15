@@ -34,13 +34,14 @@ public class EdibleObject {
           GridPane.setColumnIndex(fruit, randomColumn);
           GridPane.setRowIndex(fruit, randomRow);
           gridPane.add(fruit, randomColumn, randomRow); 
-          System.out.println("Circle added to row " + randomRow + "and Column " + randomColumn);
+          System.out.println("Circle added to row " + randomRow + " and Column " + randomColumn);
         }
     }
 
     private static Circle createCircle(){
           Circle circle = new Circle(25, Color.GREEN);
           circle.setTranslateX(7.5);
+          circle.toFront();
           return circle;
      }
 
