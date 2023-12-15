@@ -9,9 +9,17 @@
             "name": "App",
             "request": "launch",
             "mainClass": "classes.App",
-            "projectName": "snake_c3e9ce4f",
+            "projectName": "snake-1_3ba8b712",
             "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml,javafx.media"
 
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "classes.App",
+            "projectName": "snake_c3e9ce4f",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml,javafx.media"
         },
         {
             "type": "java",
