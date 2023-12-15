@@ -1,5 +1,6 @@
-*.vscode/
-bin/
-*.class/
-/launch.json/
-/settings.json/
+.vscode
+bin
+*.class
+*.json
+javafx/
+/javafx/javafx-sdk-21.0.1/lib/
