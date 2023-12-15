@@ -3,6 +3,8 @@ import javafx.scene.Node;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.Stop;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.ArcType;
 import javafx.scene.shape.Circle;
@@ -86,21 +88,22 @@ public class SnakeBody {
 
 
 
-    public Rectangle drawBodyPartNode() {
-        Rectangle snakeRectangle = new Rectangle(36, 36);
-        Color randomBodyColor = getRandomColors();
-        snakeRectangle.setFill(randomBodyColor);
+    public Rectangle drawBodyPartNode(int i) {
+        int red = 255;
+        int green = 100;
+        int blue = 0;
+
+        int colorIntensity = 255 - i * 10;
+
+        Color bodyColor = Color.rgb(red, green, blue, colorIntensity / 255.0);
+
+        Rectangle snakeRectangle = new Rectangle(40, 40);
+        snakeRectangle.setFill(bodyColor);
+
         return snakeRectangle;
     }
 
 
-
-    public Color getRandomColors() { //This is to make the snakeBody rainbow
-        double green = Math.random();
-        double red = Math.random();
-        double blue = Math.random();
-        return new Color(red, green, blue, 1.0);
-    }
 
 
 
@@ -109,8 +112,8 @@ public class SnakeBody {
         int xCordTwo = 6;
         int xCordThree = 7;
         final int yCord = 8;
-        for (int i = 0; i < snakeLength; i++) {
-            Rectangle snakeRectangle = drawBodyPartNode(); //CREATE the rectangle for each bodyPart (3 times)
+        for (int i= 0; i < snakeLength; i++) {
+            Rectangle snakeRectangle = drawBodyPartNode(i); //CREATE the rectangle for each bodyPart (3 times)
             //StackPane bodyPart = new StackPane(); //create the bodypart (3 times)
             //bodyPart.getChildren().addAll(snakeRectangle);
         //    snakeBody.add(bodyPartOne); //add the body part to the LinkedList (3 times)
@@ -154,27 +157,6 @@ public class SnakeBody {
 
         }
 
-    }
-
-
-
-    public void growSnake(GridPane gridPane) {
-        StackPane finalBodyPart = snakeBody.getLast();
-        int row = GridPane.getRowIndex(finalBodyPart);
-        int column = GridPane.getColumnIndex(finalBodyPart);
-
-        // Create a new body part (rectangle) for the snake
-        Rectangle newBodyPart = drawBodyPartNode();
-        StackPane newStackPane = new StackPane();
-        newStackPane.getChildren().addAll(newBodyPart);
-
-        // Set the new body part position to the same as the final body part
-        GridPane.setColumnIndex(newStackPane, column);
-        GridPane.setRowIndex(newStackPane, row);
-
-        // Add the new body part to the gridPane and the snakeBody list
-        gridPane.add(newStackPane, column, row);
-        snakeBody.add(newStackPane);
     }
 
     int[] headCoordinates = new int[2];
@@ -240,8 +222,6 @@ public class SnakeBody {
         for (Node node : gridPane.getChildren()) {
             if (node instanceof Circle) {
                 gridPane.getChildren().remove(node);
-                growSnake(gridPane);
-
             }
         }
     }

@@ -4,18 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8383c574-e857-411b-ac60-d346de639d1d" name="Changes" comment="Redesigned despawn and collision method due to previous failure with success now">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="8383c574-e857-411b-ac60-d346de639d1d" name="Changes" comment="Added boundary collision to checkDeathCollision">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/EdibleObject.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/EdibleObjectController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/Main.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/Main.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/App3.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/App3.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BodyPartsPosition.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/SnakeBody.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/SnakeBody.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/SnakeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/SnakeController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/testgrid.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/testgrid.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -112,7 +103,7 @@
       <workItem from="1701901955963" duration="7882000" />
       <workItem from="1702222303676" duration="31626000" />
       <workItem from="1702344335505" duration="2831000" />
-      <workItem from="1702375524182" duration="17534000" />
+      <workItem from="1702375524182" duration="25051000" />
     </task>
     <task id="LOCAL-00001" summary="Added method to make the snakeBodyParts consist of random colors each time it spawns">
       <option name="closed" value="true" />
@@ -138,7 +129,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702245658650</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Added boundary collision to checkDeathCollision">
+      <option name="closed" value="true" />
+      <created>1702560785599</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1702560785599</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -159,7 +158,8 @@
     <MESSAGE value="Added method to make the snakeBodyParts consist of random colors each time it spawns" />
     <MESSAGE value="Finished methods to spawn the snake" />
     <MESSAGE value="Changed LinkedList type and adapted code. Also finished all collision methods." />
-    <option name="LAST_COMMIT_MESSAGE" value="Changed LinkedList type and adapted code. Also finished all collision methods." />
+    <MESSAGE value="Added boundary collision to checkDeathCollision" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added boundary collision to checkDeathCollision" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
