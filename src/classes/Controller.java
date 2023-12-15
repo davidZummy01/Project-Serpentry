@@ -184,6 +184,21 @@ public class Controller{
 
     }
 
+   
+     @FXML
+     public void spawnObject(ActionEvent event) {
+          EdibleObject.spawnFruit(gridPane);
+          EdibleObject fruit = new EdibleObject(gridPane);
+          System.out.print(fruit.toString());
+          
+     }
+     
+     @FXML
+     public void deSpawnObject(ActionEvent event) {
+          System.out.println("Attempting to despawn object");
+          EdibleObject.deSpawnObject(gridPane);
+     }
+
 
 }
 
