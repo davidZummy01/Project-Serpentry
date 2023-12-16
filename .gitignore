@@ -1,2 +1,5 @@
 .vscode/
 javafx/
+libraries/
+snake.iml/
+.idea/
