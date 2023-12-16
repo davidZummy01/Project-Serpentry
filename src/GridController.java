@@ -11,13 +11,17 @@ import java.io.IOException;
 
 public class GridController {
 
+    static int currentScore;
     private Stage stage;
     private Scene scene;
 
     private Parent root;
 
     @FXML
-    private Label currentScorenumber;
+    private Label currentScoreNumber;
+
+    @FXML
+    private Label highScoreNumber;
 
     public void resumeGame (ActionEvent event) throws IOException {
         System.out.println("resumed");
@@ -27,13 +31,13 @@ public class GridController {
         root = FXMLLoader.load(getClass().getResource("testgrid.fxml")); // change the fxml file to the fxml file running the code for the grid
         stage =(Stage)((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
-        stage.setScene(scene); //change the argument of this function to whatever the name of the grid scene is
+        stage.setScene(scene); //change the argument of this function to whatever the name of the grid scene is;
         stage.show();
     }
 
     public void pauseGame (ActionEvent event) throws IOException {
         System.out.println("paused");
-
+        //timeline.pause() // used when merged with snakebody branch.
 
         //will be done once merged with merging the grid
         root = FXMLLoader.load(getClass().getResource("pausedScreen.fxml")); // change the fxml file to the fxml file running the code for the grid
@@ -45,7 +49,11 @@ public class GridController {
 
     public boolean goToMenu (ActionEvent event){
         System.out.println("menu");
-
+        Grid.setHighScore(currentScore);
+        System.out.println(Grid.getHighScore());
+        //updateHighScore();
+        currentScore = 0;
+        //timeline.stop(); // used when merged with snakebody branch
         /*
         //will be done once merged with merging the grid
         root = FXMLLoader.load(getClass().getResource("pausedScreen.fxml")); // change the fxml file to the fxml file running the code for the menu
@@ -58,12 +66,14 @@ public class GridController {
         return true;
     }
 
-    /* in progress, does not work as intended right now
+
     public void updateScore (){
-        int currentScore = 7;
-        currentScorenumber.setText(String.valueOf(currentScore));
+        currentScore++;
+        currentScoreNumber.setText(String.valueOf(currentScore));
+        updateHighScore();
     }
 
-     */
-
+    public void updateHighScore (){
+        highScoreNumber.setText(String.valueOf(Grid.getHighScore()));
+    }
 }
