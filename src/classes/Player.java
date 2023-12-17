@@ -5,7 +5,7 @@ public class Player {
     private String playerName;
     private int highScore;
 
-    public void createPlayer (String playerName){
+    public Player (String playerName){
         this.playerName = playerName;
         this.highScore = 0;
     }

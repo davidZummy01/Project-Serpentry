@@ -1,6 +1,5 @@
 package classes;
 
-import javafx.animation.PauseTransition;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -9,22 +8,18 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
-import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
-import java.nio.file.attribute.AttributeView;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
-
-import javax.sound.sampled.*;
 
 public class Controller{
 
@@ -37,11 +32,25 @@ public class Controller{
     @FXML
     private ToggleGroup size;
     @FXML
+    private  Label firstPlayerName;
+    @FXML
     private  Label first;
+    @FXML
+    private  Label secondPlayerName;
     @FXML
     private  Label second;
     @FXML
+    private  Label thirdPlayerName;
+    @FXML
     private  Label third;
+    @FXML
+    private  Label fourthPlayerName;
+    @FXML
+    private  Label fourth;
+    @FXML
+    private  Label fifthPlayerName;
+    @FXML
+    private  Label fifth;
     @FXML
     private Stage stage;
     @FXML
@@ -185,9 +194,13 @@ public class Controller{
         //playerLabel = new Label(String.valueOf(player.get(playerName)));
     }
 
-    public void readPlayerName(TextField playerNameField){
-        Player player = new Player();
-        player.createPlayer(String.valueOf(playerNameField));
+    public void updateLeaderboardStandings (Leaderboard leaderboard){
+        Leaderboard()
+    }
+
+    public void readPlayerName(ActionEvent event, Leaderboard leaderboard){ //needs to be connected to next button or enter button on player name input screen that shows up before the actual grid.
+        //Player player = new Player();
+        leaderboard.createPlayer(String.valueOf(playerNameField));
 
     }
 
