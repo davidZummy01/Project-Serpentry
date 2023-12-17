@@ -34,23 +34,23 @@ public class Controller{
     @FXML
     private  Label firstPlayerName;
     @FXML
-    private  Label first;
+    private  Label firstPlayerHighScore;
     @FXML
     private  Label secondPlayerName;
     @FXML
-    private  Label second;
+    private  Label secondPlayerHighScore;
     @FXML
     private  Label thirdPlayerName;
     @FXML
-    private  Label third;
+    private  Label thirdPlayerHighScore;
     @FXML
     private  Label fourthPlayerName;
     @FXML
-    private  Label fourth;
+    private  Label fourthPlayerHighScore;
     @FXML
     private  Label fifthPlayerName;
     @FXML
-    private  Label fifth;
+    private  Label fifthPlayerHighScore;
     @FXML
     private Stage stage;
     @FXML
@@ -195,7 +195,7 @@ public class Controller{
     }
 
     public void updateLeaderboardStandings (Leaderboard leaderboard){
-        Leaderboard()
+
     }
 
     public void readPlayerName(ActionEvent event, Leaderboard leaderboard){ //needs to be connected to next button or enter button on player name input screen that shows up before the actual grid.
