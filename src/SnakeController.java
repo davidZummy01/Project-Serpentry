@@ -44,13 +44,11 @@ public class SnakeController {
 
         Timeline timeline = new Timeline(new KeyFrame(Duration.millis(140), event -> {
             snakeBody.moveSnake();
-            if(snakeBody.isFruitEaten){
+            if (snakeBody.isFruitEaten) {
                 snakeBody.deSpawnFruit(gridPane);
                 snakeBody.isFruitEaten = false;
             }
                 snakeBody.checkDeathCollision(gridPane);
-
-
         }));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();

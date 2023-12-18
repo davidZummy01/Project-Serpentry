@@ -166,7 +166,7 @@ public class SnakeBody {
         int columnIndex = GridPane.getColumnIndex(head);
         System.out.println("Head found at row " + rowIndex + " column " + columnIndex);
         headCoordinates[0] = rowIndex;
-        headCoordinates [1] = columnIndex;
+        headCoordinates[1] = columnIndex;
         return headCoordinates;
     }
 
@@ -219,11 +219,7 @@ public class SnakeBody {
     }
 
     public void deSpawnFruit(GridPane gridPane) {
-        for (Node node : gridPane.getChildren()) {
-            if (node instanceof Circle) {
-                gridPane.getChildren().remove(node);
-            }
-        }
+        gridPane.getChildren().removeIf(node -> node instanceof Circle);
     }
 
 
@@ -244,13 +240,14 @@ public class SnakeBody {
                 }
             }
         }
-        if(headCoordinates[0]<0 || headCoordinates[1]<0 || headCoordinates[0]>15 || headCoordinates[1]>14 ) {
+        if(getHeadCoordinates()[0]<0 || getHeadCoordinates()[1]<0 || getHeadCoordinates()[0]>15 || getHeadCoordinates()[1]>14 ) {
             isSnakeDead = true;
             System.out.println("WALL-DEAD");
             System.exit(1);
         }
         return isSnakeDead;
-    }
+}
+
 
 
 
