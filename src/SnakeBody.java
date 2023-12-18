@@ -53,6 +53,22 @@ public class SnakeBody {
     }
 
 
+    public double setSpeed (String SpeedType){
+        double speed;
+        if(SpeedType.equalsIgnoreCase("Slow")){
+            speed = 300;
+            return speed;
+        }else if(SpeedType.equalsIgnoreCase("Fast")){
+            speed = 100;
+            return speed;
+        }else{
+            speed = 200;
+            return speed;
+        }
+    }
+
+
+
     public void moveSnake() {
         // we already know that 3 body parts exists, head is the first and so on ....
         int incrementX = 0;

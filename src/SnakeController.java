@@ -15,7 +15,7 @@ public class SnakeController {
     @FXML
     private GridPane gridPane;
 
-    private SnakeBody snakeBody ;
+    private SnakeBody snakeBody;
 
     public void initialize(){
         snakeBody = new SnakeBody(gridPane);
@@ -25,38 +25,10 @@ public class SnakeController {
         gridPane.setOnKeyPressed(event -> moveSnakeWhenKeyPressed(event.getCode()));
         gridPane.requestFocus();
 
-        Timeline timeline = new Timeline(new KeyFrame(Duration.millis(200), event -> snakeBody.moveSnake()));
+        Timeline timeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Slow")), event -> snakeBody.moveSnake()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }
-
-
-
-  /*
-    public Duration setMovementSpeed(){
-        speedButton.setText("Normal");
-        speedButton.setSelected(false);
-        Duration normalSpeed = Duration.millis(150);
-        Duration fastSpeed = Duration.millis(100);
-        Duration slowSpeed = Duration.millis(200);
-        speedButton.setOnAction(event -> {
-            if (speedButton.isSelected()) {
-                speedButton.setText("Fast");
-                return fastSpeed;
-            } else if (speedButton.isSelected()) {
-                speedButton.setText("Slow");
-                return slowSpeed;
-            } else if (speedButton.isSelected()) {
-                speedButton.setText("Normal");
-                return normalSpeed;
-            }else{
-                speedButton.setText("Normal");
-                return normalSpeed;
-            }
-    }
-*/
-
-
 
     public void moveSnakeWhenKeyPressed (KeyCode code){
         System.out.println("Key pressed: "+ code);
@@ -85,10 +57,5 @@ public class SnakeController {
                 default -> snakeBody.setCurrentDirection(Direction.LEFT);
             }
         }
-
     }
-
-
-
-
 }
