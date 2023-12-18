@@ -4,11 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8383c574-e857-411b-ac60-d346de639d1d" name="Changes" comment="Added javafx/ to gitignore">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="8383c574-e857-411b-ac60-d346de639d1d" name="Changes" comment="Fixed some bugs">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/SnakeBody.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/SnakeBody.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/SnakeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/SnakeController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -105,7 +102,7 @@
       <workItem from="1701901955963" duration="7882000" />
       <workItem from="1702222303676" duration="31626000" />
       <workItem from="1702344335505" duration="2831000" />
-      <workItem from="1702375524182" duration="35815000" />
+      <workItem from="1702375524182" duration="36513000" />
     </task>
     <task id="LOCAL-00001" summary="Added method to make the snakeBodyParts consist of random colors each time it spawns">
       <option name="closed" value="true" />
@@ -155,7 +152,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702643002789</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Fixed some bugs">
+      <option name="closed" value="true" />
+      <created>1702902008928</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1702902008928</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -179,7 +184,8 @@
     <MESSAGE value="Added boundary collision to checkDeathCollision" />
     <MESSAGE value="Added gradient effect to the snake body." />
     <MESSAGE value="Added javafx/ to gitignore" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added javafx/ to gitignore" />
+    <MESSAGE value="Fixed some bugs" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed some bugs" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
