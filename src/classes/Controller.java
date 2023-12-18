@@ -194,8 +194,21 @@ public class Controller{
         //playerLabel = new Label(String.valueOf(player.get(playerName)));
     }
 
-    public void updateLeaderboardStandings (Leaderboard leaderboard){
+    public void updateLeaderboardStandingsLabels (Leaderboard leaderboard){ //this method can be used to update the labels in the leaderboard, instead of updateLabel method above
+        firstPlayerName.setText(leaderboard.getLeaderboard().get(0).getPlayerName());
+        firstPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(0).getHighScore()));
 
+        secondPlayerName.setText(leaderboard.getLeaderboard().get(1).getPlayerName());
+        secondPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(1).getHighScore()));
+
+        thirdPlayerName.setText(leaderboard.getLeaderboard().get(2).getPlayerName());
+        thirdPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(2).getHighScore()));
+
+        fourthPlayerName.setText(leaderboard.getLeaderboard().get(3).getPlayerName());
+        fourthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(3).getHighScore()));
+
+        fifthPlayerName.setText(leaderboard.getLeaderboard().get(4).getPlayerName());
+        fifthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(4).getHighScore()));
     }
 
     public void readPlayerName(ActionEvent event, Leaderboard leaderboard){ //needs to be connected to next button or enter button on player name input screen that shows up before the actual grid.
