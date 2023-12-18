@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8383c574-e857-411b-ac60-d346de639d1d" name="Changes" comment="Fixed some bugs">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="8383c574-e857-411b-ac60-d346de639d1d" name="Changes" comment="Fixed some bugs" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -102,7 +100,7 @@
       <workItem from="1701901955963" duration="7882000" />
       <workItem from="1702222303676" duration="31626000" />
       <workItem from="1702344335505" duration="2831000" />
-      <workItem from="1702375524182" duration="36513000" />
+      <workItem from="1702375524182" duration="36853000" />
     </task>
     <task id="LOCAL-00001" summary="Added method to make the snakeBodyParts consist of random colors each time it spawns">
       <option name="closed" value="true" />
@@ -160,7 +158,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702902008928</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Fixed some bugs">
+      <option name="closed" value="true" />
+      <created>1702902729005</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1702902729006</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
