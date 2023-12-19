@@ -63,6 +63,8 @@ public class Controller{
     private AudioEffect audioEffect;
     private EdibleObject edibleObject;
 
+    private Leaderboard leaderboard;
+
     /*Should implement methods for the different labels in order to update their values later
     * See if you can break each of the switch methods into a common method that can be used in all of them*/
 
@@ -194,7 +196,7 @@ public class Controller{
         //playerLabel = new Label(String.valueOf(player.get(playerName)));
     }
 
-    public void updateLeaderboardStandingsLabels (Leaderboard leaderboard){ //this method can be used to update the labels in the leaderboard, instead of updateLabel method above
+    public void updateLeaderboardStandingsLabels (){ //this method can be used to update the labels in the leaderboard, instead of updateLabel method above
         firstPlayerName.setText(leaderboard.getLeaderboard().get(0).getPlayerName());
         firstPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(0).getHighScore()));
 
@@ -211,7 +213,7 @@ public class Controller{
         fifthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(4).getHighScore()));
     }
 
-    public void readPlayerName(ActionEvent event, Leaderboard leaderboard){ //needs to be connected to next button or enter button on player name input screen that shows up before the actual grid.
+    public void readPlayerName(ActionEvent event){ //needs to be connected to next button or enter button on player name input screen that shows up before the actual grid.
         //Player player = new Player();
         leaderboard.createPlayer(String.valueOf(playerNameField));
 
