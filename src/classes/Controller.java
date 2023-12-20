@@ -189,12 +189,12 @@ public class Controller{
 
     /*-----------------------------------Update Labels Method---------------------------------------------------*/
 
-    public void updateLabel(String playerName, LinkedHashMap<String, Integer> player, Label playerLabel){//should update labels in the Leaderboard
+    // public void updateLabel(String playerName, LinkedHashMap<String, Integer> player, Label playerLabel){//should update labels in the Leaderboard
 
-        //String playerScore = String.valueOf(player.get(playerName));
-        //playerLabel.setText(playerScore);
-        //playerLabel = new Label(String.valueOf(player.get(playerName)));
-    }
+    //     //String playerScore = String.valueOf(player.get(playerName));
+    //     //playerLabel.setText(playerScore);
+    //     //playerLabel = new Label(String.valueOf(player.get(playerName)));
+    // }
 
     public void updateLeaderboardStandingsLabels (){ //this method can be used to update the labels in the leaderboard, instead of updateLabel method above
         firstPlayerName.setText(leaderboard.getLeaderboard().get(0).getPlayerName());
