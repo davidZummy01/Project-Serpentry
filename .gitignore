@@ -1,6 +1,6 @@
-.vscode/
-javafx/
-libraries/
-snake.iml
-.idea/
-bin/
+.vscode
+bin
+*.class
+*.json
+/javafx/javafx-sdk-21.0.1/lib/
+out/
