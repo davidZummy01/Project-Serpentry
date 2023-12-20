@@ -19,7 +19,7 @@ public class Player {
     }
 
     public void updatePlayerHighScore (int highScore){
-        this.highScore = highScore;
+        this.highScore = highScore;//this should maybe be an increment. e.g. highscore++
     }
 
 }

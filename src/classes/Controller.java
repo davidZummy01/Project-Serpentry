@@ -12,6 +12,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import javax.sound.sampled.LineUnavailableException;
@@ -52,7 +53,9 @@ public class Controller{
     @FXML
     private  Label fifthPlayerHighScore;
     @FXML
-    private Stage stage;
+    private Stage primaryStage;
+    @FXML
+    private Stage pauseStage;
     @FXML
     private Scene scene;
     @FXML
@@ -73,17 +76,17 @@ public class Controller{
     /*---------------------------------------Overloaded methods to get the appropriate stage---------------------------*/
     public void fetchStage(File fileName, ActionEvent event) throws IOException {//ActionEvent
         Parent root = FXMLLoader.load(getClass().getResource("/resources/" + String.valueOf(fileName)));
-        stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
+        primaryStage = (Stage) ((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
-        stage.setScene(scene);
-        stage.show();
+        primaryStage.setScene(scene);
+        primaryStage.show();
     }
     public void fetchStage(File fileName, MouseEvent event) throws IOException {//MouseEvent
         Parent root = FXMLLoader.load(getClass().getResource("/resources/" + String.valueOf(fileName)));
-        stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
+        primaryStage = (Stage) ((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
-        stage.setScene(scene);
-        stage.show();
+        primaryStage.setScene(scene);
+        primaryStage.show();
     }
     /*---------------------------------------------------------------------------------------------------*/
 
@@ -109,9 +112,9 @@ public class Controller{
        
     public void generateGrid(ActionEvent event) throws IOException{
         root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml"));
-        stage = (Stage)((Node)event.getSource()).getScene().getWindow();
+        primaryStage = (Stage)((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
-        stage.setScene(scene);
+        primaryStage.setScene(scene);
         gridPane = new GridPane();
         EdibleObject.spawnFruit(gridPane);
         
@@ -126,7 +129,8 @@ public class Controller{
     }
 
     @FXML
-    public void switchToMenu(ActionEvent event){
+    public void switchToMenu(ActionEvent event) throws IOException{
+        fetchStage(new File("StartMenu.fxml"), event);
         
     }
 
@@ -234,6 +238,20 @@ public class Controller{
           EdibleObject.deSpawnObject(gridPane);
      }
 
+     /*--------------------------------------------------------pause screen---------------------------------------------- */
+
+     public void pauseGame(ActionEvent event) throws IOException{//this method needs to stop the snake movement as well. 
+        Parent root = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
+        Scene pauseScene = new Scene(root);
+        pauseStage = new Stage();
+        pauseStage.setScene(pauseScene);
+        pauseStage.initModality(Modality.APPLICATION_MODAL);
+        pauseStage.show();
+     }
+
+     public void resumeGame(ActionEvent event){
+
+     }
 
 }
 

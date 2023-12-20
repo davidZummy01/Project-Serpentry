@@ -7,6 +7,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
@@ -17,14 +19,34 @@ public class App extends Application {
 
    //  Video by https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=22126
     @Override
-    public void start(Stage primaryStage) throws Exception {
+    public void start(Stage primaryStage) throws Exception, IOException {
         Parent root = FXMLLoader.load(getClass().getResource("/resources/startImage.fxml"));
 
         // Create a scene with the layout and set it on the stage
         Scene scene = new Scene(root);
         primaryStage.setScene(scene);
+        root.requestFocus();
         // Show the stage
         primaryStage.show();
+
+        scene.setOnKeyPressed( e ->{
+            if (e.getCode().equals(KeyCode.P)) {
+                try{
+                System.out.print("Hello there");
+
+                Parent root1 = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
+                primaryStage.getScene().setRoot(root1);
+
+                e.consume();
+                // Scene scene1 = new Scene(root1);
+                // primaryStage.setScene(scene1);
+                // primaryStage.show();
+                }
+             catch(IOException exception){
+                System.out.print("Hello there");
+            }
+        }
+        });
 
         //open the exitConfirmation stage
         primaryStage.setOnCloseRequest(event -> {
