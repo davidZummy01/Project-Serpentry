@@ -114,14 +114,12 @@ public class Controller{
     }
 
     public void generateGrid(ActionEvent event) throws IOException{
+        gridPane = new GridPane();
         root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml"));
-        Stage primaryStage = (Stage)((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         primaryStage.setScene(scene);
-        gridPane = new GridPane();
         EdibleObject.spawnFruit(gridPane);
-        
-        runGame();
+        runGame(gridPane);
     }
 
     public void endGame(KeyEvent e){
@@ -164,7 +162,6 @@ public class Controller{
     }
     public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         fetchStage(new File("gameView.fxml"), event);
-
         generateGrid(event);
         spawnObject(event);
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
@@ -257,14 +254,10 @@ public class Controller{
      }
 
 
-    public void runGame(){
-        GridPane gridPane = new GridPane();
+    public void runGame(GridPane gridPane){
         System.out.println("No");
-        
-
-        snakeBody = new SnakeBody(gridPane);
+        snakeBody = new SnakeBody();
         snakeBody.spawnSnakeBody(3, gridPane);
-
         gridPane.setFocusTraversable(true);
         gridPane.setOnKeyPressed(event -> moveSnakeWhenKeyPressed(event.getCode()));
         gridPane.requestFocus();

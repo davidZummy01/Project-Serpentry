@@ -27,7 +27,6 @@ public class SnakeBody {
     int xCordTwo = 6;
     int headxCord = 7;
     final int yCord = 8;
-    private GridPane gridPane;
     private LinkedList<StackPane> snakeBody;
 
     private Direction currentDirection;
@@ -42,9 +41,8 @@ public class SnakeBody {
     boolean isSnakeDead = false;
 
 
-    public SnakeBody(GridPane gridPane) {
+    public SnakeBody() {
         this.snakeBody = new LinkedList<>();
-        this.gridPane = gridPane;
         this.currentDirection = Direction.RIGHT;
     }
 
@@ -120,7 +118,7 @@ public class SnakeBody {
 
     }
 
-    public void growSnake() {
+    public void growSnake(GridPane gridPane) {
 
         StackPane oldSnakeTailPane = snakeBody.getLast();
 
@@ -128,7 +126,7 @@ public class SnakeBody {
         int oldTailColumnIndex = GridPane.getColumnIndex(oldSnakeTailPane);
         
         Rectangle newSnakeTailElement = new Rectangle();
-        newSnakeTailElement = drawBodyPartNode(); //create and assign dimensions and color to new snake rectanlge bodypart
+        newSnakeTailElement = drawBodyPartNode(snakeBody.size()); //create and assign dimensions and color to new snake rectanlge bodypart
 
         StackPane newSnakeTailPane = new StackPane();
         newSnakeTailPane.getChildren().addAll(newSnakeTailElement);
@@ -141,23 +139,21 @@ public class SnakeBody {
     }
 
 
-    public Rectangle drawBodyPartNode() {
+    public Rectangle drawBodyPartNode(int i) {
         Rectangle snakeRectangle = new Rectangle(37, 22);
-        Color randomBodyColor = getRandomColors();
-        snakeRectangle.setFill(randomBodyColor);
+        int baseRed = 255;
+        int baseGreen = 140;
+        int baseBlue = 0;
+        double opacity = 1.0 - i * 0.2; // Adjust opacity based on your logic
+        Color gradientBodyColor = Color.rgb(baseRed, baseGreen, baseBlue, opacity);
+        snakeRectangle.setFill(gradientBodyColor);
         return snakeRectangle;
     }
 
-    public Color getRandomColors() { //This is to make the snakeBody rainbow
-        double green = Math.random();
-        double red = Math.random();
-        double blue = Math.random();
-        return new Color(red, green, blue, 1.0);
-    }
 
     public void spawnSnakeBody(int snakeLength, GridPane gridPane) {
         for (int i = 0; i < snakeLength; i++) {
-            Rectangle snakeRectangle = drawBodyPartNode(); //CREATE the rectangle for each bodyPart (3 times)
+            Rectangle snakeRectangle = drawBodyPartNode(i); //CREATE the rectangle for each bodyPart (3 times)
             //StackPane bodyPart = new StackPane(); //create the bodypart (3 times)
             //bodyPart.getChildren().addAll(snakeRectangle);
             //    snakeBody.add(bodyPartOne); //add the body part to the LinkedList (3 times)
@@ -199,6 +195,7 @@ public class SnakeBody {
             }
 
         }
+        System.out.println("SNAKE SPAWNED");
 
     }
 
@@ -210,7 +207,7 @@ public class SnakeBody {
         return new int [] {rowIndex,columnIndex};
     }
 
-                        // for(Node: node)
+
 
 
     public boolean checkDeathCollision(GridPane gridPane) {
@@ -238,7 +235,7 @@ public class SnakeBody {
             return isSnakeDead;
     }
 
-    public boolean checkEatenFruit() {
+    public boolean checkEatenFruit(GridPane gridPane) {
         if (Arrays.equals(EdibleObject.getObjectCoordinates(gridPane), getHeadCoordinates())) {
             isFruitEaten = true;
             System.out.println("Collided!");
