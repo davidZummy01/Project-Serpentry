@@ -1,4 +1,4 @@
-package classes;
+/* package classes;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -60,3 +60,4 @@ public class SnakeController {
         }
     }
 }
+ */

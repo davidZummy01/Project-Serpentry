@@ -14,13 +14,16 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.util.Duration;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
-import java.util.LinkedHashMap;
 
 public class Controller{
 
@@ -65,6 +68,7 @@ public class Controller{
 
     private AudioEffect audioEffect;
     private EdibleObject edibleObject;
+    private SnakeBody snakeBody;
 
     private Leaderboard leaderboard;
 
@@ -109,16 +113,15 @@ public class Controller{
 
     }
 
-       
     public void generateGrid(ActionEvent event) throws IOException{
         root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml"));
-        primaryStage = (Stage)((Node)event.getSource()).getScene().getWindow();
+        Stage primaryStage = (Stage)((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         primaryStage.setScene(scene);
         gridPane = new GridPane();
         EdibleObject.spawnFruit(gridPane);
         
-    
+        runGame();
     }
 
     public void endGame(KeyEvent e){
@@ -160,7 +163,7 @@ public class Controller{
         audioEffect.playEffect();
     }
     public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
-        //fetchStage(new File("gameView.fxml"), event);
+        fetchStage(new File("gameView.fxml"), event);
 
         generateGrid(event);
         spawnObject(event);
@@ -253,6 +256,52 @@ public class Controller{
 
      }
 
+
+    public void runGame(){
+        GridPane gridPane = new GridPane();
+        System.out.println("No");
+        
+
+        snakeBody = new SnakeBody(gridPane);
+        snakeBody.spawnSnakeBody(3, gridPane);
+
+        gridPane.setFocusTraversable(true);
+        gridPane.setOnKeyPressed(event -> moveSnakeWhenKeyPressed(event.getCode()));
+        gridPane.requestFocus();
+
+        Timeline timeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Slow")), event -> snakeBody.moveSnake()));
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+    }
+
+    public void moveSnakeWhenKeyPressed (KeyCode code){
+        System.out.println("Key pressed: "+ code);
+        if(snakeBody.getCurrentDirection() == Direction.UP){
+            switch (code) {
+                case A -> snakeBody.setCurrentDirection(Direction.LEFT);
+                case D -> snakeBody.setCurrentDirection(Direction.RIGHT);
+                default -> snakeBody.setCurrentDirection(Direction.UP);
+            }
+        } else if(snakeBody.getCurrentDirection() == Direction.DOWN){
+            switch (code) {
+                case A -> snakeBody.setCurrentDirection(Direction.LEFT);
+                case D -> snakeBody.setCurrentDirection(Direction.RIGHT);
+                default -> snakeBody.setCurrentDirection(Direction.DOWN);
+            }
+        }else if (snakeBody.getCurrentDirection() == Direction.RIGHT){
+            switch (code) {
+                case W -> snakeBody.setCurrentDirection(Direction.UP);
+                case S -> snakeBody.setCurrentDirection(Direction.DOWN);
+                default -> snakeBody.setCurrentDirection(Direction.RIGHT);
+            }
+        }else{
+            switch (code) {
+                case W -> snakeBody.setCurrentDirection(Direction.UP);
+                case S -> snakeBody.setCurrentDirection(Direction.DOWN);
+                default -> snakeBody.setCurrentDirection(Direction.LEFT);
+            }
+        }
+    }
 }
 
 
