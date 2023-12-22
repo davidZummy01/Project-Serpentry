@@ -3,11 +3,14 @@ package classes;
 
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
 
 import javax.sound.sampled.LineUnavailableException;
@@ -16,37 +19,74 @@ import java.io.IOException;
 
 
 public class App extends Application {
-
-   //  Video by https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=22126
     @Override
     public void start(Stage primaryStage) throws Exception, IOException {
         Parent root = FXMLLoader.load(getClass().getResource("/resources/startImage.fxml"));
 
         // Create a scene with the layout and set it on the stage
-        Scene scene = new Scene(root);
-        primaryStage.setScene(scene);
+        Scene primaryScene = new Scene(root);
+        primaryStage.setScene(primaryScene);
         root.requestFocus();
         // Show the stage
         primaryStage.show();
 
-        scene.setOnKeyPressed( e ->{
-            if (e.getCode().equals(KeyCode.P)) {
-                try{
-                System.out.print("Hello there");
+        /* --------------------------------- pause screen experimental code --------------------------- */
 
-                Parent root1 = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
-                primaryStage.getScene().setRoot(root1);
+        // scene.setOnKeyPressed( e ->{ //trying to connect the pause screen to a key
+        //     if (e.getCode().equals(KeyCode.P)) {
+        //         try{
+        //         System.out.print("Hello there");
 
-                e.consume();
-                // Scene scene1 = new Scene(root1);
-                // primaryStage.setScene(scene1);
-                // primaryStage.show();
+        //         Parent root1 = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
+        //         primaryStage.getScene().setRoot(root1);
+
+        //         e.consume();
+        //         // Scene scene1 = new Scene(root1);
+        //         // primaryStage.setScene(scene1);
+        //         // primaryStage.show();
+        //         }
+        //      catch(IOException exception){
+        //         System.out.print("Hello there");
+        //     }
+        // }
+        // });
+        Parent root1 = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
+        final Scene pauseScene = new Scene(root1);
+        
+        final EventHandler<KeyEvent> primaryScenePauseFilter = new EventHandler<>() {
+            final KeyCombination pauseKeyCombo = new KeyCodeCombination(KeyCode.P, KeyCombination.CONTROL_DOWN);
+        
+            public void handle(KeyEvent e) {
+                if (pauseKeyCombo.match(e)) {
+
+                    if (primaryStage.getScene() == primaryScene) {
+                        primaryStage.setScene(pauseScene);
+                        root1.requestFocus();
+
+                    } else if (primaryStage.getScene() == pauseScene) {
+                        primaryStage.setScene(primaryScene);
+                        root.requestFocus();
+                    }
+                    e.consume();
                 }
-             catch(IOException exception){
-                System.out.print("Hello there");
             }
-        }
-        });
+        };
+        
+        final EventHandler<KeyEvent> pauseSceneResumeFilter = new EventHandler<>() {
+            final KeyCombination resumeKeyCombo = new KeyCodeCombination(KeyCode.R, KeyCombination.CONTROL_DOWN);
+        
+            public void handle(KeyEvent e) {
+                
+                if (resumeKeyCombo.match(e)) {
+                    primaryStage.setScene(primaryScene);
+                    e.consume();
+                }
+            }
+        };
+        
+        primaryScene.addEventFilter(KeyEvent.KEY_PRESSED, primaryScenePauseFilter);
+        pauseScene.addEventFilter(KeyEvent.KEY_PRESSED, pauseSceneResumeFilter);
+        /*----------------------------------------------------------------------------------------------------- */
 
         //open the exitConfirmation stage
         primaryStage.setOnCloseRequest(event -> {
