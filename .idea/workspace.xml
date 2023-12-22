@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8383c574-e857-411b-ac60-d346de639d1d" name="Changes" comment="finalized changes in commited files">
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/lib2.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/libraries/lib.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/lib.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="8383c574-e857-411b-ac60-d346de639d1d" name="Changes" comment="Fixed null pointer and invocation target exception">
       <change beforePath="$PROJECT_DIR$/out/production/snake/classes/App.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/App.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/snake/classes/AudioEffect.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/AudioEffect.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" afterDir="false" />
@@ -17,8 +13,6 @@
       <change beforePath="$PROJECT_DIR$/out/production/snake/classes/Menu.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/Menu.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/snake/classes/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/Player.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/classes/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/Controller.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/classes/SnakeBody.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/SnakeBody.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -112,6 +106,15 @@
       <workItem from="1701781980654" duration="3304000" />
       <workItem from="1701901955963" duration="7882000" />
     </task>
+    <task id="LOCAL-00001" summary="Fixed null pointer and invocation target exception">
+      <option name="closed" value="true" />
+      <created>1703277896629</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1703277896629</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -127,6 +130,10 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Fixed null pointer and invocation target exception" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed null pointer and invocation target exception" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
