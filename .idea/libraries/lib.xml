@@ -1,6 +1,16 @@
 <component name="libraryTable">
   <library name="lib">
     <CLASSES>
+<<<<<<< HEAD
+      <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx-swt.jar!/" />
+      <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.web.jar!/" />
+      <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.controls.jar!/" />
+      <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.base.jar!/" />
+      <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.graphics.jar!/" />
+      <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.media.jar!/" />
+      <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.fxml.jar!/" />
+      <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.swing.jar!/" />
+=======
       <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.base.jar!/" />
       <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.swing.jar!/" />
       <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.web.jar!/" />
@@ -9,6 +19,7 @@
       <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.media.jar!/" />
       <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.controls.jar!/" />
       <root url="jar://$PROJECT_DIR$/javafx/javafx-sdk-21.0.1/lib/javafx.graphics.jar!/" />
+>>>>>>> Main-Testing
     </CLASSES>
     <JAVADOC />
     <SOURCES />
