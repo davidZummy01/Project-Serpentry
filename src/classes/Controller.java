@@ -115,7 +115,8 @@ public class Controller{
 
     public void generateGrid(ActionEvent event) throws IOException{
         root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml"));
-        Stage primaryStage = (Stage)((Node)event.getSource()).getScene().getWindow();
+        // return null
+        //Stage primaryStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         primaryStage.setScene(scene);
         gridPane = new GridPane();
@@ -259,8 +260,8 @@ public class Controller{
 
     public void runGame(){
         GridPane gridPane = new GridPane();
-        System.out.println("No");
-        
+        // Global
+        primaryStage = new Stage();        
 
         snakeBody = new SnakeBody(gridPane);
         snakeBody.spawnSnakeBody(3, gridPane);
