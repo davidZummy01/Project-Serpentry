@@ -4,21 +4,93 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "classes.App",
+            "projectName": "snake-1_3ba8b712",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml,javafx.media"
 
+        },
         {
             "type": "java",
             "name": "App",
             "request": "launch",
-            "mainClass": "SnakeBody",
-            "projectName": "snake_dcbe59fa",
+            "mainClass": "classes.App",
+            "projectName": "snake_c3e9ce4f",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml,javafx.media"
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "classes/classes.App",
+            "projectName": "snake_c3e9ce4f",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml,javafx.media"
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "snakeModule/classes.App",
+            "projectName": "snake_52fcbae1",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml,javafx.media"
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "classes/classes.App",
+            "projectName": "snake_52fcbae1",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml,javafx.media"
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "classes.App",
+            "projectName": "snake_52fcbae1",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml,javafx.media"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "Main",
+            "projectName": "snake_966489be",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
+
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "Main",
+            "projectName": "snake_35735e9c",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "Main",
+            "projectName": "snake_52fcbae1",
+            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
+            "name": "EdibleObject",
+            "request": "launch",
+            "mainClass": "EdibleObject",
+            "projectName": "snake_52fcbae1",
             "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
         },
         {
             "type": "java",
             "name": "Current File",
             "request": "launch",
-            "mainClass": "${file}",
-            "vmArgs": "--module-path \"javafx/javafx-sdk-21.0.1/lib\" --add-modules=javafx.controls,javafx.fxml"
+            "mainClass": "${file}"
         }
     ]
 }

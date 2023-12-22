@@ -1,8 +1,9 @@
+package classes;
+
 import java.awt.event.KeyEvent;
 
 import javafx.geometry.Insets;
 import javafx.scene.Node;
-import javafx.scene.control.skin.TextInputControlSkin.Direction;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
@@ -38,7 +39,9 @@ public class SnakeBody {
 
 
     boolean snakeCollided = false;
-    boolean didSnakeEat = false;
+    boolean isFruitEaten = false;
+    boolean isSnakeDead = false;
+
 
     public SnakeBody(GridPane gridPane) {
         this.snakeBody = new LinkedList<>();
@@ -114,7 +117,7 @@ public class SnakeBody {
             case RIGHT -> angle = 0;
             case LEFT -> angle = 180;
         }
-        snakeHead.getRotate(angle);
+        snakeHead.setRotate(angle);
 
     }
 
@@ -235,9 +238,9 @@ public class SnakeBody {
             }
             return isSnakeDead;
     }
-/*
+
     public boolean checkEatenFruit() {
-        if (Arrays.equals(getFruitCoordinates(gridPane), getHeadCoordinates())) {
+        if (Arrays.equals(EdibleObject.getObjectCoordinates(gridPane), getHeadCoordinates())) {
             isFruitEaten = true;
             System.out.println("Collided!");
 
@@ -248,5 +251,5 @@ public class SnakeBody {
         return isFruitEaten;
 
     }
-*/
+
 }
