@@ -1,3 +1,4 @@
+import classes.Grid;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,12 +17,6 @@ public class GridController {
     private Scene scene;
 
     private Parent root;
-
-    @FXML
-    private Label currentScoreNumber;
-
-    @FXML
-    private Label highScoreNumber;
 
     public void resumeGame (ActionEvent event) throws IOException {
         System.out.println("resumed");
@@ -66,14 +61,4 @@ public class GridController {
         return true;
     }
 
-
-    public void updateScore (){
-        currentScore++;
-        currentScoreNumber.setText(String.valueOf(currentScore));
-        updateHighScore();
-    }
-
-    public void updateHighScore (){
-        highScoreNumber.setText(String.valueOf(Grid.getHighScore()));
-    }
 }

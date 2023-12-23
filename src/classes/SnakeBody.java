@@ -67,7 +67,7 @@ public class SnakeBody {
             growSnake(gridPane);
             EdibleObject.spawnFruit(gridPane);
         }
-
+        Grid.updateCurrentScore(checkEatenFruit(gridPane));
         int incrementX = 0;
         int incrementY = 0;
 
