@@ -70,6 +70,8 @@ public class Controller{
     private EdibleObject edibleObject;
     private SnakeBody snakeBody;
 
+    private Timeline gameTimeline;
+
     private Leaderboard leaderboard;
 
     /*Should implement methods for the different labels in order to update their values later
@@ -243,14 +245,17 @@ public class Controller{
 
      /*--------------------------------------------------------pause screen---------------------------------------------- */
 
-     public void pauseGame(ActionEvent event) throws IOException{//this method needs to stop the snake movement as well. 
-        Parent root = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
+    public void pauseGame(ActionEvent event) throws IOException{//this method needs to stop the snake movement as well.
+        System.out.println("paused");
+        root = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
+        primaryStage =(Stage)((Node)event.getSource()).getScene().getWindow();
         Scene pauseScene = new Scene(root);
-        pauseStage = new Stage();
-        pauseStage.setScene(pauseScene);
-        pauseStage.initModality(Modality.APPLICATION_MODAL);
-        pauseStage.show();
-     }
+        primaryStage.setScene(pauseScene);
+        //primaryStage.initModality(Modality.APPLICATION_MODAL);
+        gameTimeline.pause();
+        //pauseStage.initModality(Modality.APPLICATION_MODAL);
+        primaryStage.show();
+    }
 
      public void resumeGame(ActionEvent event){
 
@@ -263,10 +268,10 @@ public class Controller{
         gridPane.setFocusTraversable(true);
         gridPane.setOnKeyPressed(event -> moveSnakeWhenKeyPressed(event.getCode()));
         gridPane.requestFocus();
-
-        Timeline timeline = new Tzzimeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Slow")), event -> snakeBody.moveSnake()));
-        timeline.setCycleCount(Timeline.INDEFINITE);
-        timeline.play();
+        gameTimeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Fast")), event -> snakeBody.moveSnake(gridPane)));
+        //Timeline timeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Fast")), event -> snakeBody.moveSnake(gridPane)));
+        gameTimeline.setCycleCount(Timeline.INDEFINITE);
+        gameTimeline.play();
     }
 
     public void moveSnakeWhenKeyPressed (KeyCode code){
