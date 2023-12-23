@@ -65,6 +65,7 @@ public class Controller{
     private Parent root;
     @FXML
     private GridPane gridPane;
+
     private AudioEffect audioEffect;
     private EdibleObject edibleObject;
     private SnakeBody snakeBody;
@@ -262,7 +263,8 @@ public class Controller{
         gridPane.setFocusTraversable(true);
         gridPane.setOnKeyPressed(event -> moveSnakeWhenKeyPressed(event.getCode()));
         gridPane.requestFocus();
-        Timeline timeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Fast")), event -> snakeBody.moveSnake(gridPane)));
+
+        Timeline timeline = new Tzzimeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Slow")), event -> snakeBody.moveSnake()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }
