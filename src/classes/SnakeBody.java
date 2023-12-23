@@ -144,7 +144,7 @@ public class SnakeBody {
         int baseRed = 255;
         int baseGreen = 140;
         int baseBlue = 0;
-        double opacity = 1.0 - i * 0.2; // Adjust opacity based on your logic
+        double opacity = 1.0 - i * 0.2; // Can be adjusted based on tests
         Color gradientBodyColor = Color.rgb(baseRed, baseGreen, baseBlue, opacity);
         snakeRectangle.setFill(gradientBodyColor);
         return snakeRectangle;
