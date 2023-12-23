@@ -4,6 +4,7 @@ import java.awt.event.KeyEvent;
 
 import javafx.geometry.Insets;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
@@ -15,6 +16,7 @@ import javafx.scene.transform.Rotate;
 import javafx.util.Duration;
 import javafx.scene.shape.Rectangle;
 import org.w3c.dom.css.Rect;
+import java.util.Random;
 
 import java.util.Arrays;
 import java.util.LinkedList;
@@ -43,7 +45,7 @@ public class SnakeBody {
 
     public SnakeBody() {
         this.snakeBody = new LinkedList<>();
-        this.currentDirection = Direction.RIGHT;
+        this.currentDirection = Direction.UP;
     }
 
     public Direction getCurrentDirection(){
@@ -99,7 +101,7 @@ public class SnakeBody {
 
         int newRowIndex = currentRowIndex + incrementY;
         int newColumnIndex = currentColumnIndex + incrementX;
-
+        //If moving up current row is set to -1 giving errors
         GridPane.setRowIndex(snakeHead, newRowIndex);
         GridPane.setColumnIndex(snakeHead, newColumnIndex);
         bodyDirection(snakeHead, currentDirection);
@@ -150,9 +152,11 @@ public class SnakeBody {
         return snakeRectangle;
     }
 
-
+    // TODO: Currently adds 3 new collumns or rows before the snake dies
     public void spawnSnakeBody(int snakeLength, GridPane gridPane) {
+        
         for (int i = 0; i < snakeLength; i++) {
+            System.out.println("does it work");
             Rectangle snakeRectangle = drawBodyPartNode(i); //CREATE the rectangle for each bodyPart (3 times)
             //StackPane bodyPart = new StackPane(); //create the bodypart (3 times)
             //bodyPart.getChildren().addAll(snakeRectangle);
@@ -161,6 +165,7 @@ public class SnakeBody {
                 bodyPartThree.getChildren().addAll(snakeRectangle);
                 gridPane.add(bodyPartThree, xCordOne, yCord); //adds first bodyPart to grid
                 snakeBody.add(bodyPartThree);
+                
             }
             if (i == 1) {
                 bodyPartTwo.getChildren().addAll(snakeRectangle);
@@ -190,12 +195,19 @@ public class SnakeBody {
                 StackPane.setMargin(eyeBallOne, new Insets(-12, -7, 0, 0));
                 StackPane.setMargin(eyeBallTwo, new Insets(0, -7, -12, 0));
                 StackPane.setMargin(tongue, new Insets(-6, -39, -6, 0));
-                gridPane.add(head, headxCord, yCord);
                 snakeBody.add(head);
+                head.toFront();
+
+                gridPane.add(head, headxCord, yCord); 
+                
+                
+                System.out.println("...");
+
             }
 
         }
         System.out.println("SNAKE SPAWNED");
+        
 
     }
 

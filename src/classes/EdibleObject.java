@@ -14,7 +14,8 @@ public class EdibleObject {
         this.coordinates = getObjectCoordinates(gridPane);
     }
 
-    public static void spawnFruit(GridPane gridPane){
+     public static void spawnFruit(GridPane gridPane){
+          System.out.println("spawn fruit");
         Circle fruit = createCircle();
         Random random = new Random();
         
@@ -25,6 +26,7 @@ public class EdibleObject {
         Boolean circleFound = false;
         for (Node node : gridPane.getChildren()){
             if (node instanceof Circle){
+               System.err.println("Circle found");
                circleFound = true;
                break;
             }    
@@ -33,7 +35,7 @@ public class EdibleObject {
         if(!circleFound){
           GridPane.setColumnIndex(fruit, randomColumn);
           GridPane.setRowIndex(fruit, randomRow);
-          gridPane.add(fruit, randomColumn, randomRow); 
+          gridPane.getChildren().add(fruit); 
           System.out.println("Circle added to row " + randomRow + " and Column " + randomColumn);
         }
     }

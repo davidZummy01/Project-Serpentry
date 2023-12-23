@@ -114,12 +114,11 @@ public class Controller{
     }
 
     public void generateGrid(ActionEvent event) throws IOException{
-        gridPane = new GridPane();
         root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml"));
         scene = new Scene(root);
         primaryStage.setScene(scene);
-        EdibleObject.spawnFruit(gridPane);
-        runGame(gridPane);
+        this.gridPane = (GridPane) root.lookup("#gridPane");
+        runGame(this.gridPane);
     }
 
     public void endGame(KeyEvent e){
@@ -164,8 +163,11 @@ public class Controller{
         fetchStage(new File("gameView.fxml"), event);
         generateGrid(event);
         spawnObject(event);
+        this.primaryStage.show();
+        
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
+        System.out.println("done switcg to gp scene");
     }
     /*----------------------------------------------------------------------------------------------------*/
 
@@ -226,9 +228,10 @@ public class Controller{
    
      @FXML
      public void spawnObject(ActionEvent event) {
-          EdibleObject.spawnFruit(gridPane);
-          EdibleObject fruit = new EdibleObject(gridPane);
-          System.out.print(fruit.toString());
+        System.out.println("spawn obj");
+        EdibleObject.spawnFruit(this.gridPane);
+          //EdibleObject fruit = new EdibleObject(gridPane);
+          //System.out.print(fruit.toString());
           
      }
      
@@ -255,7 +258,6 @@ public class Controller{
 
 
     public void runGame(GridPane gridPane){
-        System.out.println("No");
         snakeBody = new SnakeBody();
         snakeBody.spawnSnakeBody(3, gridPane);
         gridPane.setFocusTraversable(true);
