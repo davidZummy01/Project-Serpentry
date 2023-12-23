@@ -1,7 +1,11 @@
+package classes;
+
 //import java.util.ArrayList;
 public class Grid {
     //static int currentScore = 0;
     static int highScore = 0;
+
+    static int currentScore = 0;
 
 
 
@@ -13,7 +17,16 @@ public class Grid {
     }
 
      */
+    public static void updateCurrentScore (boolean checkFruitEaten){
+        if (checkFruitEaten){
+            currentScore++;
+            System.out.print("SIUUU");
+        }
+    }
 
+    public static int getCurrentScore(){
+        return currentScore;
+    }
 
 
     public static void setHighScore (int currentScore) { //if snake dies

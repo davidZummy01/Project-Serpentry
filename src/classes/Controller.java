@@ -78,6 +78,13 @@ public class Controller{
 
     private Leaderboard leaderboard;
 
+
+    @FXML
+    private Label currentScoreNumber;
+
+    @FXML
+    private Label highScoreNumber;
+
     /*Should implement methods for the different labels in order to update their values later
     * See if you can break each of the switch methods into a common method that can be used in all of them*/
 
@@ -250,20 +257,34 @@ public class Controller{
      /*--------------------------------------------------------pause screen---------------------------------------------- */
 
     public void pauseGame(ActionEvent event) throws IOException{//this method needs to stop the snake movement as well.
-        System.out.println("paused");
+        System.out.println("PAUSED");
         root = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
         primaryStage =(Stage)((Node)event.getSource()).getScene().getWindow();
         Scene pauseScene = new Scene(root);
         primaryStage.setScene(pauseScene);
         //primaryStage.initModality(Modality.APPLICATION_MODAL);
-        gameTimeline.pause();
+            gameTimeline.pause();
+        //gameTimeline.setCycleCount(0);
         //pauseStage.initModality(Modality.APPLICATION_MODAL);
         primaryStage.show();
     }
 
-     public void resumeGame(ActionEvent event){
 
-     }
+    public void resumeGame (ActionEvent event) throws IOException {
+        System.out.println("resumed");
+
+        /*
+        //will be done once merged with merging the grid
+        root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml")); // change the fxml file to the fxml file running the code for the grid
+        primaryStage =(Stage)((Node)event.getSource()).getScene().getWindow();
+        scene = new Scene(root);
+        primaryStage.setScene(scene); //change the argument of this function to whatever the name of the grid scene is;
+        primaryStage.show();
+
+         */
+    }
+
+
 
 
     public void runGame(GridPane gridPane){
@@ -311,6 +332,15 @@ public class Controller{
                 default -> snakeBody.setCurrentDirection(Direction.LEFT);
             }
         }
+    }
+
+    public void updateScoreLabel (){
+            currentScoreNumber.setText(String.valueOf(Grid.getCurrentScore()));
+            updateHighScore();
+    }
+
+    public void updateHighScore (){
+        highScoreNumber.setText(String.valueOf(Grid.getHighScore()));
     }
 }
 
