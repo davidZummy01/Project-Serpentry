@@ -12,15 +12,19 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 
+//TODO: Fix the speed settings with radioButtons
+
+//TODO: Fix bug where snake body moves ontop of head before death
+
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
+
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -30,9 +34,9 @@ public class Controller{
     @FXML
     private TextField playerNameField;
     @FXML
-    private RadioButton slowSpeed, normalSpeed, fastSpeed;
+    private RadioButton radioButton;
     @FXML
-    private ToggleGroup speedGroup;
+    private ToggleGroup speed;
     @FXML
     private ToggleGroup size;
     @FXML
@@ -67,8 +71,8 @@ public class Controller{
     private GridPane gridPane;
 
     private AudioEffect audioEffect;
-    private EdibleObject edibleObject;
     private SnakeBody snakeBody;
+
 
     private Timeline gameTimeline;
 
@@ -82,7 +86,6 @@ public class Controller{
     /*---------------------------------------Overloaded methods to get the appropriate stage---------------------------*/
     public void fetchStage(File fileName, ActionEvent event) throws IOException {//ActionEvent
         Parent root = FXMLLoader.load(getClass().getResource("/resources/" + String.valueOf(fileName)));
-        this.root = root;
         primaryStage = (Stage) ((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         primaryStage.setScene(scene);
@@ -137,17 +140,13 @@ public class Controller{
         
     }
 
+    public Timeline getTimeline(){
+        return gameTimeline;
+    }
+
 
     public void switchToDifficultySettings(ActionEvent event) throws IOException {
         fetchStage(new File("difficultySettings.fxml"), event);
-        //scene = new Scene(root);
-        speedGroup = new ToggleGroup();
-        slowSpeed = (RadioButton)root.lookup("#slowSpeed");
-        normalSpeed = (RadioButton)root.lookup("#normalSpeed");
-        fastSpeed = (RadioButton)root.lookup("#fastSpeed");
-        slowSpeed.setToggleGroup(speedGroup);
-        normalSpeed.setToggleGroup(speedGroup);
-        fastSpeed.setToggleGroup(speedGroup);
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
     }
@@ -165,7 +164,7 @@ public class Controller{
         //audioEffect.playEffect();
     }
 
-    public void switchToGameOverScene(MouseEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
+    public void switchToGameOverScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         fetchStage(new File("GameOver.fxml"), event);
         audioEffect = new AudioEffect(new File("noLuck.wav"));
         audioEffect.playEffect();
@@ -186,9 +185,9 @@ public class Controller{
         //audioEffect = new AudioEffect(new File("buttonClick.wav"));
         //audioEffect.playEffect();
 
-        for (Toggle toggle : speedGroup.getToggles()){
+        for (Toggle toggle : speed.getToggles()){
             RadioButton radioButton = (RadioButton) toggle;
-            radioButton.setSelected(true);
+            radioButton.setSelected(false);
         }
         for (Toggle toggle : size.getToggles()){
             RadioButton radioButton = (RadioButton) toggle;
@@ -239,11 +238,7 @@ public class Controller{
    
      @FXML
      public void spawnObject(ActionEvent event) {
-        System.out.println("spawn obj");
         EdibleObject.spawnFruit(this.gridPane);
-          //EdibleObject fruit = new EdibleObject(gridPane);
-          //System.out.print(fruit.toString());
-          
      }
      
      @FXML
@@ -275,12 +270,18 @@ public class Controller{
         snakeBody = new SnakeBody();
         snakeBody.spawnSnakeBody(3, gridPane);
         gridPane.setFocusTraversable(true);
-        gridPane.setOnKeyPressed(event -> moveSnakeWhenKeyPressed(event.getCode()));
+        snakeBody.setCurrentDirection(Direction.DOWN);
         gridPane.requestFocus();
-        gameTimeline = new Timeline(new KeyFrame(Duration.millis(setSpeed("Slow")), speedEvent -> snakeBody.moveSnake(gridPane)));
-        //Timeline timeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Fast")), event -> snakeBody.moveSnake(gridPane)));
+        gameTimeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("fast")), event -> {
+            // game and collision logic goes here
+            snakeBody.moveSnake(gridPane);
+            gridPane.setOnKeyPressed(keyPressEvent -> moveSnakeWhenKeyPressed(keyPressEvent.getCode())); 
+            if(snakeBody.checkDeathCollision(gridPane) == true){
+                gameTimeline.stop();
+            }           
+        }));
         gameTimeline.setCycleCount(Timeline.INDEFINITE);
-        gameTimeline.play();
+        gameTimeline.play();        
     }
 
     public void moveSnakeWhenKeyPressed (KeyCode code){
@@ -311,39 +312,7 @@ public class Controller{
             }
         }
     }
-
-
-
-    /* @FXML
-    public void getSpeed(ActionEvent speedEvent, SnakeBody snakeBody){
-        if(slowSpeed.isSelected()){
-            setSpeed("Slow");
-        } else if(fastSpeed.isSelected()){
-            setSpeed("Fast");
-        }else if(normalSpeed.isSelected()){
-            setSpeed("Normal");
-        }else{
-            setSpeed("Dead");
-        }
-    } */
-    
-    public double setSpeed (String speedType){
-        double speed;
-        if(speedType.equalsIgnoreCase("Slow")){
-            speed = 300;
-            return speed;
-        }else if(speedType.equalsIgnoreCase("Fast")){
-            speed = 100; 
-            return speed;
-        }else if(speedType.equalsIgnoreCase("Normal")){
-            speed = 200.0; 
-            return speed;
-        }else{
-            speed = 0;
-            return speed;
-        }
-    }
-} 
+}
 
 
 
