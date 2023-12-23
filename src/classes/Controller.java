@@ -65,7 +65,6 @@ public class Controller{
     private Parent root;
     @FXML
     private GridPane gridPane;
-
     private AudioEffect audioEffect;
     private EdibleObject edibleObject;
     private SnakeBody snakeBody;

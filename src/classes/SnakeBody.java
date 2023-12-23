@@ -128,7 +128,7 @@ public class SnakeBody {
         int oldTailColumnIndex = GridPane.getColumnIndex(oldSnakeTailPane);
         
         Rectangle newSnakeTailElement = new Rectangle();
-        newSnakeTailElement = drawBodyPartNode(); //create and assign dimensions and color to new snake rectanlge bodypart
+        newSnakeTailElement = drawBodyPartNode(snakeBody.size()); //create and assign dimensions and color to new snake rectanlge bodypart
 
         StackPane newSnakeTailPane = new StackPane();
         newSnakeTailPane.getChildren().addAll(newSnakeTailElement);
@@ -141,11 +141,16 @@ public class SnakeBody {
     }
 
 
-    public Rectangle drawBodyPartNode() {
+    public Rectangle drawBodyPartNode(int i) {
         Rectangle snakeRectangle = new Rectangle(37, 22);
-        Color randomBodyColor = getRandomColors();
-        snakeRectangle.setFill(randomBodyColor);
+        int baseRed = 255;
+        int baseGreen = 140;
+        int baseBlue = 0;
+        double opacity = 1.0 - i * 0.2; // Will be adjusted based on testing
+        Color gradientBodyColor = Color.rgb(baseRed, baseGreen, baseBlue, opacity);
+        snakeRectangle.setFill(gradientBodyColor);
         return snakeRectangle;
+
     }
 
     public Color getRandomColors() { //This is to make the snakeBody rainbow
@@ -157,7 +162,7 @@ public class SnakeBody {
 
     public void spawnSnakeBody(int snakeLength, GridPane gridPane) {
         for (int i = 0; i < snakeLength; i++) {
-            Rectangle snakeRectangle = drawBodyPartNode(); //CREATE the rectangle for each bodyPart (3 times)
+            Rectangle snakeRectangle = drawBodyPartNode(i); //CREATE the rectangle for each bodyPart (3 times)
             //StackPane bodyPart = new StackPane(); //create the bodypart (3 times)
             //bodyPart.getChildren().addAll(snakeRectangle);
             //    snakeBody.add(bodyPartOne); //add the body part to the LinkedList (3 times)
