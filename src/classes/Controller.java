@@ -114,14 +114,10 @@ public class Controller{
 
     public void generateGrid(ActionEvent event) throws IOException{
         root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml"));
-        // return null
-        //Stage primaryStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         primaryStage.setScene(scene);
-        gridPane = new GridPane();
-        EdibleObject.spawnFruit(gridPane);
-        
-        runGame();
+        this.gridPane = (GridPane) root.lookup("#gridPane");
+        runGame(this.gridPane);
     }
 
     public void endGame(KeyEvent e){
@@ -164,11 +160,13 @@ public class Controller{
     }
     public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         fetchStage(new File("gameView.fxml"), event);
-
         generateGrid(event);
         spawnObject(event);
+        this.primaryStage.show();
+        
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
+        System.out.println("done switcg to gp scene");
     }
     /*----------------------------------------------------------------------------------------------------*/
 
@@ -229,9 +227,10 @@ public class Controller{
    
      @FXML
      public void spawnObject(ActionEvent event) {
-          EdibleObject.spawnFruit(gridPane);
-          EdibleObject fruit = new EdibleObject(gridPane);
-          System.out.print(fruit.toString());
+        System.out.println("spawn obj");
+        EdibleObject.spawnFruit(this.gridPane);
+          //EdibleObject fruit = new EdibleObject(gridPane);
+          //System.out.print(fruit.toString());
           
      }
      
@@ -257,19 +256,13 @@ public class Controller{
      }
 
 
-    public void runGame(){
-        GridPane gridPane = new GridPane();
-        // Global
-        primaryStage = new Stage();        
-
-        snakeBody = new SnakeBody(gridPane);
+    public void runGame(GridPane gridPane){
+        snakeBody = new SnakeBody();
         snakeBody.spawnSnakeBody(3, gridPane);
-
         gridPane.setFocusTraversable(true);
         gridPane.setOnKeyPressed(event -> moveSnakeWhenKeyPressed(event.getCode()));
         gridPane.requestFocus();
-
-        Timeline timeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Slow")), event -> snakeBody.moveSnake()));
+        Timeline timeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Fast")), event -> snakeBody.moveSnake(gridPane)));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }
