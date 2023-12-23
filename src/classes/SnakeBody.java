@@ -9,7 +9,6 @@ import javafx.scene.shape.Arc;
 import javafx.scene.shape.ArcType;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
-
 import java.util.Arrays;
 import java.util.LinkedList;
 
@@ -206,6 +205,7 @@ public class SnakeBody {
 
 
     }
+
 
 
     public int[] getHeadCoordinates () {
