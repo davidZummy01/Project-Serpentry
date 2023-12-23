@@ -4,3 +4,4 @@ bin
 *.json
 /javafx/javafx-sdk-21.0.1/lib/
 out/
+.idea
