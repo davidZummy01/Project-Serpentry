@@ -15,7 +15,6 @@ public class EdibleObject {
     }
 
      public static void spawnFruit(GridPane gridPane){
-          System.out.println("spawn fruit");
         Circle fruit = createCircle();
         Random random = new Random();
         
@@ -26,7 +25,6 @@ public class EdibleObject {
         Boolean circleFound = false;
         for (Node node : gridPane.getChildren()){
             if (node instanceof Circle){
-               System.err.println("Circle found");
                circleFound = true;
                break;
             }    
@@ -81,7 +79,6 @@ public class EdibleObject {
              if (node instanceof Circle){
                int row = GridPane.getRowIndex(node);
                int column = GridPane.getColumnIndex(node);
-               System.out.println("Circle found at row " + row + "column " + column);
                return new int[]{row, column};
           }
 

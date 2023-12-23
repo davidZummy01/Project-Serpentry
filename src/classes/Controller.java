@@ -12,15 +12,19 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 
+//TODO: Fix the speed settings with radioButtons
+
+//TODO: Fix bug where snake body moves ontop of head before death
+
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
+
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -67,8 +71,8 @@ public class Controller{
     private GridPane gridPane;
 
     private AudioEffect audioEffect;
-    private EdibleObject edibleObject;
     private SnakeBody snakeBody;
+
 
     private Timeline gameTimeline;
 
@@ -143,6 +147,10 @@ public class Controller{
         
     }
 
+    public Timeline getTimeline(){
+        return gameTimeline;
+    }
+
 
     public void switchToDifficultySettings(ActionEvent event) throws IOException {
         fetchStage(new File("difficultySettings.fxml"), event);
@@ -163,7 +171,7 @@ public class Controller{
         //audioEffect.playEffect();
     }
 
-    public void switchToGameOverScene(MouseEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
+    public void switchToGameOverScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         fetchStage(new File("GameOver.fxml"), event);
         audioEffect = new AudioEffect(new File("noLuck.wav"));
         audioEffect.playEffect();
@@ -237,11 +245,7 @@ public class Controller{
    
      @FXML
      public void spawnObject(ActionEvent event) {
-        System.out.println("spawn obj");
         EdibleObject.spawnFruit(this.gridPane);
-          //EdibleObject fruit = new EdibleObject(gridPane);
-          //System.out.print(fruit.toString());
-          
      }
      
      @FXML
@@ -287,12 +291,18 @@ public class Controller{
         snakeBody = new SnakeBody();
         snakeBody.spawnSnakeBody(3, gridPane);
         gridPane.setFocusTraversable(true);
-        gridPane.setOnKeyPressed(event -> moveSnakeWhenKeyPressed(event.getCode()));
+        snakeBody.setCurrentDirection(Direction.DOWN);
         gridPane.requestFocus();
-        gameTimeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Fast")), event -> snakeBody.moveSnake(gridPane)));
-        //Timeline timeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Fast")), event -> snakeBody.moveSnake(gridPane)));
+        gameTimeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("fast")), event -> {
+            // game and collision logic goes here
+            snakeBody.moveSnake(gridPane);
+            gridPane.setOnKeyPressed(keyPressEvent -> moveSnakeWhenKeyPressed(keyPressEvent.getCode())); 
+            if(snakeBody.checkDeathCollision(gridPane) == true){
+                gameTimeline.stop();
+            }           
+        }));
         gameTimeline.setCycleCount(Timeline.INDEFINITE);
-        gameTimeline.play();
+        gameTimeline.play();        
     }
 
     public void moveSnakeWhenKeyPressed (KeyCode code){
