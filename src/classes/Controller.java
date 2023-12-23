@@ -257,9 +257,19 @@ public class Controller{
         primaryStage.show();
     }
 
-     public void resumeGame(ActionEvent event){
+    /*
+    public void resumeGame (ActionEvent event) throws IOException {
+        System.out.println("resumed");
 
-     }
+        //will be done once merged with merging the grid
+        root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml")); // change the fxml file to the fxml file running the code for the grid
+        primaryStage =(Stage)((Node)event.getSource()).getScene().getWindow();
+        scene = new Scene(root);
+        primaryStage.setScene(scene); //change the argument of this function to whatever the name of the grid scene is;
+        primaryStage.show();
+    }
+
+     */
 
 
     public void runGame(GridPane gridPane){
