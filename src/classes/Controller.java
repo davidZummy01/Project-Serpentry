@@ -30,9 +30,9 @@ public class Controller{
     @FXML
     private TextField playerNameField;
     @FXML
-    private RadioButton radioButton;
+    private RadioButton slowSpeed, normalSpeed, fastSpeed;
     @FXML
-    private ToggleGroup speed;
+    private ToggleGroup speedGroup;
     @FXML
     private ToggleGroup size;
     @FXML
@@ -82,6 +82,7 @@ public class Controller{
     /*---------------------------------------Overloaded methods to get the appropriate stage---------------------------*/
     public void fetchStage(File fileName, ActionEvent event) throws IOException {//ActionEvent
         Parent root = FXMLLoader.load(getClass().getResource("/resources/" + String.valueOf(fileName)));
+        this.root = root;
         primaryStage = (Stage) ((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         primaryStage.setScene(scene);
@@ -139,6 +140,14 @@ public class Controller{
 
     public void switchToDifficultySettings(ActionEvent event) throws IOException {
         fetchStage(new File("difficultySettings.fxml"), event);
+        //scene = new Scene(root);
+        speedGroup = new ToggleGroup();
+        slowSpeed = (RadioButton)root.lookup("#slowSpeed");
+        normalSpeed = (RadioButton)root.lookup("#normalSpeed");
+        fastSpeed = (RadioButton)root.lookup("#fastSpeed");
+        slowSpeed.setToggleGroup(speedGroup);
+        normalSpeed.setToggleGroup(speedGroup);
+        fastSpeed.setToggleGroup(speedGroup);
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
     }
@@ -177,9 +186,9 @@ public class Controller{
         //audioEffect = new AudioEffect(new File("buttonClick.wav"));
         //audioEffect.playEffect();
 
-        for (Toggle toggle : speed.getToggles()){
+        for (Toggle toggle : speedGroup.getToggles()){
             RadioButton radioButton = (RadioButton) toggle;
-            radioButton.setSelected(false);
+            radioButton.setSelected(true);
         }
         for (Toggle toggle : size.getToggles()){
             RadioButton radioButton = (RadioButton) toggle;
@@ -268,7 +277,7 @@ public class Controller{
         gridPane.setFocusTraversable(true);
         gridPane.setOnKeyPressed(event -> moveSnakeWhenKeyPressed(event.getCode()));
         gridPane.requestFocus();
-        gameTimeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Fast")), event -> snakeBody.moveSnake(gridPane)));
+        gameTimeline = new Timeline(new KeyFrame(Duration.millis(setSpeed("Slow")), speedEvent -> snakeBody.moveSnake(gridPane)));
         //Timeline timeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Fast")), event -> snakeBody.moveSnake(gridPane)));
         gameTimeline.setCycleCount(Timeline.INDEFINITE);
         gameTimeline.play();
@@ -302,7 +311,39 @@ public class Controller{
             }
         }
     }
-}
+
+
+
+    /* @FXML
+    public void getSpeed(ActionEvent speedEvent, SnakeBody snakeBody){
+        if(slowSpeed.isSelected()){
+            setSpeed("Slow");
+        } else if(fastSpeed.isSelected()){
+            setSpeed("Fast");
+        }else if(normalSpeed.isSelected()){
+            setSpeed("Normal");
+        }else{
+            setSpeed("Dead");
+        }
+    } */
+    
+    public double setSpeed (String speedType){
+        double speed;
+        if(speedType.equalsIgnoreCase("Slow")){
+            speed = 300;
+            return speed;
+        }else if(speedType.equalsIgnoreCase("Fast")){
+            speed = 100; 
+            return speed;
+        }else if(speedType.equalsIgnoreCase("Normal")){
+            speed = 200.0; 
+            return speed;
+        }else{
+            speed = 0;
+            return speed;
+        }
+    }
+} 
 
 
 

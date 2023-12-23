@@ -44,19 +44,22 @@ public class SnakeBody {
     }
 
 
-    public double setSpeed (String SpeedType){
+    /* public double setSpeed (String SpeedType){
         double speed;
         if(SpeedType.equalsIgnoreCase("Slow")){
-            speed = 300;
-            return speed;
-        }else if(SpeedType.equalsIgnoreCase("Fast")){
             speed = 100;
             return speed;
+        }else if(SpeedType.equalsIgnoreCase("Fast")){
+            speed = 300; 
+            return speed;
+        }else if(SpeedType.equalsIgnoreCase("Normal")){
+            speed = 200.0; 
+            return speed;
         }else{
-            speed = 200;
+            speed = 0;
             return speed;
         }
-    }
+    } */
 
 
 
