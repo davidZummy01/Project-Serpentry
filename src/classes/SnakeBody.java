@@ -21,6 +21,8 @@ public class SnakeBody {
     private LinkedList<StackPane> snakeBody;
 
     private Direction currentDirection;
+
+    private Controller controller;
     
     StackPane head = new StackPane();
     StackPane bodyPartTwo = new StackPane();
@@ -62,8 +64,6 @@ public class SnakeBody {
 
 
     public void moveSnake(GridPane gridPane) {
-        checkDeathCollision(gridPane);
-        
         if(checkEatenFruit(gridPane)){
             EdibleObject.deSpawnObject(gridPane);
             growSnake(gridPane);
@@ -219,7 +219,7 @@ public class SnakeBody {
                 if(Arrays.equals(torsoCoordinates, getHeadCoordinates())){
                     isSnakeDead = true;
                     System.out.println("SELF-DEAD");
-                    //System.exit(1);
+                    controller.stopTimeLine();
                 }
                 else {
                     isSnakeDead = false;
@@ -229,7 +229,7 @@ public class SnakeBody {
         if(getHeadCoordinates()[0]<0 || getHeadCoordinates()[1]<0 || getHeadCoordinates()[0]>15 || getHeadCoordinates()[1]>14 ) {
             isSnakeDead = true;
             System.out.println("WALL-DEAD");
-            //System.exit(1);
+            controller.stopTimeLine();
         }
         return isSnakeDead;
     }

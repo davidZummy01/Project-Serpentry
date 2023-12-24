@@ -293,20 +293,21 @@ public class Controller{
         gridPane.setFocusTraversable(true);
         snakeBody.setCurrentDirection(Direction.DOWN);
         gridPane.requestFocus();
-        gameTimeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("fast")), event -> {
+        gameTimeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Fast")), event -> {
             // game and collision logic goes here
             snakeBody.moveSnake(gridPane);
             gridPane.setOnKeyPressed(keyPressEvent -> moveSnakeWhenKeyPressed(keyPressEvent.getCode()));
-            if(snakeBody.isSnakeDead){
-                gameTimeline.stop();
-                System.out.println("SNAKE IS DEAD AND GAME TIMELINE HAS BEEN STOPPED");
-            }
         }));
         gameTimeline.setCycleCount(Timeline.INDEFINITE);
         gameTimeline.play();
     }
 
+    public void stopTimeLine(){
+        gameTimeline.stop();
+    }
+
     public void moveSnakeWhenKeyPressed (KeyCode code){
+        snakeBody.checkDeathCollision(gridPane);
         System.out.println("Key pressed: "+ code);
         if(snakeBody.getCurrentDirection() == Direction.UP){
             switch (code) {
