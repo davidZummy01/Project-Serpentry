@@ -144,7 +144,7 @@ public class Controller{
     @FXML
     public void switchToMenu(ActionEvent event) throws IOException{
         fetchStage(new File("StartMenu.fxml"), event);
-        
+
     }
 
     public Timeline getTimeline(){
@@ -181,7 +181,7 @@ public class Controller{
         generateGrid(event);
         spawnObject(event);
         this.primaryStage.show();
-        
+
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
         System.out.println("done switcg to gp scene");
@@ -200,7 +200,7 @@ public class Controller{
             RadioButton radioButton = (RadioButton) toggle;
             radioButton.setSelected(false);
         }
-        
+
     }
     /*---------------------------------Exit Stage Controller Methods --------------------------------------*/
     public void exitButton(ActionEvent event) throws MalformedURLException {
@@ -242,12 +242,12 @@ public class Controller{
 
     }
 
-   
+
      @FXML
      public void spawnObject(ActionEvent event) {
         EdibleObject.spawnFruit(this.gridPane);
      }
-     
+
      @FXML
      public void deSpawnObject(ActionEvent event) {
           System.out.println("Attempting to despawn object");
@@ -296,13 +296,14 @@ public class Controller{
         gameTimeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("fast")), event -> {
             // game and collision logic goes here
             snakeBody.moveSnake(gridPane);
-            gridPane.setOnKeyPressed(keyPressEvent -> moveSnakeWhenKeyPressed(keyPressEvent.getCode())); 
-            if(snakeBody.checkDeathCollision(gridPane) == true){
+            gridPane.setOnKeyPressed(keyPressEvent -> moveSnakeWhenKeyPressed(keyPressEvent.getCode()));
+            if(snakeBody.isSnakeDead){
                 gameTimeline.stop();
-            }           
+                System.out.println("SNAKE IS DEAD AND GAME TIMELINE HAS BEEN STOPPED");
+            }
         }));
         gameTimeline.setCycleCount(Timeline.INDEFINITE);
-        gameTimeline.play();        
+        gameTimeline.play();
     }
 
     public void moveSnakeWhenKeyPressed (KeyCode code){
