@@ -31,9 +31,10 @@ public class SnakeBody {
     boolean isSnakeDead = false;
 
 
-    public SnakeBody() {
+    public SnakeBody(Controller controller) {
         this.snakeBody = new LinkedList<>();
         this.currentDirection = Direction.RIGHT;
+        this.controller = controller;
     }
 
     public Direction getCurrentDirection(){

@@ -288,7 +288,7 @@ public class Controller{
 
 
     public void runGame(GridPane gridPane){
-        snakeBody = new SnakeBody();
+        snakeBody = new SnakeBody(this);
         snakeBody.spawnSnakeBody(3, gridPane);
         gridPane.setFocusTraversable(true);
         snakeBody.setCurrentDirection(Direction.DOWN);
@@ -304,6 +304,7 @@ public class Controller{
 
     public void stopTimeLine(){
         gameTimeline.stop();
+        System.out.println("THE SNAKE COLLIDED AND THE TIMELINE HAS STOPPED");
     }
 
     public void moveSnakeWhenKeyPressed (KeyCode code){
