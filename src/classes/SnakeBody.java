@@ -9,6 +9,10 @@ import javafx.scene.shape.Arc;
 import javafx.scene.shape.ArcType;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
+
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.LinkedList;
 
@@ -209,8 +213,7 @@ public class SnakeBody {
         int columnIndex = GridPane.getColumnIndex(head);
         return new int [] {rowIndex,columnIndex};
     }
-
-
+    
     public boolean checkDeathCollision(GridPane gridPane) {
         StackPane head = snakeBody.getFirst();
         for (Node node : gridPane.getChildren()) { //to iterate
