@@ -65,6 +65,7 @@ public class SnakeBody {
 
 
     public void moveSnake(GridPane gridPane) {
+        checkDeathCollision(gridPane);
         if(checkEatenFruit(gridPane)){
             EdibleObject.deSpawnObject(gridPane);
             growSnake(gridPane);
@@ -143,7 +144,7 @@ public class SnakeBody {
         int baseRed = 140;
         int baseGreen = 0;
         int baseBlue = 255;
-        double opacity = 1.0 - i * 0.1; // Will be adjusted based on testing
+        double opacity = 1.0 - i * 0.04; // Will be adjusted based on testing
         Color gradientBodyColor = Color.rgb(baseRed, baseGreen, baseBlue, opacity);
         snakeRectangle.setFill(gradientBodyColor);
         return snakeRectangle;
@@ -220,7 +221,7 @@ public class SnakeBody {
                 if(Arrays.equals(torsoCoordinates, getHeadCoordinates())){
                     isSnakeDead = true;
                     System.out.println("SELF-DEAD");
-                    controller.stopTimeLine();
+                    controller.stopTimeline();
                 }
                 else {
                     isSnakeDead = false;
@@ -230,7 +231,7 @@ public class SnakeBody {
         if(getHeadCoordinates()[0]<0 || getHeadCoordinates()[1]<0 || getHeadCoordinates()[0]>15 || getHeadCoordinates()[1]>14 ) {
             isSnakeDead = true;
             System.out.println("WALL-DEAD");
-            controller.stopTimeLine();
+            controller.stopTimeline();
         }
         return isSnakeDead;
     }

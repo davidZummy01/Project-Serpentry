@@ -297,18 +297,18 @@ public class Controller{
             // game and collision logic goes here
             snakeBody.moveSnake(gridPane);
             gridPane.setOnKeyPressed(keyPressEvent -> moveSnakeWhenKeyPressed(keyPressEvent.getCode()));
+            snakeBody.checkDeathCollision(gridPane);
         }));
         gameTimeline.setCycleCount(Timeline.INDEFINITE);
         gameTimeline.play();
     }
 
-    public void stopTimeLine(){
+    public void stopTimeline(){
         gameTimeline.stop();
         System.out.println("THE SNAKE COLLIDED AND THE TIMELINE HAS STOPPED");
     }
 
     public void moveSnakeWhenKeyPressed (KeyCode code){
-        snakeBody.checkDeathCollision(gridPane);
         System.out.println("Key pressed: "+ code);
         if(snakeBody.getCurrentDirection() == Direction.UP){
             switch (code) {
