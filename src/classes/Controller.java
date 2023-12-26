@@ -80,10 +80,10 @@ public class Controller{
 
 
     @FXML
-    private Label currentScoreNumber;
+    private static Label currentScoreNumber;
 
     @FXML
-    private Label highScoreNumber;
+    private static Label highScoreNumber;
 
     /*Should implement methods for the different labels in order to update their values later
     * See if you can break each of the switch methods into a common method that can be used in all of them*/
@@ -337,13 +337,13 @@ public class Controller{
         }
     }
 
-    public void updateScoreLabel (){
-            currentScoreNumber.setText(String.valueOf(Grid.getCurrentScore()));
+    public static void updateScoreLabel (){
+            currentScoreNumber.setText(String.valueOf(Grid.currentScore));
             updateHighScore();
     }
 
-    public void updateHighScore (){
-        highScoreNumber.setText(String.valueOf(Grid.getHighScore()));
+    public static void updateHighScore (){
+        highScoreNumber.setText(String.valueOf(Grid.highScore));
     }
 }
 

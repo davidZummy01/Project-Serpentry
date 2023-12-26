@@ -17,17 +17,12 @@ public class Grid {
     }
 
      */
-    public static void updateCurrentScore (boolean checkFruitEaten){
-        if (checkFruitEaten){
+    public static void updateCurrentScore (){
             currentScore++;
-            System.out.print("SIUUU");
-        }
+            System.out.print(currentScore);
+            System.out.println("SIUUU");
+            Controller.updateScoreLabel();
     }
-
-    public static int getCurrentScore(){
-        return currentScore;
-    }
-
 
     public static void setHighScore (int currentScore) { //if snake dies
         if (currentScore > highScore){
@@ -35,7 +30,4 @@ public class Grid {
         }
     }
 
-    public static int getHighScore() {
-        return highScore;
-    }
 }

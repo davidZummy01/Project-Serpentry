@@ -74,8 +74,9 @@ public class SnakeBody {
             EdibleObject.deSpawnObject(gridPane);
             growSnake(gridPane);
             EdibleObject.spawnFruit(gridPane);
+            Grid.updateCurrentScore();
         }
-        Grid.updateCurrentScore(checkEatenFruit(gridPane));
+
         int incrementX = 0;
         int incrementY = 0;
 
@@ -213,7 +214,7 @@ public class SnakeBody {
         int columnIndex = GridPane.getColumnIndex(head);
         return new int [] {rowIndex,columnIndex};
     }
-    
+
     public boolean checkDeathCollision(GridPane gridPane) {
         StackPane head = snakeBody.getFirst();
         for (Node node : gridPane.getChildren()) { //to iterate
