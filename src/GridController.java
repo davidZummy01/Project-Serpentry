@@ -45,7 +45,7 @@ public class GridController {
     public boolean goToMenu (ActionEvent event){
         System.out.println("menu");
         Grid.setHighScore(currentScore);
-        System.out.println(Grid.getHighScore());
+        //System.out.println(Grid.highscore);
         //updateHighScore();
         currentScore = 0;
         //timeline.stop(); // used when merged with snakebody branch

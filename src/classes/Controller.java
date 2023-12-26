@@ -62,8 +62,6 @@ public class Controller{
     @FXML
     private Stage primaryStage;
     @FXML
-    private Stage pauseStage;
-    @FXML
     private Scene scene;
     @FXML
     private Parent root;
@@ -71,6 +69,7 @@ public class Controller{
     private GridPane gridPane;
 
     private AudioEffect audioEffect;
+
     private SnakeBody snakeBody;
 
 
@@ -144,6 +143,8 @@ public class Controller{
     @FXML
     public void switchToMenu(ActionEvent event) throws IOException{
         fetchStage(new File("StartMenu.fxml"), event);
+        Grid.setHighScore(Grid.currentScore);
+        Grid.currentScore = 0;
 
     }
 
@@ -166,6 +167,7 @@ public class Controller{
 
     public void switchToLeaderboardScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         fetchStage(new File("Leaderboard.fxml"), event);
+        updateLeaderboardStandingsLabels();
 
         //audioEffect = new AudioEffect(new File("buttonClick.wav"));
         //audioEffect.playEffect();
@@ -220,20 +222,30 @@ public class Controller{
     // }
 
     public void updateLeaderboardStandingsLabels (){ //this method can be used to update the labels in the leaderboard, instead of updateLabel method above
-        firstPlayerName.setText(leaderboard.getLeaderboard().get(0).getPlayerName());
-        firstPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(0).getHighScore()));
+        if(leaderboard.getLeaderboard().size() == 1) {
+            firstPlayerName.setText(leaderboard.getLeaderboard().get(0).getPlayerName());
+            firstPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(0).getHighScore()));
+        }
 
-        secondPlayerName.setText(leaderboard.getLeaderboard().get(1).getPlayerName());
-        secondPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(1).getHighScore()));
+        if(leaderboard.getLeaderboard().size() == 2) {
+            secondPlayerName.setText(leaderboard.getLeaderboard().get(1).getPlayerName());
+            secondPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(1).getHighScore()));
+        }
 
-        thirdPlayerName.setText(leaderboard.getLeaderboard().get(2).getPlayerName());
-        thirdPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(2).getHighScore()));
+        if(leaderboard.getLeaderboard().size() == 3) {
+            thirdPlayerName.setText(leaderboard.getLeaderboard().get(2).getPlayerName());
+            thirdPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(2).getHighScore()));
+        }
 
-        fourthPlayerName.setText(leaderboard.getLeaderboard().get(3).getPlayerName());
-        fourthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(3).getHighScore()));
+        if(leaderboard.getLeaderboard().size() == 4) {
+            fourthPlayerName.setText(leaderboard.getLeaderboard().get(3).getPlayerName());
+            fourthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(3).getHighScore()));
+        }
 
-        fifthPlayerName.setText(leaderboard.getLeaderboard().get(4).getPlayerName());
-        fifthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(4).getHighScore()));
+        if(leaderboard.getLeaderboard().size() == 5) {
+            fifthPlayerName.setText(leaderboard.getLeaderboard().get(4).getPlayerName());
+            fifthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(4).getHighScore()));
+        }
     }
 
     public void readPlayerName(ActionEvent event){ //needs to be connected to next button or enter button on player name input screen that shows up before the actual grid.
