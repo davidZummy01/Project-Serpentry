@@ -11,7 +11,10 @@ import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.animation.KeyFrame;
@@ -68,14 +71,20 @@ public class Controller{
     @FXML
     private GridPane gridPane;
 
+    @FXML
+    private AnchorPane pausedModalPanel;
+
+    @FXML
+    private Pane gamePane;
+
     private AudioEffect audioEffect;
 
     private SnakeBody snakeBody;
 
 
-    private Timeline gameTimeline;
+    private static Timeline gameTimeline;
 
-    private Leaderboard leaderboard;
+    private Leaderboard leaderboard = new Leaderboard();
 
 
     @FXML
@@ -126,8 +135,9 @@ public class Controller{
     }
 
     public void generateGrid(ActionEvent event) throws IOException{
-        root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml"));
+        root = FXMLLoader.load(getClass().getResource("/gameView.fxml"));
         scene = new Scene(root);
+        gamePane.getChildren().remove(pausedModalPanel);
         primaryStage.setScene(scene);
         this.gridPane = (GridPane) root.lookup("#gridPane");
         runGame(this.gridPane);
@@ -223,7 +233,8 @@ public class Controller{
 
     public void updateLeaderboardStandingsLabels (){ //this method can be used to update the labels in the leaderboard, instead of updateLabel method above
         if(leaderboard.getLeaderboard().size() == 1) {
-            firstPlayerName.setText(leaderboard.getLeaderboard().get(0).getPlayerName());
+            String name = leaderboard.getLeaderboard().get(0).getPlayerName();
+            firstPlayerName.setText(name);
             firstPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(0).getHighScore()));
         }
 
@@ -250,8 +261,9 @@ public class Controller{
 
     public void readPlayerName(ActionEvent event){ //needs to be connected to next button or enter button on player name input screen that shows up before the actual grid.
         //Player player = new Player();
-        leaderboard.createPlayer(String.valueOf(playerNameField));
-
+        leaderboard.createPlayer(playerNameField.getText());
+        System.out.println(leaderboard.getLeaderboard().get(0).getPlayerName());
+        System.out.println(leaderboard.getLeaderboard().get(0).getHighScore());
     }
 
 
@@ -273,17 +285,18 @@ public class Controller{
         root = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
         primaryStage =(Stage)((Node)event.getSource()).getScene().getWindow();
         Scene pauseScene = new Scene(root);
-        primaryStage.setScene(pauseScene);
-        //primaryStage.initModality(Modality.APPLICATION_MODAL);
-            gameTimeline.pause();
-        //gameTimeline.setCycleCount(0);
+       primaryStage.setScene(pauseScene);
+        gameTimeline.pause();
+        gameTimeline.getCuePoints().put("Paused",gameTimeline.getCurrentTime());
+        System.out.println(gameTimeline.getCuePoints());
         //pauseStage.initModality(Modality.APPLICATION_MODAL);
         primaryStage.show();
     }
 
 
-    public void resumeGame (ActionEvent event) throws IOException {
+    public void resumeGame (ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         System.out.println("resumed");
+        gameTimeline.playFrom("Paused");
 
         /*
         //will be done once merged with merging the grid
@@ -293,11 +306,9 @@ public class Controller{
         primaryStage.setScene(scene); //change the argument of this function to whatever the name of the grid scene is;
         primaryStage.show();
 
+
          */
     }
-
-
-
 
     public void runGame(GridPane gridPane){
         snakeBody = new SnakeBody(this);
