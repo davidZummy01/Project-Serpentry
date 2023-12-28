@@ -22,7 +22,7 @@ public class Grid {
             System.out.print(currentScore);
             setHighScore(currentScore);
             System.out.println("SIUUU");
-            Controller.updateScoreLabel();
+            Controller.updateGridScoreLabel();
     }
 
     public static void setHighScore (int currentScore) { //if snake dies
