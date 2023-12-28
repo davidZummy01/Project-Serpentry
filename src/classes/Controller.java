@@ -137,10 +137,11 @@ public class Controller{
     public void generateGrid(ActionEvent event) throws IOException{
         root = FXMLLoader.load(getClass().getResource("/gameView.fxml"));
         scene = new Scene(root);
-        gamePane.getChildren().remove(pausedModalPanel);
         primaryStage.setScene(scene);
         this.gridPane = (GridPane) root.lookup("#gridPane");
+        this.pausedModalPanel = (AnchorPane) root.lookup("#pausedModalPanel");
         runGame(this.gridPane);
+        pausedModalPanel.setVisible(false);
     }
 
     public void endGame(KeyEvent e){
@@ -192,6 +193,7 @@ public class Controller{
         fetchStage(new File("gameView.fxml"), event);
         generateGrid(event);
         spawnObject(event);
+        pausedModalPanel.setVisible(false);
         this.primaryStage.show();
 
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
@@ -232,28 +234,28 @@ public class Controller{
     // }
 
     public void updateLeaderboardStandingsLabels (){ //this method can be used to update the labels in the leaderboard, instead of updateLabel method above
-        if(leaderboard.getLeaderboard().size() == 1) {
+        if(leaderboard.getLeaderboard().size() >= 1) {
             String name = leaderboard.getLeaderboard().get(0).getPlayerName();
             firstPlayerName.setText(name);
             firstPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(0).getHighScore()));
         }
 
-        if(leaderboard.getLeaderboard().size() == 2) {
+        if(leaderboard.getLeaderboard().size() >= 2) {
             secondPlayerName.setText(leaderboard.getLeaderboard().get(1).getPlayerName());
             secondPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(1).getHighScore()));
         }
 
-        if(leaderboard.getLeaderboard().size() == 3) {
+        if(leaderboard.getLeaderboard().size() >= 3) {
             thirdPlayerName.setText(leaderboard.getLeaderboard().get(2).getPlayerName());
             thirdPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(2).getHighScore()));
         }
 
-        if(leaderboard.getLeaderboard().size() == 4) {
+        if(leaderboard.getLeaderboard().size() >= 4) {
             fourthPlayerName.setText(leaderboard.getLeaderboard().get(3).getPlayerName());
             fourthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(3).getHighScore()));
         }
 
-        if(leaderboard.getLeaderboard().size() == 5) {
+        if(leaderboard.getLeaderboard().size() >= 5) {
             fifthPlayerName.setText(leaderboard.getLeaderboard().get(4).getPlayerName());
             fifthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(4).getHighScore()));
         }
@@ -280,34 +282,20 @@ public class Controller{
 
      /*--------------------------------------------------------pause screen---------------------------------------------- */
 
-    public void pauseGame(ActionEvent event) throws IOException{//this method needs to stop the snake movement as well.
+    public void pauseGame(ActionEvent event) {//this method needs to stop the snake movement as well.
         System.out.println("PAUSED");
-        root = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
-        primaryStage =(Stage)((Node)event.getSource()).getScene().getWindow();
-        Scene pauseScene = new Scene(root);
-       primaryStage.setScene(pauseScene);
+        pausedModalPanel.setVisible(true);
+        gameTimeline.getCuePoints().put("pauseCue",gameTimeline.getCurrentTime());
         gameTimeline.pause();
-        gameTimeline.getCuePoints().put("Paused",gameTimeline.getCurrentTime());
+
         System.out.println(gameTimeline.getCuePoints());
-        //pauseStage.initModality(Modality.APPLICATION_MODAL);
-        primaryStage.show();
     }
 
 
-    public void resumeGame (ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
+    public void resumeGame (ActionEvent event){
         System.out.println("resumed");
-        gameTimeline.playFrom("Paused");
-
-        /*
-        //will be done once merged with merging the grid
-        root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml")); // change the fxml file to the fxml file running the code for the grid
-        primaryStage =(Stage)((Node)event.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        primaryStage.setScene(scene); //change the argument of this function to whatever the name of the grid scene is;
-        primaryStage.show();
-
-
-         */
+        pausedModalPanel.setVisible(false);
+        gameTimeline.playFrom("pauseCue");
     }
 
     public void runGame(GridPane gridPane){

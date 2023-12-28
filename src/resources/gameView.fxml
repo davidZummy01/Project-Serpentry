@@ -37,7 +37,6 @@
                   <Font size="20.0" />
                </font>
             </Label>
-            <Button fx:id="Resume" layoutX="145.0" layoutY="14.0" mnemonicParsing="false" onAction="#resumeGame" prefHeight="25.0" prefWidth="91.0" text="Resume" />
          </children>
       </Pane>
       <GridPane fx:id="gridPane" alignment="CENTER" gridLinesVisible="true" layoutY="52.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="707.0" prefWidth="704.0" style="-fx-background-color: pink; -fx-border-color: red; -fx-border-width: 5px;">
@@ -76,7 +75,7 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
          </rowConstraints>
       </GridPane>
-      <AnchorPane fx:id="pausedModalPanel" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="400.0">
+      <AnchorPane fx:id="pausedModalPanel" layoutX="150.0" layoutY="207.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="400.0">
          <children>
             <ImageView fx:id="pauseScreenBackground" fitHeight="400.0" fitWidth="400.0" pickOnBounds="true">
                <image>
@@ -93,7 +92,7 @@
                   <Font name="Algerian" size="44.0" />
                </font>
             </Text>
-            <Button fx:id="menuButton" layoutX="89.0" layoutY="302.0" mnemonicParsing="false" onAction="#switchToMenu" prefHeight="33.0" prefWidth="223.0" style="-fx-background-color: #000000;" text="menu" textAlignment="CENTER" textFill="WHITE">
+            <Button fx:id="menuButton" layoutX="89.0" layoutY="302.0" mnemonicParsing="false" onAction="#switchToMenu" prefHeight="33.0" prefWidth="223.0" style="-fx-background-color: #000000;" text="Menu" textAlignment="CENTER" textFill="WHITE">
                <font>
                   <Font name="Algerian" size="26.0" />
                </font>
