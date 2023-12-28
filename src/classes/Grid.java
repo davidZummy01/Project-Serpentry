@@ -20,6 +20,7 @@ public class Grid {
     public static void updateCurrentScore (){
             currentScore++;
             System.out.print(currentScore);
+            setHighScore(currentScore);
             System.out.println("SIUUU");
             Controller.updateScoreLabel();
     }

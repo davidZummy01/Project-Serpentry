@@ -140,6 +140,9 @@ public class Controller{
         primaryStage.setScene(scene);
         this.gridPane = (GridPane) root.lookup("#gridPane");
         this.pausedModalPanel = (AnchorPane) root.lookup("#pausedModalPanel");
+        this.currentScoreNumber = (Label) root.lookup("#currentScoreNumber");
+        this.highScoreNumber = (Label) root.lookup("#highScoreNumber");
+        updateHighScore();
         runGame(this.gridPane);
         pausedModalPanel.setVisible(false);
     }
