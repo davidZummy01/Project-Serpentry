@@ -81,7 +81,7 @@ public class Controller{
 
     private SnakeBody snakeBody;
 
-
+    private boolean gamePaused = false;
     private static Timeline gameTimeline;
 
     private Leaderboard leaderboard = new Leaderboard();
@@ -308,9 +308,9 @@ public class Controller{
     public void pauseGame(ActionEvent event) {//this method needs to stop the snake movement as well.
         System.out.println("PAUSED");
         pausedModalPanel.setVisible(true);
+        gamePaused = true;
         gameTimeline.getCuePoints().put("pauseCue",gameTimeline.getCurrentTime());
         gameTimeline.pause();
-
         System.out.println(gameTimeline.getCuePoints());
     }
 
@@ -318,6 +318,9 @@ public class Controller{
     public void resumeGame (ActionEvent event){
         System.out.println("resumed");
         pausedModalPanel.setVisible(false);
+        gamePaused = false;
+        gridPane.requestFocus();
+        gridPane.setOnKeyPressed(keyPressEvent -> moveSnakeWhenKeyPressed(keyPressEvent.getCode()));
         gameTimeline.playFrom("pauseCue");
     }
 
