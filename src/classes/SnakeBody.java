@@ -226,6 +226,7 @@ public class SnakeBody {
                     isSnakeDead = true;
                     System.out.println("SELF-DEAD");
                     controller.stopTimeline();
+                    controller.makeGameOverScreenVisible();
                 }
                 else {
                     isSnakeDead = false;
@@ -236,6 +237,7 @@ public class SnakeBody {
             isSnakeDead = true;
             System.out.println("WALL-DEAD");
             controller.stopTimeline();
+            controller.makeGameOverScreenVisible();
         }
         return isSnakeDead;
     }

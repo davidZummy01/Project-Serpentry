@@ -75,6 +75,9 @@ public class Controller{
     private AnchorPane pausedModalPanel;
 
     @FXML
+    private AnchorPane gameOverScreen;
+
+    @FXML
     private Pane gamePane;
 
     private AudioEffect audioEffect;
@@ -140,11 +143,13 @@ public class Controller{
         primaryStage.setScene(scene);
         this.gridPane = (GridPane) root.lookup("#gridPane");
         this.pausedModalPanel = (AnchorPane) root.lookup("#pausedModalPanel");
+        this.gameOverScreen = (AnchorPane) root.lookup("#gameOverScreen");
         this.currentScoreNumber = (Label) root.lookup("#currentScoreNumber");
         this.highScoreNumber = (Label) root.lookup("#highScoreNumber");
         updateGridHighScoreLabel();
         runGame(this.gridPane);
         pausedModalPanel.setVisible(false);
+        gameOverScreen.setVisible(false);
     }
 
     public void endGame(KeyEvent e){
@@ -206,16 +211,20 @@ public class Controller{
         //audioEffect.playEffect();
     }
 
-    public void switchToGameOverScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
+    /* //not needed
+    public void switchToGameOverScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException { //not needed
         fetchStage(new File("GameOver.fxml"), event);
         audioEffect = new AudioEffect(new File("noLuck.wav"));
         audioEffect.playEffect();
     }
+
+     */
     public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         fetchStage(new File("gameView.fxml"), event);
         generateGrid(event);
         spawnObject(event);
         pausedModalPanel.setVisible(false);
+        Grid.currentScore = 0;
         this.primaryStage.show();
 
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
@@ -381,6 +390,10 @@ public class Controller{
 
     public static void updateGridHighScoreLabel (){
         highScoreNumber.setText(String.valueOf(Grid.highScore));
+    }
+
+    public void makeGameOverScreenVisible (){
+        this.gameOverScreen.setVisible(true);
     }
 }
 
