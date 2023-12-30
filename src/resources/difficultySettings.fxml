@@ -71,7 +71,7 @@
                </textFill>
             </Label>
             <Label />
-            <RadioButton fx:id="slowSpeed" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="31.0" prefWidth="113.0" text="Slow" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+            <RadioButton fx:id="slowSpeed" contentDisplay="CENTER" onAction="#slowSpeedSelected" mnemonicParsing="false"  prefHeight="31.0" prefWidth="113.0" text="Slow" textAlignment="CENTER" textFill="WHITE" toggleGroup="$speedGroup" wrapText="true">
                <font>
                   <Font name="Algerian" size="23.0" />
                </font>
@@ -82,7 +82,7 @@
                   <ToggleGroup fx:id="speedGroup" />
                </toggleGroup>
             </RadioButton>
-            <RadioButton fx:id="normalSpeed" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="31.0" prefWidth="146.0" selected="true" text="Normal" textAlignment="CENTER" textFill="WHITE" toggleGroup="$speedGroup" wrapText="true">
+            <RadioButton fx:id="normalSpeed" contentDisplay="CENTER" onAction="#normalSpeedSelected" mnemonicParsing="false"  prefHeight="31.0" prefWidth="146.0" selected="true" text="Normal" textAlignment="CENTER" textFill="WHITE" toggleGroup="$speedGroup" wrapText="true">
                <font>
                   <Font name="Algerian" size="23.0" />
                </font>
@@ -90,7 +90,7 @@
                   <DropShadow />
                </effect>
             </RadioButton>
-            <RadioButton fx:id="fastSpeed" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="31.0" prefWidth="113.0" text="fast" textAlignment="CENTER" textFill="WHITE" toggleGroup="$speedGroup" wrapText="true">
+            <RadioButton fx:id="fastSpeed" contentDisplay="CENTER" onAction="#fastSpeedSelected" mnemonicParsing="false"  prefHeight="31.0" prefWidth="113.0" text="fast" textAlignment="CENTER" textFill="WHITE" toggleGroup="$speedGroup" wrapText="true">
                <font>
                   <Font name="Algerian" size="23.0" />
                </font>
@@ -124,7 +124,7 @@
                </textFill>
             </Label>
             <Label />
-            <RadioButton fx:id="radioButton" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="31.0" prefWidth="113.0" text="small" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+            <RadioButton fx:id="radioButton1" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="31.0" prefWidth="113.0" text="small" textAlignment="CENTER" textFill="WHITE" wrapText="true">
                <font>
                   <Font name="Algerian" size="23.0" />
                </font>
@@ -135,7 +135,7 @@
                   <DropShadow />
                </effect>
             </RadioButton>
-            <RadioButton fx:id="radioButton" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="31.0" prefWidth="146.0" text="Normal" textAlignment="CENTER" textFill="WHITE" toggleGroup="$size" wrapText="true">
+            <RadioButton fx:id="radioButton2" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="31.0" prefWidth="146.0" text="Normal" textAlignment="CENTER" textFill="WHITE" toggleGroup="$size" wrapText="true">
                <font>
                   <Font name="Algerian" size="23.0" />
                </font>
@@ -143,7 +143,7 @@
                   <DropShadow />
                </effect>
             </RadioButton>
-            <RadioButton fx:id="radioButton" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="31.0" prefWidth="113.0" text="big" textAlignment="CENTER" textFill="WHITE" toggleGroup="$size" wrapText="true">
+            <RadioButton fx:id="radioButton3" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="31.0" prefWidth="113.0" text="big" textAlignment="CENTER" textFill="WHITE" toggleGroup="$size" wrapText="true">
                <font>
                   <Font name="Algerian" size="23.0" />
                </font>
