@@ -10,9 +10,6 @@ import javafx.scene.shape.ArcType;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.UnsupportedAudioFileException;
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.LinkedList;
 
@@ -135,7 +132,7 @@ public class SnakeBody {
 
         Rectangle newSnakeTailElement = new Rectangle();
         changeBodyGradient();
-        newSnakeTailElement = drawBodyPartNode(gridPane, snakeBody.size()); //create and assign dimensions and color to new snake rectanlge bodypart
+        newSnakeTailElement = drawBodyPartNode(); //create and assign dimensions and color to new snake rectanlge bodypart
 
         StackPane newSnakeTailPane = new StackPane();
         newSnakeTailPane.getChildren().addAll(newSnakeTailElement);
@@ -148,10 +145,9 @@ public class SnakeBody {
     }
 
 
-    public Rectangle drawBodyPartNode(GridPane gridPane, int i) {
+    public Rectangle drawBodyPartNode() {
         Rectangle snakeRectangle = new Rectangle(48, 48);
-        double opacity = 1.0 - i * 0.02; // Will be adjusted based on testing
-        Color gradientBodyColor = Color.rgb(baseRed, baseGreen, baseBlue, opacity);
+        Color gradientBodyColor = Color.rgb(baseRed, baseGreen, baseBlue);
         snakeRectangle.setFill(gradientBodyColor);
         return snakeRectangle;
 
@@ -161,7 +157,7 @@ public class SnakeBody {
     public void spawnSnakeBody(int snakeLength, GridPane gridPane) {
 
         for (int i = 0; i < snakeLength; i++) {
-            Rectangle snakeRectangle = drawBodyPartNode(gridPane, i); //CREATE the rectangle for each bodyPart (3 times)
+            Rectangle snakeRectangle = drawBodyPartNode(); //CREATE the rectangle for each bodyPart (3 times)
             //StackPane bodyPart = new StackPane(); //create the bodypart (3 times)
             //bodyPart.getChildren().addAll(snakeRectangle);
             //    snakeBody.add(bodyPartOne); //add the body part to the LinkedList (3 times)
