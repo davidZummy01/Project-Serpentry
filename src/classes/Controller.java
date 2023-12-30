@@ -87,7 +87,7 @@ public class Controller{
     private boolean gamePaused = false;
     private static Timeline gameTimeline;
 
-    private Leaderboard leaderboard = new Leaderboard();
+    private static Leaderboard leaderboard = new Leaderboard();
 
 
     @FXML
@@ -127,6 +127,17 @@ public class Controller{
 }
     public void switchToStartSceneBtn(ActionEvent event) throws IOException {
         fetchStage(new File("StartMenu.fxml"), event);
+        Grid.currentScore = 0;
+
+        if (leaderboard.getLeaderboard().isEmpty()){
+            System.out.print("Empty list");
+        }
+
+        for (int i= 0; leaderboard.getLeaderboard().size() > i; i++) {
+            System.out.println(leaderboard.getLeaderboard().get(i).getPlayerName());
+            System.out.println(leaderboard.getLeaderboard().get(i).getHighScore());
+        }
+
 
         if (audioEffect ==  null){
             audioEffect = new AudioEffect(new File("tooCrazy.wav"));
@@ -163,8 +174,8 @@ public class Controller{
     public void switchToMenu(ActionEvent event) throws IOException{
         fetchStage(new File("StartMenu.fxml"), event);
         Grid.setHighScore(Grid.currentScore);
+        leaderboard.getLeaderboard().get(leaderboard.getLeaderboard().size() - 1).updatePlayerHighScore(Grid.highScore);
         Grid.currentScore = 0;
-
     }
 
     public Timeline getTimeline(){
@@ -173,11 +184,11 @@ public class Controller{
 
 
     public void switchToDifficultySettings(ActionEvent event) throws IOException {
-        fetchStage(new File("difficultySettings.fxml"), event);
+        fetchStage(new File("difficultySettings.fxml"), event);                                                                                                                                                                                                                                                                                                                                       
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
     }
-
+                                                                                                               
     public void switchToNameScene(ActionEvent event) throws IOException {
         fetchStage(new File("playerName.fxml"), event);
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
@@ -189,6 +200,15 @@ public class Controller{
         primaryStage = (Stage) ((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         primaryStage.setScene(scene);
+
+        if (leaderboard.getLeaderboard().isEmpty()){
+            System.out.print("Empty list");
+        }
+
+        for (int i= 0; leaderboard.getLeaderboard().size() > i; i++) {
+            System.out.println(leaderboard.getLeaderboard().get(i).getPlayerName());
+            System.out.println(leaderboard.getLeaderboard().get(i).getHighScore());
+        }
 
         this.firstPlayerName = (Label) root.lookup("#firstPlayerName");
         this.firstPlayerHighScore = (Label) root.lookup("#firstPlayerHighScore");
@@ -204,8 +224,9 @@ public class Controller{
 
         this.fifthPlayerName = (Label) root.lookup("#fifthPlayerName");
         this.fifthPlayerHighScore = (Label) root.lookup("#fifthPlayerHighScore");
-
+        leaderboard.sortLeaderboard();
         updateLeaderboardStandingsLabels();
+
 
         //audioEffect = new AudioEffect(new File("buttonClick.wav"));
         //audioEffect.playEffect();
@@ -294,6 +315,7 @@ public class Controller{
     public void readPlayerName(ActionEvent event){ //needs to be connected to next button or enter button on player name input screen that shows up before the actual grid.
         //Player player = new Player();
         leaderboard.createPlayer(playerNameField.getText());
+        Grid.highScore = 0;
         for (int i= 0; leaderboard.getLeaderboard().size() > i; i++) {
             System.out.println(leaderboard.getLeaderboard().get(i).getPlayerName());
             System.out.println(leaderboard.getLeaderboard().get(i).getHighScore());
