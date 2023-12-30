@@ -34,16 +34,6 @@ public class SnakeBody {
     static int baseRed = 140;
     static int baseGreen = 0;
     static int baseBlue = 50;
-
-    static final double SLOW_SPEED = 300;
-
-    static final double NORMAL_SPEED = 200;
-
-    static final double FAST_SPEED = 100;
-
-    static double SNAKE_SPEED = NORMAL_SPEED;
-    
-
     public SnakeBody(Controller controller) {
         this.snakeBody = new LinkedList<>();
         this.currentDirection = Direction.RIGHT;
