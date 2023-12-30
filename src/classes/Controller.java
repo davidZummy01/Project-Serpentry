@@ -34,6 +34,7 @@ import java.net.MalformedURLException;
 
 public class Controller{
 
+    private static String inputtedPlayerName;
     @FXML
     private TextField playerNameField;
     @FXML
@@ -62,6 +63,9 @@ public class Controller{
     private  Label fifthPlayerName;
     @FXML
     private  Label fifthPlayerHighScore;
+
+    @FXML
+    private Label continueAsNameLabel;
     @FXML
     private Stage primaryStage;
     @FXML
@@ -185,7 +189,7 @@ public class Controller{
     public void switchToMenu(ActionEvent event) throws IOException{
         fetchStage(new File("StartMenu.fxml"), event);
         Grid.setHighScore(Grid.currentScore);
-        leaderboard.getLeaderboard().get(leaderboard.getLeaderboard().size() - 1).updatePlayerHighScore(Grid.highScore);
+        leaderboard.getLeaderboard().get(leaderboard.getLeaderboard().size() - 1).updatePlayerHighScore(Grid.highScore); //PROBLEM
         Grid.currentScore = 0;
     }
 
@@ -198,6 +202,24 @@ public class Controller{
         fetchStage(new File("difficultySettings.fxml"), event);                                                                                                                                                                                                                                                                                                                                       
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
+    }
+
+    public void switchToNameHandlingScene (ActionEvent event) throws IOException {
+      if (leaderboard.getLeaderboard().isEmpty()){
+          switchToNameScene(event);
+      }else {
+          switchToContinueAsSetNameScene(event);
+      }
+    }
+
+    public void switchToContinueAsSetNameScene (ActionEvent event) throws IOException{
+        fetchStage(new File("continueAsSetName.fxml"), event);
+        root = FXMLLoader.load(getClass().getResource("/continueAsSetName.fxml"));
+        scene = new Scene(root);
+        this.primaryStage.setScene(scene);
+        this.primaryStage.show();
+        this.continueAsNameLabel = (Label) root.lookup("#continueAsNameLabel");
+        continueAsNameLabel.setText(inputtedPlayerName);
     }
                                                                                                                
     public void switchToNameScene(ActionEvent event) throws IOException {
@@ -338,6 +360,7 @@ public class Controller{
     public void readPlayerName(ActionEvent event){
 
         leaderboard.createPlayer(playerNameField.getText());
+        inputtedPlayerName = playerNameField.getText();
         Grid.highScore = 0;
         enterNameLabel.setText("Player Name saved as: " + playerNameField.getText());
 
