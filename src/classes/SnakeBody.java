@@ -27,12 +27,16 @@ public class SnakeBody {
     private Direction currentDirection;
 
     private Controller controller;
-    
+
     StackPane head = new StackPane();
     StackPane bodyPartTwo = new StackPane();
     StackPane bodyPartThree = new StackPane();
     boolean isFruitEaten = false;
     boolean isSnakeDead = false;
+
+    static int baseRed = 140;
+    static int baseGreen = 0;
+    static int baseBlue = 50;
 
 
     public SnakeBody(Controller controller) {
@@ -130,7 +134,8 @@ public class SnakeBody {
         int oldTailColumnIndex = GridPane.getColumnIndex(oldSnakeTailPane);
 
         Rectangle newSnakeTailElement = new Rectangle();
-        newSnakeTailElement = drawBodyPartNode(snakeBody.size()); //create and assign dimensions and color to new snake rectanlge bodypart
+        changeBodyGradient();
+        newSnakeTailElement = drawBodyPartNode(gridPane, snakeBody.size()); //create and assign dimensions and color to new snake rectanlge bodypart
 
         StackPane newSnakeTailPane = new StackPane();
         newSnakeTailPane.getChildren().addAll(newSnakeTailElement);
@@ -143,12 +148,9 @@ public class SnakeBody {
     }
 
 
-    public Rectangle drawBodyPartNode(int i) {
+    public Rectangle drawBodyPartNode(GridPane gridPane, int i) {
         Rectangle snakeRectangle = new Rectangle(48, 48);
-        int baseRed = 140;
-        int baseGreen = 0;
-        int baseBlue = 255;
-        double opacity = 1.0 - i * 0.04; // Will be adjusted based on testing
+        double opacity = 1.0 - i * 0.02; // Will be adjusted based on testing
         Color gradientBodyColor = Color.rgb(baseRed, baseGreen, baseBlue, opacity);
         snakeRectangle.setFill(gradientBodyColor);
         return snakeRectangle;
@@ -159,7 +161,7 @@ public class SnakeBody {
     public void spawnSnakeBody(int snakeLength, GridPane gridPane) {
 
         for (int i = 0; i < snakeLength; i++) {
-            Rectangle snakeRectangle = drawBodyPartNode(i); //CREATE the rectangle for each bodyPart (3 times)
+            Rectangle snakeRectangle = drawBodyPartNode(gridPane, i); //CREATE the rectangle for each bodyPart (3 times)
             //StackPane bodyPart = new StackPane(); //create the bodypart (3 times)
             //bodyPart.getChildren().addAll(snakeRectangle);
             //    snakeBody.add(bodyPartOne); //add the body part to the LinkedList (3 times)
@@ -213,7 +215,7 @@ public class SnakeBody {
         int columnIndex = GridPane.getColumnIndex(head);
         return new int [] {rowIndex,columnIndex};
     }
-    
+
     public boolean checkDeathCollision(GridPane gridPane) {
         StackPane head = snakeBody.getFirst();
         for (Node node : gridPane.getChildren()) { //to iterate
@@ -240,13 +242,28 @@ public class SnakeBody {
     }
 
     public boolean checkEatenFruit(GridPane gridPane) {
-        if (Arrays.equals(EdibleObject.getObjectCoordinates(gridPane), getHeadCoordinates())) {
-            isFruitEaten = true;
-        } else {
-            isFruitEaten = false;
+            if (Arrays.equals(EdibleObject.getObjectCoordinates(gridPane), getHeadCoordinates())) {
+                isFruitEaten = true;
+            } else {
+                isFruitEaten = false;
+            }
+            return isFruitEaten;
+
         }
-        return isFruitEaten;
+
+
+
+    public void changeBodyGradient() {
+        if (baseRed < 40) {
+            baseGreen = baseGreen + 10;
+        } else if (baseBlue > 130) {
+            baseRed = baseRed + 10;
+        } else {
+            baseRed = baseRed - 10;
+            baseBlue = baseBlue + 10;
+        }
 
     }
+
 
 }

@@ -78,6 +78,8 @@ public class Controller{
 
     private Leaderboard leaderboard;
 
+    private boolean gamePaused = false;
+
 
     @FXML
     private Label currentScoreNumber;
@@ -264,6 +266,7 @@ public class Controller{
         primaryStage.setScene(pauseScene);
         //primaryStage.initModality(Modality.APPLICATION_MODAL);
             gameTimeline.pause();
+            gamePaused = true;
         //gameTimeline.setCycleCount(0);
         //pauseStage.initModality(Modality.APPLICATION_MODAL);
         primaryStage.show();
@@ -344,6 +347,10 @@ public class Controller{
 
     public void updateHighScore (){
         highScoreNumber.setText(String.valueOf(Grid.getHighScore()));
+    }
+
+    public boolean getGamePaused(){
+        return gamePaused;
     }
 }
 

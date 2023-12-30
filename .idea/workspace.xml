@@ -5,9 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7283fac6-8f09-4d45-9f50-93007907b12e" name="Changes" comment="Finished all methods and merging of SnakeBody with the game">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/classes/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/Controller.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/classes/SnakeBody.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/SnakeBody.java" afterDir="false" />
     </list>
@@ -26,7 +23,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="Main-Testing" />
+        <entry key="$PROJECT_DIR$" value="Main-Testing-Manas" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -43,15 +40,15 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "git-widget-placeholder": "Main-Testing",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;git-widget-placeholder&quot;: &quot;Main-Testing&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src" />
@@ -126,7 +123,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/classes/SnakeBody.java</url>
-          <line>75</line>
+          <line>82</line>
           <properties class="classes.SnakeBody">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
@@ -135,8 +132,8 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/classes/SnakeBody.java</url>
-          <line>212</line>
-          <properties class="classes.SnakeBody" method="checkDeathCollision">
+          <line>213</line>
+          <properties class="classes.SnakeBody">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
           </properties>
@@ -144,7 +141,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/classes/Controller.java</url>
-          <line>268</line>
+          <line>274</line>
           <option name="timeStamp" value="17" />
         </line-breakpoint>
         <breakpoint enabled="true" type="java-exception">
