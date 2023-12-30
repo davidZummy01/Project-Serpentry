@@ -96,6 +96,17 @@ public class Controller{
     @FXML
     private static Label highScoreNumber;
 
+    @FXML
+    private Button saveNameButton;
+
+    //@FXML
+    //private Button playButton;
+
+    @FXML
+    private Label enterNameLabel;
+
+
+
     /*Should implement methods for the different labels in order to update their values later
     * See if you can break each of the switch methods into a common method that can be used in all of them*/
 
@@ -190,7 +201,19 @@ public class Controller{
     }
                                                                                                                
     public void switchToNameScene(ActionEvent event) throws IOException {
-        fetchStage(new File("playerName.fxml"), event);
+
+            //root = FXMLLoader.load(getClass().getResource("/playerName.fxml"));
+            //scene = new Scene(root);
+            //primaryStage.setScene(scene);
+            fetchStage(new File("playerName.fxml"), event);
+        root = FXMLLoader.load(getClass().getResource("/playerName.fxml"));
+
+        this.saveNameButton = (Button) root.lookup("#saveNameButton");
+        this.playerNameField = (TextField) root.lookup("#playerNameField");
+        this.enterNameLabel = (Label) root.lookup("enterNameLabel");
+        //this.playButton = (Button) root.lookup("#playButton");
+
+        //78playButton.setVisible(false);
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
     }
@@ -312,10 +335,16 @@ public class Controller{
         }
     }
 
-    public void readPlayerName(ActionEvent event){ //needs to be connected to next button or enter button on player name input screen that shows up before the actual grid.
-        //Player player = new Player();
+    public void readPlayerName(ActionEvent event){
+
         leaderboard.createPlayer(playerNameField.getText());
         Grid.highScore = 0;
+        enterNameLabel.setText("Player Name saved as: " + playerNameField.getText());
+
+        //playButton.setVisible(true);
+        saveNameButton.setVisible(false);
+        playerNameField.setVisible(false);
+
         for (int i= 0; leaderboard.getLeaderboard().size() > i; i++) {
             System.out.println(leaderboard.getLeaderboard().get(i).getPlayerName());
             System.out.println(leaderboard.getLeaderboard().get(i).getHighScore());
