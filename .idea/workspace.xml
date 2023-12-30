@@ -5,8 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7283fac6-8f09-4d45-9f50-93007907b12e" name="Changes" comment="Finished all methods and merging of SnakeBody with the game">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/classes/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/Controller.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/classes/SnakeBody.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/SnakeBody.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/resources/difficultySettings.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/resources/difficultySettings.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -123,7 +127,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/classes/SnakeBody.java</url>
-          <line>82</line>
+          <line>80</line>
           <properties class="classes.SnakeBody">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
@@ -132,7 +136,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/classes/SnakeBody.java</url>
-          <line>213</line>
+          <line>211</line>
           <properties class="classes.SnakeBody">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
@@ -141,8 +145,13 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/classes/Controller.java</url>
-          <line>274</line>
+          <line>280</line>
           <option name="timeStamp" value="17" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/classes/Controller.java</url>
+          <line>307</line>
+          <option name="timeStamp" value="23" />
         </line-breakpoint>
         <breakpoint enabled="true" type="java-exception">
           <properties class="java.lang.IllegalArgumentException" package="java.lang" />

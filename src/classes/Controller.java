@@ -296,6 +296,7 @@ public class Controller{
         gridPane.setFocusTraversable(true);
         snakeBody.setCurrentDirection(Direction.DOWN);
         gridPane.requestFocus();
+
         gameTimeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Fast")), event -> {
             // game and collision logic goes here
             snakeBody.moveSnake(gridPane);
@@ -345,6 +346,7 @@ public class Controller{
             updateHighScore();
     }
 
+
     public void updateHighScore (){
         highScoreNumber.setText(String.valueOf(Grid.getHighScore()));
     }
@@ -352,6 +354,8 @@ public class Controller{
     public boolean getGamePaused(){
         return gamePaused;
     }
+
+
 }
 
 
