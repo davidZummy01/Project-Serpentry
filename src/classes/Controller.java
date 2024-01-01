@@ -142,6 +142,8 @@ public class Controller{
 }
     public void switchToStartSceneBtn(ActionEvent event) throws IOException {
         fetchStage(new File("StartMenu.fxml"), event);
+        //Grid.setHighScore(Grid.currentScore); //should be discussed
+        //leaderboard.getLeaderboard().get(leaderboard.getLeaderboard().indexOf(returnPlayerThroughPlayerName(inputtedPlayerName))).updatePlayerHighScore(Grid.highScore); //should be discussed
         Grid.currentScore = 0;
 
         if (leaderboard.getLeaderboard().isEmpty()){
@@ -189,7 +191,7 @@ public class Controller{
     public void switchToMenu(ActionEvent event) throws IOException{
         fetchStage(new File("StartMenu.fxml"), event);
         Grid.setHighScore(Grid.currentScore);
-        leaderboard.getLeaderboard().get(leaderboard.getLeaderboard().size() - 1).updatePlayerHighScore(Grid.highScore); //PROBLEM
+        leaderboard.getLeaderboard().get(leaderboard.getLeaderboard().indexOf(returnPlayerThroughPlayerName(inputtedPlayerName))).updatePlayerHighScore(Grid.highScore); 
         Grid.currentScore = 0;
     }
 
@@ -324,13 +326,6 @@ public class Controller{
 
     /*-----------------------------------Update Labels Method---------------------------------------------------*/
 
-    // public void updateLabel(String playerName, LinkedHashMap<String, Integer> player, Label playerLabel){//should update labels in the Leaderboard
-
-    //     //String playerScore = String.valueOf(player.get(playerName));
-    //     //playerLabel.setText(playerScore);
-    //     //playerLabel = new Label(String.valueOf(player.get(playerName)));
-    // }
-
     public void updateLeaderboardStandingsLabels (){ //this method can be used to update the labels in the leaderboard, instead of updateLabel method above
         if(!leaderboard.getLeaderboard().isEmpty()) {
             firstPlayerName.setText(leaderboard.getLeaderboard().get(0).getPlayerName());
@@ -379,6 +374,15 @@ public class Controller{
                 System.out.println(leaderboard.getLeaderboard().get(i).getHighScore());
             }
         }
+    }
+
+    public Player returnPlayerThroughPlayerName (String playerName) {
+        for (Player player : leaderboard.getLeaderboard()) {
+            if (player.getPlayerName().equals(playerName)) {
+                return player;
+            }
+        }
+        return null;
     }
 
 
@@ -474,6 +478,7 @@ public class Controller{
     public void makeGameOverScreenVisible (){
         this.gameOverScreen.setVisible(true);
     }
+
 }
 
 
