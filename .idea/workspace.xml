@@ -5,47 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ea01ea96-b229-4118-b0c2-48e36599d6b0" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/EdibleObject.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/EdibleObjectController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/Main.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/Main.fxml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/GameOver.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/GameScene.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/Leaderboard.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/StartMenu.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/difficultySettings.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/exitConfirmationScene.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/module-info.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/playerName.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/audioEffects/buttonClick.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/audioEffects/drama-stringsmp3-14627.mp3" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/audioEffects/eatingEffect.mp3" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/audioEffects/gameShowWaitingSuspense.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/audioEffects/heroicIntro.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/audioEffects/noLuck.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/audioEffects/retroGameNotification.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/audioEffects/snakeHissing.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/audioEffects/suspense-creepy-ominous-ambience-14569.mp3" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/audioEffects/suspenseWaiting.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/audioEffects/tooCrazy.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/images/gradient-ellipse.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/images/gradient.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/images/gradient1.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/images/gradient2.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/images/images.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/images/serpent.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/images/serpent1.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/images/serpent2.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/resources/images/serpentRed.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/startImage.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/snake.iml" beforeDir="false" afterPath="$PROJECT_DIR$/snake.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/classes/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/Controller.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/classes/SnakeBody.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/SnakeBody.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/resources/difficultySettings.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/resources/difficultySettings.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/resources/start.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/resources/start.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -82,7 +44,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "git-widget-placeholder": "Merging Main-Testing",
+    "git-widget-placeholder": "Main-Testing",
     "node.js.selected.package.tslint": "(autodetect)"
   }
 }]]></component>
@@ -160,15 +122,6 @@
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <line-breakpoint enabled="true" type="java-method">
-          <url>file://$PROJECT_DIR$/src/classes/SnakeBody.java</url>
-          <line>80</line>
-          <properties class="classes.SnakeBody">
-            <option name="EMULATED" value="true" />
-            <option name="WATCH_EXIT" value="false" />
-          </properties>
-          <option name="timeStamp" value="11" />
-        </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/classes/SnakeBody.java</url>
           <line>196</line>

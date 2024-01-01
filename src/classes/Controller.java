@@ -165,18 +165,6 @@ public class Controller{
         primaryStage.setScene(scene);
         this.gridPane = (GridPane) root.lookup("#gridPane");
         runGame(this.gridPane);
-        normalSpeed.setSelected(true);
-        slowSpeed.setSelected(false);
-        fastSpeed.setSelected(false);
-        if(fastSpeed.isSelected()){
-            fastSpeed.setSelected(true);
-        }
-        if(slowSpeed.isSelected()){
-            fastSpeed.setSelected(true);
-        }
-        if(normalSpeed.isSelected()){
-            normalSpeed.setSelected(true);
-        }
     }
 
     public void endGame(KeyEvent e){
@@ -224,7 +212,7 @@ public class Controller{
     public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         fetchStage(new File("gameView.fxml"), event);
         generateGrid(event);
-        spawnObject();
+        spawnObject(event);
         this.primaryStage.show();
 
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
@@ -289,7 +277,7 @@ public class Controller{
 
 
      @FXML
-     public void spawnObject() {
+     public void spawnObject(ActionEvent event) {
         EdibleObject.spawnFruit(this.gridPane);
      }
 
