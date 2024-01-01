@@ -47,26 +47,6 @@ public class SnakeBody {
         this.currentDirection = direction;
     }
 
-
-    public double setSpeed (String SpeedType){
-        double speed;
-        if(SpeedType.equalsIgnoreCase("Slow")){
-            speed = 500;
-            return speed;
-        }else if(SpeedType.equalsIgnoreCase("Fast")){
-            speed = 250;
-            return speed;
-        }else if(SpeedType.equalsIgnoreCase("Normal")){
-            speed = 400;
-            return speed;
-        }else{
-            speed = 0;
-            return speed;
-        }
-    }
-
-
-
     public void moveSnake(GridPane gridPane) {
         checkDeathCollision(gridPane);
         if(checkEatenFruit(gridPane)){

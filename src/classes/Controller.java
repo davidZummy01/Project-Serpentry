@@ -80,12 +80,42 @@ public class Controller{
 
     private boolean gamePaused = false;
 
-
     @FXML
     private Label currentScoreNumber;
 
     @FXML
     private Label highScoreNumber;
+    @FXML
+    private RadioButton slowSpeed;
+    @FXML
+    private RadioButton normalSpeed;
+    @FXML
+    private RadioButton fastSpeed;
+    static double NORMAL_SPEED = 200;
+    static double FAST_SPEED = 100;
+    static double SLOW_SPEED = 300;
+    static double snakeSpeed = NORMAL_SPEED;
+
+    @FXML
+    private ToggleGroup speedGroup = new ToggleGroup();
+
+
+    @FXML
+    public void slowSpeedSelected(){
+        System.out.println("SPEED IS SLOW");
+            snakeSpeed = SLOW_SPEED;
+    }
+
+    @FXML
+    public void normalSpeedSelected(){
+            snakeSpeed = NORMAL_SPEED;
+    }
+
+    @FXML
+    public void fastSpeedSelected(){
+        System.out.println("SPEED IS FAST");
+            snakeSpeed = FAST_SPEED;
+    }
 
     /*Should implement methods for the different labels in order to update their values later
     * See if you can break each of the switch methods into a common method that can be used in all of them*/
@@ -128,12 +158,25 @@ public class Controller{
 
     }
 
+    @FXML
     public void generateGrid(ActionEvent event) throws IOException{
         root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml"));
         scene = new Scene(root);
         primaryStage.setScene(scene);
         this.gridPane = (GridPane) root.lookup("#gridPane");
         runGame(this.gridPane);
+        normalSpeed.setSelected(true);
+        slowSpeed.setSelected(false);
+        fastSpeed.setSelected(false);
+        if(fastSpeed.isSelected()){
+            fastSpeed.setSelected(true);
+        }
+        if(slowSpeed.isSelected()){
+            fastSpeed.setSelected(true);
+        }
+        if(normalSpeed.isSelected()){
+            normalSpeed.setSelected(true);
+        }
     }
 
     public void endGame(KeyEvent e){
@@ -153,7 +196,7 @@ public class Controller{
         return gameTimeline;
     }
 
-
+    @FXML
     public void switchToDifficultySettings(ActionEvent event) throws IOException {
         fetchStage(new File("difficultySettings.fxml"), event);
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
@@ -181,7 +224,7 @@ public class Controller{
     public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         fetchStage(new File("gameView.fxml"), event);
         generateGrid(event);
-        spawnObject(event);
+        spawnObject();
         this.primaryStage.show();
 
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
@@ -246,14 +289,14 @@ public class Controller{
 
 
      @FXML
-     public void spawnObject(ActionEvent event) {
+     public void spawnObject() {
         EdibleObject.spawnFruit(this.gridPane);
      }
 
      @FXML
      public void deSpawnObject(ActionEvent event) {
           System.out.println("Attempting to despawn object");
-          EdibleObject.deSpawnObject(gridPane);
+          EdibleObject.deSpawnObject(this.gridPane);
      }
 
      /*--------------------------------------------------------pause screen---------------------------------------------- */
@@ -297,7 +340,8 @@ public class Controller{
         snakeBody.setCurrentDirection(Direction.DOWN);
         gridPane.requestFocus();
 
-        gameTimeline = new Timeline(new KeyFrame(Duration.millis(snakeBody.setSpeed("Fast")), event -> {
+        gameTimeline = new Timeline(new KeyFrame(Duration.millis(snakeSpeed), event -> {
+
             // game and collision logic goes here
             snakeBody.moveSnake(gridPane);
             gridPane.setOnKeyPressed(keyPressEvent -> moveSnakeWhenKeyPressed(keyPressEvent.getCode()));
@@ -306,6 +350,7 @@ public class Controller{
         gameTimeline.setCycleCount(Timeline.INDEFINITE);
         gameTimeline.play();
     }
+
 
     public void stopTimeline(){
         gameTimeline.stop();
