@@ -88,7 +88,7 @@ public class Controller{
 
     private SnakeBody snakeBody;
 
-    private boolean gamePaused = false;
+    private static boolean isNameSaved = false;
     private static Timeline gameTimeline;
 
     private static Leaderboard leaderboard = new Leaderboard();
@@ -103,11 +103,11 @@ public class Controller{
     @FXML
     private Button saveNameButton;
 
-    //@FXML
-    //private Button playButton;
-
     @FXML
     private Label enterNameLabel;
+
+    @FXML
+    private Label invalidNameLabel;
 
 
 
@@ -207,6 +207,7 @@ public class Controller{
     public void switchToNameHandlingScene (ActionEvent event) throws IOException {
       if (leaderboard.getLeaderboard().isEmpty()){
           switchToNameScene(event);
+
       }else {
           switchToContinueAsSetNameScene(event);
       }
@@ -223,19 +224,15 @@ public class Controller{
     }
                                                                                                                
     public void switchToNameScene(ActionEvent event) throws IOException {
-
-            //root = FXMLLoader.load(getClass().getResource("/playerName.fxml"));
-            //scene = new Scene(root);
-            //primaryStage.setScene(scene);
-            fetchStage(new File("playerName.fxml"), event);
+        fetchStage(new File("playerName.fxml"), event);
         root = FXMLLoader.load(getClass().getResource("/playerName.fxml"));
 
         this.saveNameButton = (Button) root.lookup("#saveNameButton");
         this.playerNameField = (TextField) root.lookup("#playerNameField");
         this.enterNameLabel = (Label) root.lookup("enterNameLabel");
-        //this.playButton = (Button) root.lookup("#playButton");
+        this.invalidNameLabel = (Label) root.lookup("#invalidNameLabel");
+        isNameSaved = false;
 
-        //78playButton.setVisible(false);
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
     }
@@ -286,16 +283,20 @@ public class Controller{
 
      */
     public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
-        fetchStage(new File("gameView.fxml"), event);
-        generateGrid(event);
-        spawnObject(event);
-        pausedModalPanel.setVisible(false);
-        Grid.currentScore = 0;
-        this.primaryStage.show();
+        if (!isNameSaved){
+            invalidNameLabel.setText("Name must be saved before continuing to game - Try Again");
+        }else {
+            fetchStage(new File("gameView.fxml"), event);
+            generateGrid(event);
+            spawnObject(event);
+            pausedModalPanel.setVisible(false);
+            Grid.currentScore = 0;
+            this.primaryStage.show();
 
-        audioEffect = new AudioEffect(new File("buttonClick.wav"));
-        audioEffect.playEffect();
-        System.out.println("done switcg to gp scene");
+            audioEffect = new AudioEffect(new File("buttonClick.wav"));
+            audioEffect.playEffect();
+            System.out.println("done switcg to gp scene");
+        }
     }
     /*----------------------------------------------------------------------------------------------------*/
 
@@ -358,19 +359,25 @@ public class Controller{
     }
 
     public void readPlayerName(ActionEvent event){
+        if(playerNameField.getLength() == 0){
+            invalidNameLabel.setText("Cannot save blank name - Try again");
+            //System.out.println(playerNameField.getLength());
+        }else {
+            leaderboard.createPlayer(playerNameField.getText());
+            inputtedPlayerName = playerNameField.getText();
+            Grid.highScore = 0;
+            isNameSaved = true;
+            enterNameLabel.setText("Player Name saved as: " + playerNameField.getText());
+            //System.out.println(playerNameField.getLength());
 
-        leaderboard.createPlayer(playerNameField.getText());
-        inputtedPlayerName = playerNameField.getText();
-        Grid.highScore = 0;
-        enterNameLabel.setText("Player Name saved as: " + playerNameField.getText());
+            saveNameButton.setVisible(false);
+            playerNameField.setVisible(false);
+            invalidNameLabel.setVisible(false);
 
-        //playButton.setVisible(true);
-        saveNameButton.setVisible(false);
-        playerNameField.setVisible(false);
-
-        for (int i= 0; leaderboard.getLeaderboard().size() > i; i++) {
-            System.out.println(leaderboard.getLeaderboard().get(i).getPlayerName());
-            System.out.println(leaderboard.getLeaderboard().get(i).getHighScore());
+            for (int i = 0; leaderboard.getLeaderboard().size() > i; i++) {
+                System.out.println(leaderboard.getLeaderboard().get(i).getPlayerName());
+                System.out.println(leaderboard.getLeaderboard().get(i).getHighScore());
+            }
         }
     }
 
@@ -391,7 +398,6 @@ public class Controller{
     public void pauseGame(ActionEvent event) {//this method needs to stop the snake movement as well.
         System.out.println("PAUSED");
         pausedModalPanel.setVisible(true);
-        gamePaused = true;
         gameTimeline.getCuePoints().put("pauseCue",gameTimeline.getCurrentTime());
         gameTimeline.pause();
         System.out.println(gameTimeline.getCuePoints());
@@ -401,7 +407,6 @@ public class Controller{
     public void resumeGame (ActionEvent event){
         System.out.println("resumed");
         pausedModalPanel.setVisible(false);
-        gamePaused = false;
         gridPane.requestFocus();
         gridPane.setOnKeyPressed(keyPressEvent -> moveSnakeWhenKeyPressed(keyPressEvent.getCode()));
         gameTimeline.playFrom("pauseCue");
