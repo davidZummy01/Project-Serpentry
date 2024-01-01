@@ -163,6 +163,7 @@ public class Controller{
         primaryStage.setScene(scene);
         this.gridPane = (GridPane) root.lookup("#gridPane");
         runGame(this.gridPane);
+        normalSpeed.setSelected(true);
         slowSpeed.setSelected(false);
         fastSpeed.setSelected(false);
         if(fastSpeed.isSelected()){
@@ -170,6 +171,9 @@ public class Controller{
         }
         if(slowSpeed.isSelected()){
             fastSpeed.setSelected(true);
+        }
+        if(normalSpeed.isSelected()){
+            normalSpeed.setSelected(true);
         }
     }
 
