@@ -104,6 +104,9 @@ public class Controller{
     private Button saveNameButton;
 
     @FXML
+    private Button pauseButton;
+
+    @FXML
     private Label enterNameLabel;
 
     @FXML
@@ -169,11 +172,14 @@ public class Controller{
         root = FXMLLoader.load(getClass().getResource("/gameView.fxml"));
         scene = new Scene(root);
         primaryStage.setScene(scene);
+
         this.gridPane = (GridPane) root.lookup("#gridPane");
         this.pausedModalPanel = (AnchorPane) root.lookup("#pausedModalPanel");
         this.gameOverScreen = (AnchorPane) root.lookup("#gameOverScreen");
+        this.pauseButton = (Button) root.lookup("#pauseButton");
         this.currentScoreNumber = (Label) root.lookup("#currentScoreNumber");
         this.highScoreNumber = (Label) root.lookup("#highScoreNumber");
+
         updateGridHighScoreLabel();
         runGame(this.gridPane);
         pausedModalPanel.setVisible(false);
@@ -191,7 +197,7 @@ public class Controller{
     public void switchToMenu(ActionEvent event) throws IOException{
         fetchStage(new File("StartMenu.fxml"), event);
         Grid.setHighScore(Grid.currentScore);
-        leaderboard.getLeaderboard().get(leaderboard.getLeaderboard().indexOf(returnPlayerThroughPlayerName(inputtedPlayerName))).updatePlayerHighScore(Grid.highScore); 
+        leaderboard.getLeaderboard().get(leaderboard.getLeaderboard().indexOf(returnPlayerThroughPlayerName(inputtedPlayerName))).updatePlayerHighScore(Grid.highScore);
         Grid.currentScore = 0;
     }
 
@@ -477,6 +483,7 @@ public class Controller{
 
     public void makeGameOverScreenVisible (){
         this.gameOverScreen.setVisible(true);
+        this.pauseButton.setVisible(false);
     }
 
 }
