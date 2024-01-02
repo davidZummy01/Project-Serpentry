@@ -11,7 +11,10 @@ import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.animation.KeyFrame;
@@ -31,6 +34,7 @@ import java.net.MalformedURLException;
 
 public class Controller{
 
+    private static String inputtedPlayerName;
     @FXML
     private TextField playerNameField;
     @FXML
@@ -59,10 +63,11 @@ public class Controller{
     private  Label fifthPlayerName;
     @FXML
     private  Label fifthPlayerHighScore;
+
+    @FXML
+    private Label continueAsNameLabel;
     @FXML
     private Stage primaryStage;
-    @FXML
-    private Stage pauseStage;
     @FXML
     private Scene scene;
     @FXML
@@ -70,18 +75,28 @@ public class Controller{
     @FXML
     private GridPane gridPane;
 
+    @FXML
+    private AnchorPane pausedModalPanel;
+
+    @FXML
+    private AnchorPane gameOverScreen;
+
+    @FXML
+    private Pane gamePane;
+
     private AudioEffect audioEffect;
+
     private SnakeBody snakeBody;
 
+    private static boolean isNameSaved = false;
+    private static Timeline gameTimeline;
 
-    private Timeline gameTimeline;
-
-    private Leaderboard leaderboard;
+    private static Leaderboard leaderboard = new Leaderboard();
 
     private boolean gamePaused = false;
 
     @FXML
-    private Label currentScoreNumber;
+    private static Label currentScoreNumber;
 
     @FXML
     private Label highScoreNumber;
@@ -148,6 +163,19 @@ public class Controller{
 }
     public void switchToStartSceneBtn(ActionEvent event) throws IOException {
         fetchStage(new File("StartMenu.fxml"), event);
+        //Grid.setHighScore(Grid.currentScore); //should be discussed
+        //leaderboard.getLeaderboard().get(leaderboard.getLeaderboard().indexOf(returnPlayerThroughPlayerName(inputtedPlayerName))).updatePlayerHighScore(Grid.highScore); //should be discussed
+        Grid.currentScore = 0;
+
+        if (leaderboard.getLeaderboard().isEmpty()){
+            System.out.print("Empty list");
+        }
+
+        for (int i= 0; leaderboard.getLeaderboard().size() > i; i++) {
+            System.out.println(leaderboard.getLeaderboard().get(i).getPlayerName());
+            System.out.println(leaderboard.getLeaderboard().get(i).getHighScore());
+        }
+
 
         if (audioEffect ==  null){
             audioEffect = new AudioEffect(new File("tooCrazy.wav"));
@@ -160,11 +188,21 @@ public class Controller{
 
     @FXML
     public void generateGrid(ActionEvent event) throws IOException{
-        root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml"));
+        root = FXMLLoader.load(getClass().getResource("/gameView.fxml"));
         scene = new Scene(root);
         primaryStage.setScene(scene);
+
         this.gridPane = (GridPane) root.lookup("#gridPane");
+        this.pausedModalPanel = (AnchorPane) root.lookup("#pausedModalPanel");
+        this.gameOverScreen = (AnchorPane) root.lookup("#gameOverScreen");
+        this.pauseButton = (Button) root.lookup("#pauseButton");
+        this.currentScoreNumber = (Label) root.lookup("#currentScoreNumber");
+        this.highScoreNumber = (Label) root.lookup("#highScoreNumber");
+
+        updateGridHighScoreLabel();
         runGame(this.gridPane);
+        pausedModalPanel.setVisible(false);
+        gameOverScreen.setVisible(false);
     }
 
     public void endGame(KeyEvent e){
@@ -177,7 +215,9 @@ public class Controller{
     @FXML
     public void switchToMenu(ActionEvent event) throws IOException{
         fetchStage(new File("StartMenu.fxml"), event);
-
+        Grid.setHighScore(Grid.currentScore);
+        leaderboard.getLeaderboard().get(leaderboard.getLeaderboard().indexOf(returnPlayerThroughPlayerName(inputtedPlayerName))).updatePlayerHighScore(Grid.highScore);
+        Grid.currentScore = 0;
     }
 
     public Timeline getTimeline(){
@@ -186,38 +226,104 @@ public class Controller{
 
     @FXML
     public void switchToDifficultySettings(ActionEvent event) throws IOException {
-        fetchStage(new File("difficultySettings.fxml"), event);
+        fetchStage(new File("difficultySettings.fxml"), event);                                                                                                                                                                                                                                                                                                                                       
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
     }
 
+    public void switchToNameHandlingScene (ActionEvent event) throws IOException {
+      if (leaderboard.getLeaderboard().isEmpty()){
+          switchToNameScene(event);
+
+      }else {
+          switchToContinueAsSetNameScene(event);
+      }
+    }
+
+    public void switchToContinueAsSetNameScene (ActionEvent event) throws IOException{
+        fetchStage(new File("continueAsSetName.fxml"), event);
+        root = FXMLLoader.load(getClass().getResource("/continueAsSetName.fxml"));
+        scene = new Scene(root);
+        this.primaryStage.setScene(scene);
+        this.primaryStage.show();
+        this.continueAsNameLabel = (Label) root.lookup("#continueAsNameLabel");
+        continueAsNameLabel.setText(inputtedPlayerName);
+    }
+                                                                                                               
     public void switchToNameScene(ActionEvent event) throws IOException {
         fetchStage(new File("playerName.fxml"), event);
+        root = FXMLLoader.load(getClass().getResource("/playerName.fxml"));
+
+        this.saveNameButton = (Button) root.lookup("#saveNameButton");
+        this.playerNameField = (TextField) root.lookup("#playerNameField");
+        this.enterNameLabel = (Label) root.lookup("enterNameLabel");
+        this.invalidNameLabel = (Label) root.lookup("#invalidNameLabel");
+        isNameSaved = false;
+
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
     }
 
     public void switchToLeaderboardScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
-        fetchStage(new File("Leaderboard.fxml"), event);
+        root = FXMLLoader.load(getClass().getResource("/Leaderboard.fxml"));
+        primaryStage = (Stage) ((Node)event.getSource()).getScene().getWindow();
+        scene = new Scene(root);
+        primaryStage.setScene(scene);
+
+        if (leaderboard.getLeaderboard().isEmpty()){
+            System.out.print("Empty list");
+        }
+
+        for (int i= 0; leaderboard.getLeaderboard().size() > i; i++) {
+            System.out.println(leaderboard.getLeaderboard().get(i).getPlayerName());
+            System.out.println(leaderboard.getLeaderboard().get(i).getHighScore());
+        }
+
+        this.firstPlayerName = (Label) root.lookup("#firstPlayerName");
+        this.firstPlayerHighScore = (Label) root.lookup("#firstPlayerHighScore");
+
+        this.secondPlayerName = (Label) root.lookup("#secondPlayerName");
+        this.secondPlayerHighScore = (Label) root.lookup("#secondPlayerHighScore");
+
+        this.thirdPlayerName = (Label) root.lookup("#thirdPlayerName");
+        this.thirdPlayerHighScore = (Label) root.lookup("#thirdPlayerHighScore");
+
+        this.fourthPlayerName = (Label) root.lookup("#fourthPlayerName");
+        this.fourthPlayerHighScore = (Label) root.lookup("#fourthPlayerHighScore");
+
+        this.fifthPlayerName = (Label) root.lookup("#fifthPlayerName");
+        this.fifthPlayerHighScore = (Label) root.lookup("#fifthPlayerHighScore");
+        leaderboard.sortLeaderboard();
+        updateLeaderboardStandingsLabels();
+
 
         //audioEffect = new AudioEffect(new File("buttonClick.wav"));
         //audioEffect.playEffect();
     }
 
-    public void switchToGameOverScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
+    /* //not needed
+    public void switchToGameOverScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException { //not needed
         fetchStage(new File("GameOver.fxml"), event);
         audioEffect = new AudioEffect(new File("noLuck.wav"));
         audioEffect.playEffect();
     }
-    public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
-        fetchStage(new File("gameView.fxml"), event);
-        generateGrid(event);
-        spawnObject(event);
-        this.primaryStage.show();
 
-        audioEffect = new AudioEffect(new File("buttonClick.wav"));
-        audioEffect.playEffect();
-        System.out.println("done switcg to gp scene");
+     */
+    public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
+        if (!isNameSaved){
+            invalidNameLabel.setText("Name must be saved before continuing to game - Try Again");
+        }else {
+            fetchStage(new File("gameView.fxml"), event);
+            generateGrid(event);
+            spawnObject(event);
+            pausedModalPanel.setVisible(false);
+            Grid.currentScore = 0;
+            this.primaryStage.show();
+
+            audioEffect = new AudioEffect(new File("buttonClick.wav"));
+            audioEffect.playEffect();
+            System.out.println("done switcg to gp scene");
+        }
     }
     /*----------------------------------------------------------------------------------------------------*/
 
@@ -245,34 +351,63 @@ public class Controller{
 
     /*-----------------------------------Update Labels Method---------------------------------------------------*/
 
-    // public void updateLabel(String playerName, LinkedHashMap<String, Integer> player, Label playerLabel){//should update labels in the Leaderboard
-
-    //     //String playerScore = String.valueOf(player.get(playerName));
-    //     //playerLabel.setText(playerScore);
-    //     //playerLabel = new Label(String.valueOf(player.get(playerName)));
-    // }
-
     public void updateLeaderboardStandingsLabels (){ //this method can be used to update the labels in the leaderboard, instead of updateLabel method above
-        firstPlayerName.setText(leaderboard.getLeaderboard().get(0).getPlayerName());
-        firstPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(0).getHighScore()));
+        if(!leaderboard.getLeaderboard().isEmpty()) {
+            firstPlayerName.setText(leaderboard.getLeaderboard().get(0).getPlayerName());
+            firstPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(0).getHighScore()));
+        }
 
-        secondPlayerName.setText(leaderboard.getLeaderboard().get(1).getPlayerName());
-        secondPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(1).getHighScore()));
+        if(leaderboard.getLeaderboard().size() >= 2) {
+            secondPlayerName.setText(leaderboard.getLeaderboard().get(1).getPlayerName());
+            secondPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(1).getHighScore()));
+        }
 
-        thirdPlayerName.setText(leaderboard.getLeaderboard().get(2).getPlayerName());
-        thirdPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(2).getHighScore()));
+        if(leaderboard.getLeaderboard().size() >= 3) {
+            thirdPlayerName.setText(leaderboard.getLeaderboard().get(2).getPlayerName());
+            thirdPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(2).getHighScore()));
+        }
 
-        fourthPlayerName.setText(leaderboard.getLeaderboard().get(3).getPlayerName());
-        fourthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(3).getHighScore()));
+        if(leaderboard.getLeaderboard().size() >= 4) {
+            fourthPlayerName.setText(leaderboard.getLeaderboard().get(3).getPlayerName());
+            fourthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(3).getHighScore()));
+        }
 
-        fifthPlayerName.setText(leaderboard.getLeaderboard().get(4).getPlayerName());
-        fifthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(4).getHighScore()));
+        if(leaderboard.getLeaderboard().size() >= 5) {
+            fifthPlayerName.setText(leaderboard.getLeaderboard().get(4).getPlayerName());
+            fifthPlayerHighScore.setText(String.valueOf(leaderboard.getLeaderboard().get(4).getHighScore()));
+        }
     }
 
-    public void readPlayerName(ActionEvent event){ //needs to be connected to next button or enter button on player name input screen that shows up before the actual grid.
-        //Player player = new Player();
-        leaderboard.createPlayer(String.valueOf(playerNameField));
+    public void readPlayerName(ActionEvent event){
+        if(playerNameField.getLength() == 0){
+            invalidNameLabel.setText("Cannot save blank name - Try again");
+            //System.out.println(playerNameField.getLength());
+        }else {
+            leaderboard.createPlayer(playerNameField.getText());
+            inputtedPlayerName = playerNameField.getText();
+            Grid.highScore = 0;
+            isNameSaved = true;
+            enterNameLabel.setText("Player Name saved as: " + playerNameField.getText());
+            //System.out.println(playerNameField.getLength());
 
+            saveNameButton.setVisible(false);
+            playerNameField.setVisible(false);
+            invalidNameLabel.setVisible(false);
+
+            for (int i = 0; leaderboard.getLeaderboard().size() > i; i++) {
+                System.out.println(leaderboard.getLeaderboard().get(i).getPlayerName());
+                System.out.println(leaderboard.getLeaderboard().get(i).getHighScore());
+            }
+        }
+    }
+
+    public Player returnPlayerThroughPlayerName (String playerName) {
+        for (Player player : leaderboard.getLeaderboard()) {
+            if (player.getPlayerName().equals(playerName)) {
+                return player;
+            }
+        }
+        return null;
     }
 
 
@@ -289,7 +424,7 @@ public class Controller{
 
      /*--------------------------------------------------------pause screen---------------------------------------------- */
 
-    public void pauseGame(ActionEvent event) throws IOException{//this method needs to stop the snake movement as well.
+    public void pauseGame(ActionEvent event) {//this method needs to stop the snake movement as well.
         System.out.println("PAUSED");
         root = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
         primaryStage =(Stage)((Node)event.getSource()).getScene().getWindow();
@@ -304,22 +439,13 @@ public class Controller{
     }
 
 
-    public void resumeGame (ActionEvent event) throws IOException {
+    public void resumeGame (ActionEvent event){
         System.out.println("resumed");
-
-        /*
-        //will be done once merged with merging the grid
-        root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml")); // change the fxml file to the fxml file running the code for the grid
-        primaryStage =(Stage)((Node)event.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        primaryStage.setScene(scene); //change the argument of this function to whatever the name of the grid scene is;
-        primaryStage.show();
-
-         */
+        pausedModalPanel.setVisible(false);
+        gridPane.requestFocus();
+        gridPane.setOnKeyPressed(keyPressEvent -> moveSnakeWhenKeyPressed(keyPressEvent.getCode()));
+        gameTimeline.playFrom("pauseCue");
     }
-
-
-
 
     public void runGame(GridPane gridPane){
         snakeBody = new SnakeBody(this);
@@ -374,9 +500,9 @@ public class Controller{
         }
     }
 
-    public void updateScoreLabel (){
-            currentScoreNumber.setText(String.valueOf(Grid.getCurrentScore()));
-            updateHighScore();
+    public static void updateGridScoreLabel (){
+            currentScoreNumber.setText(String.valueOf(Grid.currentScore));
+            updateGridHighScoreLabel();
     }
 
 

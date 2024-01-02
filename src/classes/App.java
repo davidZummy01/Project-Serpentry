@@ -1,6 +1,7 @@
 package classes;
 
 
+import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
@@ -52,6 +53,7 @@ public class App extends Application {
         // });
         Parent root1 = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
         final Scene pauseScene = new Scene(root1);
+
         
         final EventHandler<KeyEvent> primaryScenePauseFilter = new EventHandler<>() {
             final KeyCombination pauseKeyCombo = new KeyCodeCombination(KeyCode.P, KeyCombination.CONTROL_DOWN);
