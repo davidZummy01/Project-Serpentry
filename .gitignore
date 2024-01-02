@@ -5,3 +5,4 @@ bin
 /javafx/javafx-sdk-21.0.1/lib/
 out/
 .idea
+.DS_Store

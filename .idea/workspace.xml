@@ -4,12 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7283fac6-8f09-4d45-9f50-93007907b12e" name="Changes" comment="Finished all methods and merging of SnakeBody with the game">
+    <list default="true" id="ea01ea96-b229-4118-b0c2-48e36599d6b0" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/classes/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/Controller.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/classes/SnakeBody.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/SnakeBody.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/resources/start.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/resources/start.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,7 +25,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="Main-Testing" />
+        <entry key="$PROJECT_DIR$" value="Main-Testing-Manas" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -46,10 +45,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "git-widget-placeholder": "Main-Testing",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2"
+    "node.js.selected.package.tslint": "(autodetect)"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -63,7 +59,7 @@
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
       <option name="MAIN_CLASS_NAME" value="classes.App" />
       <module name="snake" />
-      <option name="VM_PARAMETERS" value="--module-path &quot;$PROJECT_DIR$/../javafx-sdk-21.0.1/lib&quot; --add-modules=javafx.controls,javafx.graphics,javafx.fxml,javafx.media" />
+      <option name="VM_PARAMETERS" value="--module-path &quot;$PROJECT_DIR$/../../javafx-sdk-21.0.1/lib&quot; --add-modules=javafx.controls,javafx.graphics,javafx.fxml,javafx.media" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -84,13 +80,15 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="8383c574-e857-411b-ac60-d346de639d1d" name="Changes" comment="" />
+      <changelist id="7283fac6-8f09-4d45-9f50-93007907b12e" name="Changes" comment="Finished all methods and merging of SnakeBody with the game" />
       <created>1701781976964</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1701781976964</updated>
       <workItem from="1701781980654" duration="3304000" />
       <workItem from="1701901955963" duration="7882000" />
+      <workItem from="1703514017164" duration="1057000" />
+      <workItem from="1703515541056" duration="18287000" />
     </task>
     <task id="LOCAL-00001" summary="Fixed null pointer and invocation target exception">
       <option name="closed" value="true" />
@@ -126,26 +124,12 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/classes/SnakeBody.java</url>
-          <line>75</line>
+          <line>196</line>
           <properties class="classes.SnakeBody">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
           </properties>
-          <option name="timeStamp" value="11" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-method">
-          <url>file://$PROJECT_DIR$/src/classes/SnakeBody.java</url>
-          <line>212</line>
-          <properties class="classes.SnakeBody" method="checkDeathCollision">
-            <option name="EMULATED" value="true" />
-            <option name="WATCH_EXIT" value="false" />
-          </properties>
           <option name="timeStamp" value="19" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/classes/Controller.java</url>
-          <line>268</line>
-          <option name="timeStamp" value="17" />
         </line-breakpoint>
         <breakpoint enabled="true" type="java-exception">
           <properties class="java.lang.IllegalArgumentException" package="java.lang" />

@@ -10,9 +10,6 @@ import javafx.scene.shape.ArcType;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.UnsupportedAudioFileException;
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.LinkedList;
 
@@ -27,14 +24,16 @@ public class SnakeBody {
     private Direction currentDirection;
 
     private Controller controller;
-    
+
     StackPane head = new StackPane();
     StackPane bodyPartTwo = new StackPane();
     StackPane bodyPartThree = new StackPane();
     boolean isFruitEaten = false;
     boolean isSnakeDead = false;
 
-
+    static int baseRed = 140;
+    static int baseGreen = 0;
+    static int baseBlue = 50;
     public SnakeBody(Controller controller) {
         this.snakeBody = new LinkedList<>();
         this.currentDirection = Direction.RIGHT;
@@ -47,26 +46,6 @@ public class SnakeBody {
     public void setCurrentDirection(Direction direction){
         this.currentDirection = direction;
     }
-
-
-    public double setSpeed (String SpeedType){
-        double speed;
-        if(SpeedType.equalsIgnoreCase("Slow")){
-            speed = 500;
-            return speed;
-        }else if(SpeedType.equalsIgnoreCase("Fast")){
-            speed = 250;
-            return speed;
-        }else if(SpeedType.equalsIgnoreCase("Normal")){
-            speed = 400;
-            return speed;
-        }else{
-            speed = 0;
-            return speed;
-        }
-    }
-
-
 
     public void moveSnake(GridPane gridPane) {
         checkDeathCollision(gridPane);
@@ -131,7 +110,8 @@ public class SnakeBody {
         int oldTailColumnIndex = GridPane.getColumnIndex(oldSnakeTailPane);
 
         Rectangle newSnakeTailElement = new Rectangle();
-        newSnakeTailElement = drawBodyPartNode(snakeBody.size()); //create and assign dimensions and color to new snake rectanlge bodypart
+        changeBodyGradient();
+        newSnakeTailElement = drawBodyPartNode(); //create and assign dimensions and color to new snake rectanlge bodypart
 
         StackPane newSnakeTailPane = new StackPane();
         newSnakeTailPane.getChildren().addAll(newSnakeTailElement);
@@ -144,13 +124,9 @@ public class SnakeBody {
     }
 
 
-    public Rectangle drawBodyPartNode(int i) {
+    public Rectangle drawBodyPartNode() {
         Rectangle snakeRectangle = new Rectangle(48, 48);
-        int baseRed = 140;
-        int baseGreen = 0;
-        int baseBlue = 255;
-        double opacity = 1.0 - i * 0.04; // Will be adjusted based on testing
-        Color gradientBodyColor = Color.rgb(baseRed, baseGreen, baseBlue, opacity);
+        Color gradientBodyColor = Color.rgb(baseRed, baseGreen, baseBlue);
         snakeRectangle.setFill(gradientBodyColor);
         return snakeRectangle;
 
@@ -160,7 +136,7 @@ public class SnakeBody {
     public void spawnSnakeBody(int snakeLength, GridPane gridPane) {
 
         for (int i = 0; i < snakeLength; i++) {
-            Rectangle snakeRectangle = drawBodyPartNode(i); //CREATE the rectangle for each bodyPart (3 times)
+            Rectangle snakeRectangle = drawBodyPartNode(); //CREATE the rectangle for each bodyPart (3 times)
             //StackPane bodyPart = new StackPane(); //create the bodypart (3 times)
             //bodyPart.getChildren().addAll(snakeRectangle);
             //    snakeBody.add(bodyPartOne); //add the body part to the LinkedList (3 times)
@@ -243,13 +219,28 @@ public class SnakeBody {
     }
 
     public boolean checkEatenFruit(GridPane gridPane) {
-        if (Arrays.equals(EdibleObject.getObjectCoordinates(gridPane), getHeadCoordinates())) {
-            isFruitEaten = true;
-        } else {
-            isFruitEaten = false;
+            if (Arrays.equals(EdibleObject.getObjectCoordinates(gridPane), getHeadCoordinates())) {
+                isFruitEaten = true;
+            } else {
+                isFruitEaten = false;
+            }
+            return isFruitEaten;
+
         }
-        return isFruitEaten;
+
+
+
+    public void changeBodyGradient() {
+        if (baseRed < 40) {
+            baseGreen = baseGreen + 10;
+        } else if (baseBlue > 130) {
+            baseRed = baseRed + 10;
+        } else {
+            baseRed = baseRed - 10;
+            baseBlue = baseBlue + 10;
+        }
 
     }
+
 
 }
