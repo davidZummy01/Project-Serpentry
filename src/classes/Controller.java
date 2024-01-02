@@ -84,6 +84,8 @@ public class Controller{
     @FXML
     private Pane gamePane;
 
+    private boolean switchedToMenu = false;
+
     private AudioEffect audioEffect;
 
     private SnakeBody snakeBody;
@@ -93,7 +95,6 @@ public class Controller{
 
     private static Leaderboard leaderboard = new Leaderboard();
 
-    private boolean gamePaused = false;
 
     @FXML
     private static Label currentScoreNumber;
@@ -227,6 +228,7 @@ public class Controller{
 
     @FXML
     public void switchToMenu(ActionEvent event) throws IOException{
+        switchedToMenu = true;
         fetchStage(new File("StartMenu.fxml"), event);
         Grid.setHighScore(Grid.currentScore);
         leaderboard.getLeaderboard().get(leaderboard.getLeaderboard().indexOf(returnPlayerThroughPlayerName(inputtedPlayerName))).updatePlayerHighScore(Grid.highScore);
@@ -326,6 +328,7 @@ public class Controller{
         if (!isNameSaved){
             invalidNameLabel.setText("Name must be saved before continuing to game - Try Again");
         }else {
+
             fetchStage(new File("gameView.fxml"), event);
             generateGrid(event);
             spawnObject(event);
@@ -336,6 +339,7 @@ public class Controller{
             audioEffect = new AudioEffect(new File("buttonClick.wav"));
             audioEffect.playEffect();
             System.out.println("done switcg to gp scene");
+            snakeBody.resetGradient();
         }
     }
     /*----------------------------------------------------------------------------------------------------*/
@@ -523,8 +527,9 @@ public class Controller{
         this.pauseButton.setVisible(false);
     }
 
-
-
+    public boolean getIsSwitchedToMenu() {
+        return switchedToMenu;
+    }
 }
 
 

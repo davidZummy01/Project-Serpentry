@@ -134,7 +134,6 @@ public class SnakeBody {
 
     // TODO: Currently adds 3 new collumns or rows before the snake dies
     public void spawnSnakeBody(int snakeLength, GridPane gridPane) {
-
         for (int i = 0; i < snakeLength; i++) {
             Rectangle snakeRectangle = drawBodyPartNode(); //CREATE the rectangle for each bodyPart (3 times)
             //StackPane bodyPart = new StackPane(); //create the bodypart (3 times)
@@ -180,6 +179,7 @@ public class SnakeBody {
                 gridPane.add(head, headxCord, yCord);
             }
         }
+        resetGradient();
     }
 
 
@@ -200,6 +200,7 @@ public class SnakeBody {
                 int[] torsoCoordinates = new int[]{row,column};
                 if(Arrays.equals(torsoCoordinates, getHeadCoordinates())){
                     isSnakeDead = true;
+                    resetGradient();
                     System.out.println("SELF-DEAD");
                     controller.stopTimeline();
                     controller.makeGameOverScreenVisible();
@@ -229,7 +230,6 @@ public class SnakeBody {
         }
 
 
-
     public void changeBodyGradient() {
         if (baseRed < 40) {
             baseGreen = baseGreen + 10;
@@ -239,8 +239,21 @@ public class SnakeBody {
             baseRed = baseRed - 10;
             baseBlue = baseBlue + 10;
         }
+        if(baseRed > 190 || baseBlue > 190 || baseGreen > 190 || baseGreen < 0 || baseRed < 0 || baseBlue < 0){
+            baseRed = 140;
+            baseGreen = 0;
+            baseBlue = 50;
+        }
 
     }
 
+    public void resetGradient (){
+        if(isSnakeDead || controller.getIsSwitchedToMenu()){
+            baseRed = 140;
+            baseGreen = 0;
+            baseBlue = 50;
+            System.out.println("RESETTED");
+        }
+    }
 
 }
