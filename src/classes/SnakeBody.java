@@ -53,8 +53,9 @@ public class SnakeBody {
             EdibleObject.deSpawnObject(gridPane);
             growSnake(gridPane);
             EdibleObject.spawnFruit(gridPane);
+            Grid.updateCurrentScore();
         }
-        Grid.updateCurrentScore(checkEatenFruit(gridPane));
+
         int incrementX = 0;
         int incrementY = 0;
 
@@ -201,6 +202,7 @@ public class SnakeBody {
                     isSnakeDead = true;
                     System.out.println("SELF-DEAD");
                     controller.stopTimeline();
+                    controller.makeGameOverScreenVisible();
                 }
                 else {
                     isSnakeDead = false;
@@ -211,6 +213,7 @@ public class SnakeBody {
             isSnakeDead = true;
             System.out.println("WALL-DEAD");
             controller.stopTimeline();
+            controller.makeGameOverScreenVisible();
         }
         return isSnakeDead;
     }

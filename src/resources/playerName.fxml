@@ -7,46 +7,21 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.paint.Color?>
-<?import javafx.scene.paint.RadialGradient?>
-<?import javafx.scene.paint.Stop?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="classes.Controller">
+<AnchorPane fx:id="enterNamePane" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="classes.Controller">
    <children>
       <ImageView fitHeight="600.0" fitWidth="1000.0" pickOnBounds="true">
          <image>
             <Image url="@images/gradient-ellipse.png" />
          </image>
       </ImageView>
-      <Label alignment="CENTER" layoutX="246.0" layoutY="38.0" prefHeight="63.0" prefWidth="507.0" text="Enter your name" wrapText="true">
+      <Label fx:id="enterNameLabel" alignment="CENTER" layoutY="38.0" prefHeight="67.0" prefWidth="1000.0" text="Enter your name" textFill="WHITE" wrapText="true">
          <font>
             <Font name="Algerian" size="55.0" />
          </font>
-         <textFill>
-            <RadialGradient centerX="0.517699140363035" centerY="0.5" radius="0.5">
-               <stops>
-                  <Stop>
-                     <color>
-                        <Color />
-                     </color>
-                  </Stop>
-                  <Stop offset="0.6145619275842827">
-                     <color>
-                        <Color />
-                     </color>
-                  </Stop>
-                  <Stop offset="1.0">
-                     <color>
-                        <Color red="1.0" green="1.0" blue="1.0" />
-                     </color>
-                  </Stop>
-               </stops>
-            </RadialGradient>
-         </textFill>
       </Label>
-      <Button id="#playBtn" fx:id="playBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="333.0" layoutY="419.0" mnemonicParsing="false" onAction="#switchToGameplayScene" prefHeight="54.0" prefWidth="350.0" style="-fx-background-color: #000000; -fx-font: #ffffff; -fx-border-radius: 50;" text="Play" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+      <Button id="#playBtn" fx:id="playButton" alignment="CENTER" contentDisplay="CENTER" layoutX="123.0" layoutY="461.0" mnemonicParsing="false" onAction="#switchToGameplayScene" prefHeight="54.0" prefWidth="350.0" style="-fx-background-color: #000000; -fx-font: #ffffff; -fx-border-radius: 50;" text="Play" textAlignment="CENTER" textFill="WHITE" wrapText="true">
          <font>
             <Font name="Algerian" size="29.0" />
          </font>
@@ -54,14 +29,30 @@
             <DropShadow />
          </effect>
       </Button>
-      <Button id="#leaderboradBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="335.0" layoutY="490.0" mnemonicParsing="false" onAction="#switchToStartSceneBtn" prefHeight="50.0" prefWidth="350.0" style="-fx-background-color: #000000; -fx-font: #ffffff; -fx-border-radius: 50;" text="Back to menu" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+      <Button id="#leaderboradBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="535.0" layoutY="461.0" mnemonicParsing="false" onAction="#switchToStartSceneBtn" prefHeight="50.0" prefWidth="350.0" style="-fx-background-color: #000000; -fx-font: #ffffff; -fx-border-radius: 50;" text="Back To Menu" textAlignment="CENTER" textFill="WHITE" wrapText="true">
          <font>
-            <Font name="Algerian" size="24.0" />
+            <Font size="29.0" />
          </font>
          <effect>
             <DropShadow />
          </effect>
       </Button>
-      <TextField fx:id="playerNameField" layoutX="412.0" layoutY="259.0" prefHeight="26.0" prefWidth="195.0" />
+      <TextField fx:id="playerNameField" layoutX="394.0" layoutY="261.0" prefHeight="50.0" prefWidth="232.0" promptText="Enter your name here">
+         <font>
+            <Font size="23.0" />
+         </font></TextField>
+      <Button id="#playBtn" fx:id="saveNameButton" alignment="CENTER" contentDisplay="CENTER" layoutX="394.0" layoutY="336.0" mnemonicParsing="false" onAction="#readPlayerName" prefHeight="50.0" prefWidth="232.0" style="-fx-background-color: #000000; -fx-font: #ffffff; -fx-border-radius: 50;" text="Save Name" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+         <font>
+            <Font size="22.0" />
+         </font>
+         <effect>
+            <DropShadow />
+         </effect>
+      </Button>
+      <Label fx:id="invalidNameLabel" alignment="CENTER" layoutY="152.0" prefHeight="67.0" prefWidth="1000.0" textFill="WHITE" wrapText="true">
+         <font>
+            <Font size="40.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>
