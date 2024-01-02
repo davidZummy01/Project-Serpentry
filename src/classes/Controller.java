@@ -99,7 +99,20 @@ public class Controller{
     private static Label currentScoreNumber;
 
     @FXML
-    private Label highScoreNumber;
+    private static Label highScoreNumber;
+
+    @FXML
+    private Button saveNameButton;
+
+    @FXML
+    private Button pauseButton;
+
+    @FXML
+    private Label enterNameLabel;
+
+    @FXML
+    private Label invalidNameLabel;
+
     @FXML
     private RadioButton slowSpeed;
     @FXML
@@ -426,17 +439,12 @@ public class Controller{
 
     public void pauseGame(ActionEvent event) {//this method needs to stop the snake movement as well.
         System.out.println("PAUSED");
-        root = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
-        primaryStage =(Stage)((Node)event.getSource()).getScene().getWindow();
-        Scene pauseScene = new Scene(root);
-        primaryStage.setScene(pauseScene);
-        //primaryStage.initModality(Modality.APPLICATION_MODAL);
-            gameTimeline.pause();
-            gamePaused = true;
-        //gameTimeline.setCycleCount(0);
-        //pauseStage.initModality(Modality.APPLICATION_MODAL);
-        primaryStage.show();
+        pausedModalPanel.setVisible(true);
+        gameTimeline.getCuePoints().put("pauseCue",gameTimeline.getCurrentTime());
+        gameTimeline.pause();
+        System.out.println(gameTimeline.getCuePoints());
     }
+
 
 
     public void resumeGame (ActionEvent event){
@@ -500,19 +508,21 @@ public class Controller{
         }
     }
 
+
     public static void updateGridScoreLabel (){
-            currentScoreNumber.setText(String.valueOf(Grid.currentScore));
-            updateGridHighScoreLabel();
+        currentScoreNumber.setText(String.valueOf(Grid.currentScore));
+        updateGridHighScoreLabel();
     }
 
-
-    public void updateHighScore (){
-        highScoreNumber.setText(String.valueOf(Grid.getHighScore()));
+    public static void updateGridHighScoreLabel (){
+        highScoreNumber.setText(String.valueOf(Grid.highScore));
     }
 
-    public boolean getGamePaused(){
-        return gamePaused;
+    public void makeGameOverScreenVisible (){
+        this.gameOverScreen.setVisible(true);
+        this.pauseButton.setVisible(false);
     }
+
 
 
 }
