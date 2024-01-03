@@ -125,7 +125,7 @@ public class SnakeBody {
 
 
     public Rectangle drawBodyPartNode() {
-        Rectangle snakeRectangle = new Rectangle(48, 48);
+        Rectangle snakeRectangle = new Rectangle(50, 50);
         Color gradientBodyColor = Color.rgb(baseRed, baseGreen, baseBlue);
         snakeRectangle.setFill(gradientBodyColor);
         return snakeRectangle;
@@ -252,7 +252,6 @@ public class SnakeBody {
             baseRed = 140;
             baseGreen = 0;
             baseBlue = 50;
-            System.out.println("RESETTED");
         }
         
     }

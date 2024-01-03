@@ -39,7 +39,7 @@ public class EdibleObject {
     }
 
     private static Circle createCircle(){
-          Circle circle = new Circle(17, Color.GREEN);
+          Circle circle = new Circle(17, Color.ORANGERED);
           circle.setTranslateX(7.5);
           circle.toFront();
           return circle;
