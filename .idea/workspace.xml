@@ -4,15 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ea01ea96-b229-4118-b0c2-48e36599d6b0" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/libraries/lib.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/App.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/App.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/classes/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/Controller.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/classes/SnakeBody.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/SnakeBody.java" afterDir="false" />
-    </list>
+    <list default="true" id="ea01ea96-b229-4118-b0c2-48e36599d6b0" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

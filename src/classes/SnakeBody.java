@@ -254,6 +254,7 @@ public class SnakeBody {
             baseBlue = 50;
             System.out.println("RESETTED");
         }
+        
     }
 
 }
