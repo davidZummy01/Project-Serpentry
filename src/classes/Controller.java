@@ -244,6 +244,7 @@ public class Controller{
         fetchStage(new File("difficultySettings.fxml"), event);                                                                                                                                                                                                                                                                                                                                       
         audioEffect = new AudioEffect(new File("buttonClick.wav"));
         audioEffect.playEffect();
+        normalSpeedSelected();
     }
 
     public void switchToNameHandlingScene (ActionEvent event) throws IOException {
@@ -344,20 +345,6 @@ public class Controller{
     }
     /*----------------------------------------------------------------------------------------------------*/
 
-    public void resetChoices() throws MalformedURLException {// cancel button in the difficulty settings scene
-        //audioEffect = new AudioEffect(new File("buttonClick.wav"));
-        //audioEffect.playEffect();
-
-        for (Toggle toggle : speed.getToggles()){
-            RadioButton radioButton = (RadioButton) toggle;
-            radioButton.setSelected(false);
-        }
-        for (Toggle toggle : size.getToggles()){
-            RadioButton radioButton = (RadioButton) toggle;
-            radioButton.setSelected(false);
-        }
-
-    }
     /*---------------------------------Exit Stage Controller Methods --------------------------------------*/
     public void exitButton(ActionEvent event) throws MalformedURLException {
         //audioEffect = new AudioEffect(new File("buttonClick.wav"));
@@ -447,6 +434,7 @@ public class Controller{
         gameTimeline.getCuePoints().put("pauseCue",gameTimeline.getCurrentTime());
         gameTimeline.pause();
         System.out.println(gameTimeline.getCuePoints());
+        this.pauseButton.setVisible(false);
     }
 
 
@@ -454,6 +442,7 @@ public class Controller{
     public void resumeGame (ActionEvent event){
         System.out.println("resumed");
         pausedModalPanel.setVisible(false);
+        this.pauseButton.setVisible(true);
         gridPane.requestFocus();
         gridPane.setOnKeyPressed(keyPressEvent -> moveSnakeWhenKeyPressed(keyPressEvent.getCode()));
         gameTimeline.playFrom("pauseCue");

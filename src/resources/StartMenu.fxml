@@ -74,7 +74,7 @@
                   </RadialGradient>
                </textFill>
             </Label>
-            <Button id="#leaderboradBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="217.0" layoutY="240.0" mnemonicParsing="false" onAction="#switchToLeaderboardScene" prefHeight="50.0" prefWidth="355.0" style="-fx-background-color: #000000; -fx-font: #ffffff; -fx-border-radius: 50;" text="leaderboard" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.columnIndex="3" GridPane.rowIndex="3">
+            <Button id="#leaderboradBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="217.0" layoutY="240.0" mnemonicParsing="false" onAction="#switchToLeaderboardScene" prefHeight="50.0" prefWidth="355.0" style="-fx-background-color: #000000; -fx-font: #ffffff; -fx-border-radius: 50;" text="Leaderboard" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.columnIndex="3" GridPane.rowIndex="3">
                <font>
                   <Font name="Algerian" size="24.0" />
                </font>
