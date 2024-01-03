@@ -1,4 +1,8 @@
-.vscode/
-javafx/
-bin/
+.vscode
+bin
 *.class
+*.json
+/javafx/javafx-sdk-21.0.1/lib/
+out/
+.idea
+.DS_Store
