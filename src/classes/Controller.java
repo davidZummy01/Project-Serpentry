@@ -202,7 +202,7 @@ public class Controller{
 
     @FXML
     public void generateGrid(ActionEvent event) throws IOException{
-        root = FXMLLoader.load(getClass().getResource("/gameView.fxml"));
+        root = FXMLLoader.load(getClass().getResource("/resources/gameView.fxml"));
         scene = new Scene(root);
         primaryStage.setScene(scene);
 
