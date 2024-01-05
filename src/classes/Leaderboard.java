@@ -21,6 +21,7 @@ public class Leaderboard {
         leaderboard.add(player);
     }
 
+    //Sorts the leaderboard
     public void sortLeaderboard() {
         if (leaderboard.size() > 1) {
             for (int j = 0; j < (leaderboard.size() - 1); j++) {

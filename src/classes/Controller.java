@@ -14,16 +14,10 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-
-//TODO: Fix the speed settings with radioButtons
-
-//TODO: Fix bug where snake body moves ontop of head before death
-
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
@@ -131,7 +125,6 @@ public class Controller{
 
     @FXML
     public void slowSpeedSelected(){
-        System.out.println("SPEED IS SLOW");
             snakeSpeed = SLOW_SPEED;
     }
 
@@ -142,12 +135,8 @@ public class Controller{
 
     @FXML
     public void fastSpeedSelected(){
-        System.out.println("SPEED IS FAST");
             snakeSpeed = FAST_SPEED;
     }
-
-    /*Should implement methods for the different labels in order to update their values later
-    * See if you can break each of the switch methods into a common method that can be used in all of them*/
 
     /*-------------------------------------------------------------------------------------------------*/
 
@@ -221,7 +210,6 @@ public class Controller{
 
     public void endGame(KeyEvent e){
         if(e.getCode().equals(KeyCode.SPACE)){
-            System.out.println("Yupp");
          Platform.exit();
         }
     }
@@ -339,7 +327,6 @@ public class Controller{
 
             audioEffect = new AudioEffect(new File("buttonClick.wav"));
             audioEffect.playEffect();
-            System.out.println("done switcg to gp scene");
             snakeBody.resetGradient();
         }
     }
@@ -385,14 +372,12 @@ public class Controller{
     public void readPlayerName(ActionEvent event){
         if(playerNameField.getLength() == 0){
             invalidNameLabel.setText("Cannot save blank name - Try again");
-            //System.out.println(playerNameField.getLength());
         }else {
             leaderboard.createPlayer(playerNameField.getText());
             inputtedPlayerName = playerNameField.getText();
             Grid.highScore = 0;
             isNameSaved = true;
             enterNameLabel.setText("Player Name saved as: " + playerNameField.getText());
-            //System.out.println(playerNameField.getLength());
 
             saveNameButton.setVisible(false);
             playerNameField.setVisible(false);
@@ -422,14 +407,12 @@ public class Controller{
 
      @FXML
      public void deSpawnObject(ActionEvent event) {
-          System.out.println("Attempting to despawn object");
           EdibleObject.deSpawnObject(this.gridPane);
      }
 
      /*--------------------------------------------------------pause screen---------------------------------------------- */
 
     public void pauseGame(ActionEvent event) {//this method needs to stop the snake movement as well.
-        System.out.println("PAUSED");
         pausedModalPanel.setVisible(true);
         gameTimeline.getCuePoints().put("pauseCue",gameTimeline.getCurrentTime());
         gameTimeline.pause();
@@ -440,7 +423,6 @@ public class Controller{
 
 
     public void resumeGame (ActionEvent event){
-        System.out.println("resumed");
         pausedModalPanel.setVisible(false);
         this.pauseButton.setVisible(true);
         gridPane.requestFocus();
@@ -469,7 +451,6 @@ public class Controller{
 
     public void stopTimeline(){
         gameTimeline.stop();
-        System.out.println("THE SNAKE COLLIDED AND THE TIMELINE HAS STOPPED");
     }
 
     public void moveSnakeWhenKeyPressed (KeyCode code){

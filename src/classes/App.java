@@ -31,26 +31,6 @@ public class App extends Application {
         // Show the stage
         primaryStage.show();
 
-        /* --------------------------------- pause screen experimental code --------------------------- */
-
-        // scene.setOnKeyPressed( e ->{ //trying to connect the pause screen to a key
-        //     if (e.getCode().equals(KeyCode.P)) {
-        //         try{
-        //         System.out.print("Hello there");
-
-        //         Parent root1 = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
-        //         primaryStage.getScene().setRoot(root1);
-
-        //         e.consume();
-        //         // Scene scene1 = new Scene(root1);
-        //         // primaryStage.setScene(scene1);
-        //         // primaryStage.show();
-        //         }
-        //      catch(IOException exception){
-        //         System.out.print("Hello there");
-        //     }
-        // }
-        // });
         Parent root1 = FXMLLoader.load(getClass().getResource("/resources/pausedScreen.fxml"));
         final Scene pauseScene = new Scene(root1);
 

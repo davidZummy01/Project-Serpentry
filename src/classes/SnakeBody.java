@@ -201,7 +201,6 @@ public class SnakeBody {
                 if(Arrays.equals(torsoCoordinates, getHeadCoordinates())){
                     isSnakeDead = true;
                     resetGradient();
-                    System.out.println("SELF-DEAD");
                     controller.stopTimeline();
                     controller.makeGameOverScreenVisible();
                 }
@@ -212,13 +211,13 @@ public class SnakeBody {
         }
         if(getHeadCoordinates()[0]<0 || getHeadCoordinates()[1]<0 || getHeadCoordinates()[0]>15 || getHeadCoordinates()[1]>14 ) {
             isSnakeDead = true;
-            System.out.println("WALL-DEAD");
             controller.stopTimeline();
             controller.makeGameOverScreenVisible();
         }
         return isSnakeDead;
     }
 
+    
     public boolean checkEatenFruit(GridPane gridPane) {
             if (Arrays.equals(EdibleObject.getObjectCoordinates(gridPane), getHeadCoordinates())) {
                 isFruitEaten = true;

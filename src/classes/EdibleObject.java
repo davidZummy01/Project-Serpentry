@@ -45,7 +45,6 @@ public class EdibleObject {
           GridPane.setColumnIndex(fruit, randomColumn);
           GridPane.setRowIndex(fruit, randomRow);
           gridPane.getChildren().add(fruit); 
-          System.out.println("Circle added to row " + randomRow + " and Column " + randomColumn);
         }
     }
 
@@ -70,15 +69,12 @@ public class EdibleObject {
           for (Node node : gridPane.getChildren()){
                if (node instanceof Circle){
                     int rowIndex = GridPane.getRowIndex(node);
-                    System.out.println("this is the rowIndex: " + rowIndex);
                     int columnIndex = GridPane.getColumnIndex(node);
-                    System.out.println("this is the columnIndex: " + columnIndex);
                     if (rowIndex == row && columnIndex == column){
                          return node;
                     }
                }
           }
-          System.out.print("No node found");
           return null;
      }
 
@@ -92,7 +88,6 @@ public class EdibleObject {
           }
 
         }
-        System.out.println("No objectCoords found");
         return null;
    }
 
