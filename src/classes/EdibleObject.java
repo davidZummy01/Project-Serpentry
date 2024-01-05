@@ -16,7 +16,7 @@ public class EdibleObject {
         this.coordinates = getObjectCoordinates(gridPane);
     }
 
-     public static void spawnFruit(GridPane gridPane){
+     public static void spawnFruit(GridPane gridPane){ //this method is responsible for spawning a fruit in an available cell on the grid
         Circle fruit = createCircle();
         Random random = new Random();
         
@@ -40,11 +40,11 @@ public class EdibleObject {
                     return;
                }    
         }
-        
+
         if(!circleFound){
           GridPane.setColumnIndex(fruit, randomColumn);
           GridPane.setRowIndex(fruit, randomRow);
-          gridPane.getChildren().add(fruit); 
+          gridPane.getChildren().add(fruit);
         }
     }
 

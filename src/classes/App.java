@@ -1,7 +1,6 @@
 package classes;
 
 
-import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
@@ -88,9 +87,6 @@ public class App extends Application {
         Scene secondaryScene = new Scene(secondaryRoot);
         secondaryStage.setScene(secondaryScene);
         secondaryStage.show();
-
-        //Stop any audio effects that were playing on the previous stage
-//        AudioEffects.stopMusic();
         //close the previous stage so that we do not have two windows
         primaryStage.close();
 
@@ -101,9 +97,9 @@ public class App extends Application {
                 exitConfirmation(secondaryStage);// this method closes the primaryStage and open the secondaryStage where the exitConfirmation happens
             } catch (IOException e) {
                 throw new RuntimeException(e);
-            } catch (UnsupportedAudioFileException e) {//this catch was suggested but Intellij
+            } catch (UnsupportedAudioFileException e) {//this catch was suggested by Intellij
                 throw new RuntimeException(e);
-            } catch (LineUnavailableException e) {//this catch was suggested but Intellij
+            } catch (LineUnavailableException e) {//this catch was suggested by Intellij
                 throw new RuntimeException(e);
             }
         });

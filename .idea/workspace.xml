@@ -6,10 +6,16 @@
   <component name="ChangeListManager">
     <list default="true" id="ea01ea96-b229-4118-b0c2-48e36599d6b0" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/App.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/App.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/Controller.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/snake/classes/EdibleObject.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/EdibleObject.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/snake/classes/Menu.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/snake/classes/SnakeBody.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/classes/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/App.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/classes/AudioEffect.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/AudioEffect.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/classes/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/Controller.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/classes/EdibleObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/EdibleObject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/classes/Leaderboard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/Leaderboard.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/classes/SnakeBody.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/classes/SnakeBody.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -129,7 +135,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/classes/SnakeBody.java</url>
-          <line>249</line>
+          <line>243</line>
           <properties class="classes.SnakeBody" method="resetGradient">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
@@ -140,11 +146,6 @@
           <properties class="java.lang.IllegalArgumentException" package="java.lang" />
           <option name="timeStamp" value="18" />
         </breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/classes/SnakeBody.java</url>
-          <line>202</line>
-          <option name="timeStamp" value="25" />
-        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>

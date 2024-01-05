@@ -33,7 +33,7 @@ public class AudioEffect {
         }
 
     }
-    public  void stopMusic(){
+    public void stopMusic(){
         if (this.audioClip != null){
             audioClip.stop();
             musicPlaying = false;
@@ -42,7 +42,4 @@ public class AudioEffect {
         }
 
     }
-
-
-
 }

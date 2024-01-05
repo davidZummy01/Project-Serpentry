@@ -8,7 +8,6 @@ public class Leaderboard {
     private ArrayList <Player> leaderboard;
 
     public Leaderboard() {
-
         this.leaderboard = new ArrayList<>();
     }
 
@@ -21,8 +20,8 @@ public class Leaderboard {
         leaderboard.add(player);
     }
 
-    //Sorts the leaderboard
-    public void sortLeaderboard() {
+
+    public void sortLeaderboard() { //Sorts the leaderboard
         if (leaderboard.size() > 1) {
             for (int j = 0; j < (leaderboard.size() - 1); j++) {
                 for (int i = 0; i < (leaderboard.size() - 1); i++) {
@@ -36,5 +35,6 @@ public class Leaderboard {
             }
         }
     }
+
 
 }

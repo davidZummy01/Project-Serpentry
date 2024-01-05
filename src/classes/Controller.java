@@ -1,6 +1,5 @@
 package classes;
 
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -9,19 +8,13 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.UnsupportedAudioFileException;
-
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -29,32 +22,37 @@ import java.net.MalformedURLException;
 public class Controller{
 
     private static String inputtedPlayerName;
+
     @FXML
     private TextField playerNameField;
-    @FXML
-    private RadioButton radioButton;
-    @FXML
-    private ToggleGroup speed;
-    @FXML
-    private ToggleGroup size;
+
     @FXML
     private  Label firstPlayerName;
+
     @FXML
     private  Label firstPlayerHighScore;
+
     @FXML
     private  Label secondPlayerName;
+
     @FXML
     private  Label secondPlayerHighScore;
+
     @FXML
     private  Label thirdPlayerName;
+
     @FXML
     private  Label thirdPlayerHighScore;
+
     @FXML
     private  Label fourthPlayerName;
+
     @FXML
     private  Label fourthPlayerHighScore;
+
     @FXML
     private  Label fifthPlayerName;
+
     @FXML
     private  Label fifthPlayerHighScore;
 
@@ -66,6 +64,7 @@ public class Controller{
     private Scene scene;
     @FXML
     private Parent root;
+
     @FXML
     private GridPane gridPane;
 
@@ -75,14 +74,12 @@ public class Controller{
     @FXML
     private AnchorPane gameOverScreen;
 
-    @FXML
-    private Pane gamePane;
-
     private boolean switchedToMenu = false;
 
     private AudioEffect audioEffect;
 
     private SnakeBody snakeBody;
+
 
     private static boolean isNameSaved = false;
     private static Timeline gameTimeline;
@@ -108,19 +105,12 @@ public class Controller{
     @FXML
     private Label invalidNameLabel;
 
-    @FXML
-    private RadioButton slowSpeed;
-    @FXML
-    private RadioButton normalSpeed;
-    @FXML
-    private RadioButton fastSpeed;
+
     static double NORMAL_SPEED = 200;
     static double FAST_SPEED = 100;
     static double SLOW_SPEED = 300;
     static double snakeSpeed = NORMAL_SPEED;
 
-    @FXML
-    private ToggleGroup speedGroup = new ToggleGroup();
 
 
     @FXML
@@ -148,6 +138,7 @@ public class Controller{
         primaryStage.setScene(scene);
         primaryStage.show();
     }
+
     public void fetchStage(File fileName, MouseEvent event) throws IOException {//MouseEvent
         Parent root = FXMLLoader.load(getClass().getResource("/resources/" + String.valueOf(fileName)));
         primaryStage = (Stage) ((Node)event.getSource()).getScene().getWindow();
@@ -166,8 +157,6 @@ public class Controller{
 }
     public void switchToStartSceneBtn(ActionEvent event) throws IOException {
         fetchStage(new File("StartMenu.fxml"), event);
-        //Grid.setHighScore(Grid.currentScore); //should be discussed
-        //leaderboard.getLeaderboard().get(leaderboard.getLeaderboard().indexOf(returnPlayerThroughPlayerName(inputtedPlayerName))).updatePlayerHighScore(Grid.highScore); //should be discussed
         Grid.currentScore = 0;
 
         if (leaderboard.getLeaderboard().isEmpty()){
@@ -208,11 +197,6 @@ public class Controller{
         gameOverScreen.setVisible(false);
     }
 
-    public void endGame(KeyEvent e){
-        if(e.getCode().equals(KeyCode.SPACE)){
-         Platform.exit();
-        }
-    }
 
     @FXML
     public void switchToMenu(ActionEvent event) throws IOException{
@@ -223,9 +207,6 @@ public class Controller{
         Grid.currentScore = 0;
     }
 
-    public Timeline getTimeline(){
-        return gameTimeline;
-    }
 
     @FXML
     public void switchToDifficultySettings(ActionEvent event) throws IOException {
@@ -268,7 +249,7 @@ public class Controller{
         audioEffect.playEffect();
     }
 
-    public void switchToLeaderboardScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
+    public void switchToLeaderboardScene(ActionEvent event) throws IOException {
         root = FXMLLoader.load(getClass().getResource("/Leaderboard.fxml"));
         primaryStage = (Stage) ((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
@@ -300,20 +281,9 @@ public class Controller{
         leaderboard.sortLeaderboard();
         updateLeaderboardStandingsLabels();
 
-
-        //audioEffect = new AudioEffect(new File("buttonClick.wav"));
-        //audioEffect.playEffect();
     }
 
-    /* //not needed
-    public void switchToGameOverScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException { //not needed
-        fetchStage(new File("GameOver.fxml"), event);
-        audioEffect = new AudioEffect(new File("noLuck.wav"));
-        audioEffect.playEffect();
-    }
-
-     */
-    public void switchToGameplayScene(ActionEvent event) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
+    public void switchToGameplayScene(ActionEvent event) throws IOException {
         if (!isNameSaved){
             invalidNameLabel.setText("Name must be saved before continuing to game - Try Again");
         }else {
@@ -333,9 +303,7 @@ public class Controller{
     /*----------------------------------------------------------------------------------------------------*/
 
     /*---------------------------------Exit Stage Controller Methods --------------------------------------*/
-    public void exitButton(ActionEvent event) throws MalformedURLException {
-        //audioEffect = new AudioEffect(new File("buttonClick.wav"));
-        //audioEffect.playEffect();
+    public void exitButton() throws MalformedURLException {
         App.close();
     }
     /*---------------------------------------------------------------------------------------------------*/
@@ -370,6 +338,7 @@ public class Controller{
     }
 
     public void readPlayerName(ActionEvent event){
+
         if(playerNameField.getLength() == 0){
             invalidNameLabel.setText("Cannot save blank name - Try again");
         }else {
@@ -399,20 +368,15 @@ public class Controller{
         return null;
     }
 
-
      @FXML
      public void spawnObject(ActionEvent event) {
         EdibleObject.spawnFruit(this.gridPane);
      }
 
-     @FXML
-     public void deSpawnObject(ActionEvent event) {
-          EdibleObject.deSpawnObject(this.gridPane);
-     }
 
      /*--------------------------------------------------------pause screen---------------------------------------------- */
 
-    public void pauseGame(ActionEvent event) {//this method needs to stop the snake movement as well.
+    public void pauseGame(ActionEvent event) {//this method pauses the game and stops the snake movement
         pausedModalPanel.setVisible(true);
         gameTimeline.getCuePoints().put("pauseCue",gameTimeline.getCurrentTime());
         gameTimeline.pause();
@@ -501,20 +465,3 @@ public class Controller{
         return switchedToMenu;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

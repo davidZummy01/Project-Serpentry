@@ -25,7 +25,7 @@ public class SnakeBody {
 
     private Controller controller;
 
-    StackPane head = new StackPane();
+    StackPane head = new StackPane(); //initalises the head as a StackPane on the grid
     StackPane bodyPartTwo = new StackPane();
     StackPane bodyPartThree = new StackPane();
     boolean isFruitEaten = false;
@@ -66,7 +66,6 @@ public class SnakeBody {
             case RIGHT -> incrementX = 1;
         }
 
-
         for(int i = snakeBody.size() -1; i > 0; i--){
 
             StackPane snakeBackBodyPart = snakeBody.get(i);
@@ -90,7 +89,6 @@ public class SnakeBody {
     }
 
     private void bodyDirection(StackPane snakeHead, Direction currentDirection){
-
         double angle = 0;
         switch(currentDirection){
             case UP -> angle = -90;
@@ -99,10 +97,9 @@ public class SnakeBody {
             case LEFT -> angle = 180;
         }
         snakeHead.setRotate(angle);
-
     }
 
-    public void growSnake(GridPane gridPane) {
+    public void growSnake(GridPane gridPane) { //this method is responsible for growing the snake
 
         StackPane oldSnakeTailPane = snakeBody.getLast();
 
@@ -124,16 +121,15 @@ public class SnakeBody {
     }
 
 
-    public Rectangle drawBodyPartNode() {
+    public Rectangle drawBodyPartNode() { //creates the Rectangle object and gives it a color
         Rectangle snakeRectangle = new Rectangle(50, 50);
         Color gradientBodyColor = Color.rgb(baseRed, baseGreen, baseBlue);
         snakeRectangle.setFill(gradientBodyColor);
         return snakeRectangle;
-
     }
 
-    // TODO: Currently adds 3 new collumns or rows before the snake dies
-    public void spawnSnakeBody(int snakeLength, GridPane gridPane) {
+
+    public void spawnSnakeBody(int snakeLength, GridPane gridPane) { //this spawns the snake body
         for (int i = 0; i < snakeLength; i++) {
             Rectangle snakeRectangle = drawBodyPartNode(); //CREATE the rectangle for each bodyPart (3 times)
             //StackPane bodyPart = new StackPane(); //create the bodypart (3 times)
@@ -151,12 +147,11 @@ public class SnakeBody {
                 snakeBody.add(bodyPartTwo);
             }
             if (i == 0) {
-                //    gridPane.add(snakeRectangle, headxCord, yCord); //adds third bodyPart to grid but NOT YET, this is just so line 72 can recognize that last node is the head and not the middle bodyPart
                 Circle eyeOne = new Circle();
                 Circle eyeTwo = new Circle();
                 Circle eyeBallOne = new Circle();
                 Circle eyeBallTwo = new Circle();
-                Arc tongue = new Arc(0, 0, 13, 10, -90, 180); //Parameters centerX, centerY, radiusX, radiusY, startAngle, length
+                Arc tongue = new Arc(0, 0, 13, 10, -90, 180); //Parameters are centerX, centerY, radiusX, radiusY, startAngle, length
                 tongue.setType(ArcType.ROUND);
                 tongue.setFill(Color.RED);
                 eyeOne.setFill(Color.WHITE);
@@ -184,7 +179,7 @@ public class SnakeBody {
 
 
 
-    public int[] getHeadCoordinates () {
+    public int[] getHeadCoordinates () { //retrieves the coordinates of the position of the head in the grid
         StackPane head = snakeBody.getFirst();
         int rowIndex = GridPane.getRowIndex(head);
         int columnIndex = GridPane.getColumnIndex(head);
@@ -193,7 +188,7 @@ public class SnakeBody {
 
     public boolean checkDeathCollision(GridPane gridPane) {
         StackPane head = snakeBody.getFirst();
-        for (Node node : gridPane.getChildren()) { //to iterate
+        for (Node node : gridPane.getChildren()) { //this checks self collision
             if (node instanceof StackPane && node!= head) { //makes sure it does not iterate through head
                 int row = GridPane.getRowIndex(node);
                 int column = GridPane.getColumnIndex(node);
@@ -209,7 +204,7 @@ public class SnakeBody {
                 }
             }
         }
-        if(getHeadCoordinates()[0]<0 || getHeadCoordinates()[1]<0 || getHeadCoordinates()[0]>15 || getHeadCoordinates()[1]>14 ) {
+        if(getHeadCoordinates()[0]<0 || getHeadCoordinates()[1]<0 || getHeadCoordinates()[0]>15 || getHeadCoordinates()[1]>14 ) { //this checks boundary collision
             isSnakeDead = true;
             controller.stopTimeline();
             controller.makeGameOverScreenVisible();
@@ -218,7 +213,7 @@ public class SnakeBody {
     }
 
     
-    public boolean checkEatenFruit(GridPane gridPane) {
+    public boolean checkEatenFruit(GridPane gridPane) { //checks if the snake has eaten the fruit
             if (Arrays.equals(EdibleObject.getObjectCoordinates(gridPane), getHeadCoordinates())) {
                 isFruitEaten = true;
             } else {
@@ -229,7 +224,7 @@ public class SnakeBody {
         }
 
 
-    public void changeBodyGradient() {
+    public void changeBodyGradient() { //this method is responsible for controlling the color gradient of the snake body
         if (baseRed < 40) {
             baseGreen = baseGreen + 10;
         } else if (baseBlue > 130) {
@@ -239,14 +234,14 @@ public class SnakeBody {
             baseBlue = baseBlue + 10;
         }
         if(baseRed > 190 || baseBlue > 190 || baseGreen > 190 || baseGreen < 0 || baseRed < 0 || baseBlue < 0){
-            baseRed = 140;
+            baseRed = 140; //this makes sure rgb values stay in between 0 and 255
             baseGreen = 0;
             baseBlue = 50;
         }
 
     }
 
-    public void resetGradient (){
+    public void resetGradient (){ //this method is responsible for resetting the gradient
         if(isSnakeDead || controller.getIsSwitchedToMenu()){
             baseRed = 140;
             baseGreen = 0;
